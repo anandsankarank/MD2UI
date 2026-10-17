@@ -1,0 +1,9 @@
+[submodule "packages/swift"]
+	path = packages/swift
+	url = https://github.com/anandsankarank/md2ui-swift.git
+[submodule "packages/android"]
+	path = packages/android
+	url = https://github.com/anandsankarank/md2ui-android.git
+[submodule "packages/web"]
+	path = packages/web
+	url = https://github.com/anandsankarank/md2ui-web.git
