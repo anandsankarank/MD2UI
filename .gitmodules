@@ -7,3 +7,6 @@
 [submodule "packages/web"]
 	path = packages/web
 	url = https://github.com/anandsankarank/md2ui-web.git
+[submodule "tools/editor"]
+	path = tools/editor
+	url = https://github.com/anandsankarank/md2ui-editor.git

@@ -1,12 +1,35 @@
-# MD2UI Master Workspace
+# MD2UI &mdash; A-MarkdownUI (`a-mdui`) Master Workspace
 
-Cross-platform Markdown-to-UI specification and component libraries.
+Cross-platform specification, compiler tooling, and client component libraries for **A-MarkdownUI** (short form: **a-mdui**), a reactive server-driven Markdown UI dialect.
 
-### Submodules
-- `packages/swift` -> `md2ui-swift`
-- `packages/android` -> `md2ui-android`
-- `packages/web` -> `md2ui-web`
+---
 
-### Clone with submodules
+## 📖 Specification & Documentation
+
+- [**Formal Specification (RFC.md)**](spec/RFC.md) &mdash; AST schema, parser conformance, expression evaluation, and reactive state model.
+- [**Syntax Guide & Cheatsheet (Syntax.md)**](spec/Syntax.md) &mdash; Authoring guide and normative grammar rules for `.amdui` / `.mdui` documents.
+
+---
+
+## 📦 Platform Submodules
+
+| Platform | Submodule Path | Repository | Description |
+|---|---|---|---|
+| **Web / TypeScript** | [`packages/web`](packages/web) | [`md2ui-web`](https://github.com/anandsankarank/md2ui-web) | Monorepo containing `@a-mdui/core`, `@a-mdui/web`, `@a-mdui/react`, and interactive demo studio. |
+| **Apple / Swift** | [`packages/swift`](packages/swift) | [`md2ui-swift`](https://github.com/anandsankarank/md2ui-swift) | Native Swift / SwiftUI cross-platform implementation (iOS & macOS). |
+| **Android / Kotlin** | [`packages/android`](packages/android) | [`md2ui-android`](https://github.com/anandsankarank/md2ui-android) | Native Kotlin / Jetpack Compose implementation. |
+
+---
+
+## 🚀 Cloning the Workspace
+
+To clone this repository along with all platform submodules:
+
 ```bash
-git clone --recurse-submodules git@github.com:your-org/MD2UI.git
+git clone --recurse-submodules git@github.com:anandsankarank/MD2UI.git
+```
+
+If already cloned:
+```bash
+git submodule update --init --recursive
+```
