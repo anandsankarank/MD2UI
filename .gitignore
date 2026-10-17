@@ -1,0 +1,20 @@
+.DS_Store
+Thumbs.db
+*.log
+
+# Swift / Apple
+.build/
+Packages/
+*.xcodeproj
+*.xcworkspace
+.swiftpm/
+
+# Android / Gradle
+.gradle/
+build/
+*.aar
+local.properties
+
+# Web / Node
+node_modules/
+dist/
