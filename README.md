@@ -18,6 +18,7 @@ Cross-platform specification, compiler tooling, and client component libraries f
 | **Web / TypeScript** | [`packages/web`](packages/web) | [`md2ui-web`](https://github.com/anandsankarank/md2ui-web) | Monorepo containing `@a-mdui/core`, `@a-mdui/web`, `@a-mdui/react`, and interactive demo studio. |
 | **Apple / Swift** | [`packages/swift`](packages/swift) | [`md2ui-swift`](https://github.com/anandsankarank/md2ui-swift) | Native Swift / SwiftUI cross-platform implementation (iOS & macOS). |
 | **Android / Kotlin** | [`packages/android`](packages/android) | [`md2ui-android`](https://github.com/anandsankarank/md2ui-android) | Native Kotlin / Jetpack Compose implementation. |
+| **Tools / Editor** | [`tools/editor`](tools/editor) | [`md2ui-editor`](https://github.com/anandsankarank/md2ui-editor) | Interactive schema validation, AST inspector, and live preview editor. |
 
 ---
 
