@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarkdownUI: The Universal UI Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070a13;
+      --surface: #0f172a;
+      --surface-elevated: #1e293b;
+      --surface-glass: rgba(15, 23, 42, 0.75);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(99, 102, 241, 0.35);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 40px 24px;
+      min-height: 100vh;
+      background-image: 
+        radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
+    }
+
+    .poster-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* HEADER */
+    .hero-header {
+      text-align: center;
+      padding: 16px 12px;
+    }
+
+    .badge-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid var(--border-accent);
+      border-radius: 9999px;
+      color: #a5b4fc;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-platforms {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 20%, #a5b4fc 60%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 19px;
+      color: var(--text-muted);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* PROTOCOL ARCHITECTURE MAP */
+    .protocol-diagram {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .diagram-title {
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .protocol-columns {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 960px) {
+      .protocol-columns { grid-template-columns: 1fr; }
+    }
+
+    .proto-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .proto-box-accent {
+      border: 2px solid #6366f1;
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%);
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+    }
+
+    .box-header {
+      font-size: 13px;
+      font-weight: 700;
+      color: #a5b4fc;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .box-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .box-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .box-item {
+      background: var(--surface-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+
+    .box-item strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .platform-pill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .platform-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .platform-pill span { font-size: 20px; }
+
+    /* AUDIENCE GRID */
+    .section-heading {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .audience-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .audience-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .audience-icon {
+      font-size: 26px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--surface-elevated);
+    }
+
+    .audience-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .audience-role {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .audience-value {
+      font-size: 14px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .audience-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .audience-bullets li::before {
+      content: "✓ ";
+      color: var(--emerald);
+      font-weight: bold;
+    }
+
+    /* LIVE SHOWCASE (SYNTAX TO SCREEN) */
+    .showcase-panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .showcase-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .toggle-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-elevated);
+      padding: 8px 16px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #4b5563;
+      transition: .3s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider { background-color: var(--accent); }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    .split-view {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .split-view { grid-template-columns: 1fr; }
+    }
+
+    /* CODE BOX */
+    .code-box {
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .code-header {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 16px;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    pre {
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #e6edf3;
+      line-height: 1.65;
+    }
+
+    .code-hl { color: #79c0ff; }
+    .code-tag { color: #ff7b72; font-weight: bold; }
+    .code-var { color: #d2a8ff; }
+    .code-link { color: #a5d6ff; }
+
+    /* PREVIEW SIDE */
+    .preview-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .native-card {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* SHIMMER EFFECT */
+    .card-progress-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .is-loading .card-progress-bar {
+      display: block;
+    }
+
+    .card-progress-bar::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, #6366f1, #38bdf8, transparent);
+      box-shadow: 0 0 12px #6366f1;
+      animation: topSweep 1.35s infinite linear;
+    }
+
+    @keyframes topSweep {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(350%); }
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .card-details {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      background: rgba(0,0,0,0.25);
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .countdown-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(14, 165, 233, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .card-btn {
+      display: inline-block;
+      background: #ffffff;
+      color: #000000;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      text-align: center;
+      text-decoration: none;
+      width: fit-content;
+      cursor: pointer;
+    }
+
+    /* SKELETON STATE */
+    .is-loading {
+      pointer-events: none;
+      animation: skeletonPulse 1.35s infinite ease-in-out;
+    }
+
+    @keyframes skeletonPulse {
+      0%, 100% { opacity: 1.0; }
+      50% { opacity: 0.82; }
+    }
+
+    .is-loading .card-title {
+      max-width: 60%;
+      height: 22px;
+      margin-bottom: 10px;
+    }
+
+    .is-loading .card-body {
+      max-width: 88%;
+      height: 15px;
+      margin-bottom: 16px;
+    }
+
+    .is-loading .detail-row:nth-child(1) {
+      max-width: 70%;
+      height: 14px;
+      margin-bottom: 8px;
+    }
+
+    .is-loading .detail-row:nth-child(2) {
+      max-width: 85%;
+      height: 14px;
+      margin-bottom: 8px;
+    }
+
+    .is-loading .detail-row:nth-child(3) {
+      max-width: 55%;
+      height: 14px;
+    }
+
+    .is-loading .card-btn {
+      width: 140px;
+      height: 38px;
+      border-radius: 9999px;
+    }
+
+    .is-loading .shimmer-target {
+      position: relative;
+      background: #253347 !important;
+      color: transparent !important;
+      border-radius: 6px;
+      user-select: none;
+      overflow: hidden;
+    }
+
+    .is-loading .shimmer-target * {
+      opacity: 0 !important;
+      visibility: hidden !important;
+    }
+
+    .is-loading .shimmer-target::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -150%;
+      width: 150%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.42) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmerSweep 1.35s infinite linear;
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(250%); }
+    }
+
+    /* STYLE OVERRIDE SHOWCASE */
+    .override-section {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .tier-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tier-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #a5b4fc;
+    }
+
+    .tier-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tier-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* CARD STYLES FOR OVERRIDE DEMO */
+    .override-demo-card {
+      padding: 24px;
+      border-radius: 14px;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .style-standard {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+    .style-standard .btn-override {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .style-glass {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(168, 85, 247, 0.15) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      box-shadow: 0 15px 35px -5px rgba(168, 85, 247, 0.3);
+    }
+    .style-glass .btn-override {
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
+    }
+
+    .style-neon {
+      background: #000000;
+      border: 2px solid #10b981;
+      border-radius: 6px !important;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
+    }
+    .style-neon .btn-override {
+      background: #10b981;
+      color: #000000;
+      border-radius: 4px !important;
+      font-weight: 700;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    }
+
+    /* DATA BINDING & REACTIVE STATE SECTION */
+    .databinding-section {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .binding-studio {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .binding-studio {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .host-state-panel {
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .host-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 12px;
+    }
+
+    .state-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .state-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .state-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .state-input:focus {
+      border-color: #38bdf8;
+    }
+
+    .range-slider {
+      accent-color: #38bdf8;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .state-json-box {
+      background: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #38bdf8;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .markdown-rendered-panel {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    .vip-card-banner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.28) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .vip-card-banner.hidden {
+      display: none;
+    }
+
+    .sync-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 3px 8px;
+      border-radius: 9999px;
+    }
+
+    .sync-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: pulseSync 1.5s infinite;
+    }
+
+    @keyframes pulseSync {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+
+    /* DATA INTERPOLATION POLICY BOX */
+    .interp-policy-box {
+      background: #090d16;
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .interp-anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .interp-seg {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .interp-seg-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .interp-seg-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      margin-top: 4px;
+      color: #fff;
+    }
+
+    .interp-seg-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .interp-tester {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .interp-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .interp-preset-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #cbd5e1;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .interp-preset-btn:hover, .interp-preset-btn.active {
+      background: rgba(168, 85, 247, 0.2);
+      border-color: #a855f7;
+      color: #e9d5ff;
+    }
+
+    .interp-result-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #020617;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      border-radius: 8px;
+      padding: 12px 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* CHEAT SHEET TABLE */
+    .cheatsheet-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .cheatsheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13.5px;
+    }
+
+    .cheatsheet-table th, .cheatsheet-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .cheatsheet-table th {
+      color: var(--text-muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .code-tag-sm {
+      font-family: 'JetBrains Mono', monospace;
+      color: #79c0ff;
+      background: rgba(121, 192, 255, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="poster-container">
+
+    <!-- HERO HEADER -->
+    <header class="hero-header">
+      <div class="badge-bar">
+        <div class="badge">🌐 Open UI Specification</div>
+        <div class="badge badge-platforms">🍏 iOS / macOS · 🤖 Android · 💻 Web · 🎯 Flutter</div>
+      </div>
+      <h1>MarkdownUI: The Universal UI Protocol</h1>
+      <p class="subtitle">A technology-agnostic UI protocol. Write one plaintext Markdown document and stream it everywhere. Native renderers inflate it into 100% native widgets on Apple, Android, and Web.</p>
+    </header>
+
+    <!-- PROTOCOL ARCHITECTURE MAP (ONE PROTOCOL, ANY PLATFORM) -->
+    <div class="protocol-diagram">
+      <div class="diagram-title">The MarkdownUI (MDUI) Protocol Architecture</div>
+      <div class="protocol-columns">
+        
+        <!-- COLUMN 1: UNIVERSAL FEEDS -->
+        <div class="proto-box">
+          <div class="box-header">1. Universal Feeds</div>
+          <div class="box-title">Who Writes It</div>
+          <div class="box-list">
+            <div class="box-item">
+              <strong>🤖 AI Agents & LLMs</strong>
+              Streaming structured markdown tokens directly from model output.
+            </div>
+            <div class="box-item">
+              <strong>☁️ Cloud CMS & APIs</strong>
+              Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
+            </div>
+            <div class="box-item">
+              <strong>✍️ Product & Growth Teams</strong>
+              Writing checkout flows, promos, and onboarding without app rebuilds.
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: THE OPEN PROTOCOL -->
+        <div class="proto-box proto-box-accent">
+          <div class="box-header" style="color: #c7d2fe;">2. The Core Protocol</div>
+          <div class="box-title">The MDUI Specification</div>
+          <p style="font-size: 13px; color: #cbd5e1;">Platform-agnostic syntax defining rich components, two-way bindings, and layouts:</p>
+          <div class="box-list">
+            <div class="box-item" style="background: rgba(0,0,0,0.3); border-color: rgba(99, 102, 241, 0.4);">
+              <strong>📦 Compound Archetypes</strong>
+              <code>::: card+skeleton if:!isLoading</code>
+            </div>
+            <div class="box-item" style="background: rgba(0,0,0,0.3); border-color: rgba(99, 102, 241, 0.4);">
+              <strong>⏱️ Real-Time Filters</strong>
+              <code>{{ expires | countdown }}</code> & <code>{{ sync | relativeTime }}</code>
+            </div>
+            <div class="box-item" style="background: rgba(0,0,0,0.3); border-color: rgba(99, 102, 241, 0.4);">
+              <strong>📋 Interactive Form Bindings</strong>
+              <code>??? email typeOf:email</code> & <code>@variable(val)</code>
+            </div>
+            <div class="box-item" style="background: rgba(0,0,0,0.3); border-color: rgba(99, 102, 241, 0.4);">
+              <strong>📐 Adaptive Containers</strong>
+              Flow chips, equal-height grids, carousels, and tables.
+            </div>
+          </div>
+        </div>
+
+        <!-- COLUMN 3: NATIVE RENDERERS -->
+        <div class="proto-box">
+          <div class="box-header">3. Native Engines</div>
+          <div class="box-title">Where It Runs</div>
+          <div class="platform-pill-grid">
+            <div class="platform-pill">
+              <span>🍏</span>
+              <div>
+                <strong>SwiftUI</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">Apple Metal Native</div>
+              </div>
+            </div>
+            <div class="platform-pill">
+              <span>🤖</span>
+              <div>
+                <strong>Compose</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">Android Material 3</div>
+              </div>
+            </div>
+            <div class="platform-pill">
+              <span>🌐</span>
+              <div>
+                <strong>React / Web</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">DOM & Web Comps</div>
+              </div>
+            </div>
+            <div class="platform-pill">
+              <span>🎯</span>
+              <div>
+                <strong>Flutter</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">Canvas / Impeller</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size: 12.5px; color: var(--text-muted); margin-top: 10px;">Each client's native renderer enforces its local design tokens, font hierarchy, and accessibility standards automatically.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- AUDIENCE MATRIX (CROSS-PLATFORM VALUE) -->
+    <div>
+      <h2 class="section-heading">Why Cross-Platform Teams Choose the MDUI Protocol</h2>
+      <div class="audience-grid">
+        
+        <!-- Audience 1: PMs -->
+        <div class="audience-card">
+          <div class="audience-header">
+            <div class="audience-icon">✍️</div>
+            <div>
+              <div class="audience-title">Product Managers</div>
+              <div class="audience-role">Cross-Platform Velocity</div>
+            </div>
+          </div>
+          <div class="audience-value">"Write Once, Ship Everywhere"</div>
+          <p style="font-size: 13px; color: #9ca3af;">Design the onboarding survey or promo once. It looks natively stunning on iOS, Android, and Web simultaneously.</p>
+          <ul class="audience-bullets">
+            <li>Single source of truth for UI content</li>
+            <li>Zero App Store / Play Store wait times</li>
+            <li>Instant cross-platform experimentation</li>
+          </ul>
+        </div>
+
+        <!-- Audience 2: Designers -->
+        <div class="audience-card">
+          <div class="audience-header">
+            <div class="audience-icon">🎨</div>
+            <div>
+              <div class="audience-title">Design Systems</div>
+              <div class="audience-role">Multi-Platform Governance</div>
+            </div>
+          </div>
+          <div class="audience-value">"Native to Each OS"</div>
+          <p style="font-size: 13px; color: #9ca3af;">On Apple, it uses HIG design language; on Android, it uses Material 3. Authors can't break your tokens.</p>
+          <ul class="audience-bullets">
+            <li>Automatic light/dark mode adapting</li>
+            <li>Platform-native buttons, toggles, & fonts</li>
+            <li>Equal-height cards & fluid skeletons</li>
+          </ul>
+        </div>
+
+        <!-- Audience 3: AI Teams -->
+        <div class="audience-card">
+          <div class="audience-header">
+            <div class="audience-icon">🤖</div>
+            <div>
+              <div class="audience-title">AI & Agent Engineers</div>
+              <div class="audience-role">Model Output Standardization</div>
+            </div>
+          </div>
+          <div class="audience-value">"Universal Output Schema"</div>
+          <p style="font-size: 13px; color: #9ca3af;">LLMs don't need to know if the user is on mobile or desktop. Output MDUI markdown and every client renders it.</p>
+          <ul class="audience-bullets">
+            <li>No proprietary JSON UI schema bloat</li>
+            <li>Real-time streaming SAX tokenization</li>
+            <li>Native interactive forms & submit triggers</li>
+          </ul>
+        </div>
+
+        <!-- Audience 4: Developers -->
+        <div class="audience-card">
+          <div class="audience-header">
+            <div class="audience-icon">💻</div>
+            <div>
+              <div class="audience-title">Frontend & Mobile Devs</div>
+              <div class="audience-role">SwiftUI, Compose, React</div>
+            </div>
+          </div>
+          <div class="audience-value">"Zero Duplicate Boilerplate"</div>
+          <p style="font-size: 13px; color: #9ca3af;">Stop having 3 separate teams write the same UI screen. Implement the renderer once, drop in markdown anywhere.</p>
+          <ul class="audience-bullets">
+            <li>Zero WebViews needed for SDUI</li>
+            <li>Full native accessibility (VoiceOver, TalkBack)</li>
+            <li>Two-way state synced across apps</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LIVE DEMO (SYNTAX TO SCREEN) -->
+    <div class="showcase-panel">
+      <div class="showcase-header">
+        <div>
+          <h2 style="font-size: 20px; font-weight: 800;">Interactive Demo: The Protocol in Action</h2>
+          <p style="font-size: 13px; color: var(--text-muted);">See how the universal markdown markup produces living, native components.</p>
+        </div>
+        <div class="toggle-control" onclick="toggleLoadingState()">
+          <span>Simulate Network Loading:</span>
+          <label class="switch">
+            <input type="checkbox" id="loadingSwitch">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="split-view">
+        <!-- CODE BOX -->
+        <div class="code-box">
+          <div class="code-header">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span>order_tracking.mdui (Universal Markup)</span>
+          </div>
+          <pre><code><span class="code-tag">::: card+skeleton</span> <span class="code-hl">if:!isLoading</span>
+### 📦 Order #MD-9042
+Shipped via FedEx Express Priority.
+
+- **Carrier**: FedEx Priority Overnight
+- **Status**: Out for Delivery · <span class="code-var">{{ syncTime | relativeTime }}</span>
+- **Offer Ends**: <span class="code-var">{{ promoEnds | countdown }}</span>
+
+<span class="code-link">[Track Package](action:trackOrder){primary}</span>
+<span class="code-tag">:::</span></code></pre>
+        </div>
+
+        <!-- LIVE PREVIEW BOX -->
+        <div class="preview-box">
+          <div class="native-card" id="previewCard">
+            <!-- Top Indeterminate Shimmer Line -->
+            <div class="card-progress-bar"></div>
+
+            <div class="card-title shimmer-target">
+              <span>📦</span> Order #MD-9042
+            </div>
+            <div class="card-body shimmer-target">
+              Shipped via FedEx Express Priority. Tracking updates are active.
+            </div>
+
+            <div class="card-details">
+              <div class="detail-row shimmer-target">• <strong>Carrier</strong>: FedEx Priority Overnight</div>
+              <div class="detail-row shimmer-target">• <strong>Status</strong>: Out for Delivery · <span id="relativeTimeDisplay" style="color: #38bdf8;">2m ago</span></div>
+              <div class="detail-row shimmer-target">• <strong>Offer Ends</strong>: <span class="countdown-pill" id="countdownDisplay">04:59</span></div>
+            </div>
+
+            <a class="card-btn shimmer-target" href="#track">Track Package</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THE BIGGEST ADVANTAGE: CONSUMING APP STYLE OVERRIDES -->
+    <div class="override-section">
+      <div>
+        <div class="badge" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7;">👑 The Killer Advantage</div>
+        <h2 style="font-size: 26px; font-weight: 800; margin-top: 6px;">100% Consuming App Style Overrides</h2>
+        <p style="font-size: 14px; color: var(--text-muted); max-width: 840px; margin-top: 4px;">
+          MarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown (e.g. <code>style: promoCard</code>), while the consuming application holds 100% control over the visual presentation, branding, and design system.
+        </p>
+      </div>
+
+      <!-- 3 Inversion-of-Control Tiers -->
+      <div class="tier-cards">
+        <div class="tier-card">
+          <div class="tier-badge">Level 1: Semantic Theme</div>
+          <div class="tier-title">.markdownGroupTheme</div>
+          <div class="tier-desc">Tweak background colors, corner radii, padding, borders, and shadows for any style identifier without rewriting views.</div>
+        </div>
+        <div class="tier-card">
+          <div class="tier-badge">Level 2: Brand Palettes</div>
+          <div class="tier-title">.markdownColorPalette</div>
+          <div class="tier-desc">Plug your design system's exact colors, typography scale, and dark-mode luminance tokens directly into the parser.</div>
+        </div>
+        <div class="tier-card" style="border-color: rgba(99, 102, 241, 0.4);">
+          <div class="tier-badge" style="color: #818cf8;">Level 3: Custom Decorators</div>
+          <div class="tier-title">.markdownBlockStyle</div>
+          <div class="tier-desc">The ultimate power: the host receives raw child content and applies glassmorphism, 3D cards, custom gradients, or custom animations with ZERO layout constraints from MarkdownUI.</div>
+        </div>
+      </div>
+
+      <!-- Interactive Switcher -->
+      <div>
+        <div style="font-size: 14px; font-weight: 700; margin-bottom: 10px; color: #e2e8f0;">Live Interactive Preview: Toggle Consuming Application Styles</div>
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tabStandard" onclick="selectStyleOverride('standard')">Default Apple HIG Card</button>
+          <button class="tab-btn" id="tabGlass" onclick="selectStyleOverride('glass')">Host Override: Frosted Glassmorphism</button>
+          <button class="tab-btn" id="tabNeon" onclick="selectStyleOverride('neon')">Host Override: Cyberpunk Brand</button>
+        </div>
+      </div>
+
+      <div class="split-view">
+        <!-- CODE DISPLAY (MARKDOWN + SWIFT HOST CODE) -->
+        <div class="code-box">
+          <div class="code-header">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span id="overrideCodeFilename">promo_card.mdui + Host Consuming App Override</span>
+          </div>
+          <pre><code id="overrideCodeSnippet">// Markdown Source (.mdui):
+::: promoBanner
+style: promoCard
+---
+### ⚡ Nitro Acceleration
+Provisioning dynamic edge clusters in real time.
+[Upgrade Plan](action:upgrade){primary}
+:::
+
+// Default rendering: Standard HIG rounded card</code></pre>
+        </div>
+
+        <!-- LIVE RESULT DISPLAY -->
+        <div class="preview-box">
+          <div class="override-demo-card style-standard" id="overrideCard">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span id="overrideCardBadge" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 4px;">Standard HIG</span>
+              <span style="font-size: 12px; color: var(--text-muted);">v2.4 Live</span>
+            </div>
+
+            <div style="font-size: 20px; font-weight: 800; color: #fff;" id="overrideCardHeading">⚡ Nitro Acceleration</div>
+            <div style="font-size: 13.5px; color: #cbd5e1;" id="overrideCardDesc">Provisioning dynamic edge clusters in real time across 42 global regions.</div>
+
+            <div style="display: flex; gap: 10px; align-items: center; margin-top: 6px;">
+              <a class="card-btn btn-override" href="#upgrade" id="overrideCardBtn">Upgrade Plan</a>
+              <span style="font-size: 12px; color: var(--text-muted);">$49/mo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IN-DOCUMENT REACTIVE STATE & DATA BINDING -->
+    <div class="databinding-section">
+      <div>
+        <div class="badge" style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); color: #38bdf8;">⚡ Autonomous In-Document Reactivity</div>
+        <h2 style="font-size: 26px; font-weight: 800; margin-top: 6px;">In-Document Reactive State & Binding (<code style="color: #38bdf8;">@key(val)</code>)</h2>
+        <p style="font-size: 14px; color: var(--text-muted); max-width: 860px; margin-top: 4px;">
+          No host code or framework-specific boilerplate needed. MarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using <code style="color: #38bdf8;">@orderStatus("in_progress")</code>, <code style="color: #38bdf8;">@customer("Alex")</code>, and <code style="color: #38bdf8;">@nodes(4)</code>. The document is 100% self-contained and universally portable across Apple, Android, Web, and Flutter.
+        </p>
+      </div>
+
+      <!-- 3 Reactivity Pillars -->
+      <div class="tier-cards">
+        <div class="tier-card" style="border-color: rgba(56, 189, 248, 0.25);">
+          <div class="tier-badge" style="color: #38bdf8;">Pillar 1: Self-Contained Declarations</div>
+          <div class="tier-title">In-Document State (@key)</div>
+          <div class="tier-desc">Declare strings, numbers, booleans, dates, or JSON objects directly in markdown: <code>@orderStatus("in_progress")</code>, <code>@nodes(4)</code>. Silently ingested into the document state dictionary.</div>
+        </div>
+        <div class="tier-card" style="border-color: rgba(16, 185, 129, 0.25);">
+          <div class="tier-badge" style="color: #34d399;">Pillar 2: Zero-Lag In-Place Writes</div>
+          <div class="tier-title">Bi-Directional Action Mutations</div>
+          <div class="tier-desc">User input fields (<code>??? note</code>) and in-document button actions (<code>action:set:orderStatus="completed"</code>) mutate variables instantly without network roundtrips.</div>
+        </div>
+        <div class="tier-card" style="border-color: rgba(245, 158, 11, 0.25);">
+          <div class="tier-badge" style="color: #fbbf24;">Pillar 3: Dynamic Branching</div>
+          <div class="tier-title">State-Driven Conditionals</div>
+          <div class="tier-desc">Blocks like <code>::: card if: @orderStatus == "completed"</code> or <code>::: card if: @isVip</code> mount, transition, and unmount instantly as bound state variables change.</div>
+        </div>
+      </div>
+
+      <!-- Interactive Binding Studio -->
+      <div class="binding-studio">
+        <!-- In-Document State Controller -->
+        <div class="host-state-panel">
+          <div class="host-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 16px;">⚡</span>
+              <span style="font-size: 14px; font-weight: 700; color: #f1f5f9;">In-Document State Controller (@key)</span>
+            </div>
+            <div class="sync-indicator">
+              <span class="sync-pulse"></span>
+              Reactive State Live
+            </div>
+          </div>
+
+          <div class="state-field">
+            <label>Order Status (@orderStatus)</label>
+            <select class="state-input" id="hostOrderStatusSelect" style="cursor: pointer;">
+              <option value="pending">pending</option>
+              <option value="in_progress" selected>in_progress</option>
+              <option value="completed">completed</option>
+            </select>
+          </div>
+
+          <div class="state-field">
+            <label>Customer Name (@customer)</label>
+            <input type="text" class="state-input" id="hostCustomerInput" value="Alex Rivera" placeholder="Enter name...">
+          </div>
+
+          <div class="state-field">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label>Cluster Nodes (@nodes)</label>
+              <span id="sliderValueLabel" style="font-size: 13px; font-weight: 700; color: #38bdf8;">4 Nodes</span>
+            </div>
+            <input type="range" class="range-slider" id="hostNodesSlider" min="1" max="10" value="4">
+          </div>
+
+          <div class="state-field" style="flex-direction: row; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.03); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+            <div>
+              <div style="font-size: 13.5px; font-weight: 600; color: #fff;">Enterprise VIP Tier (@isVip)</div>
+              <div style="font-size: 11.5px; color: var(--text-muted);">Triggers dynamic ::: card if: @isVip discount</div>
+            </div>
+            <input type="checkbox" id="hostVipCheckbox" checked style="width: 18px; height: 18px; accent-color: #f59e0b; cursor: pointer;">
+          </div>
+
+          <div class="state-field">
+            <label>MarkdownUI Internal State Inspector</label>
+            <div class="state-json-box" id="hostJsonPreview">{
+  "orderStatus": "in_progress",
+  "customer": "Alex Rivera",
+  "nodes": 4,
+  "isVip": true,
+  "note": "Standard rollout"
+}</div>
+          </div>
+        </div>
+
+        <!-- Rendered MarkdownUI View Side -->
+        <div class="markdown-rendered-panel">
+          <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 16px;">📄</span>
+              <span style="font-size: 14px; font-weight: 700; color: #f1f5f9;">Rendered MarkdownUI View</span>
+            </div>
+            <span id="bindOrderStatusBadge" style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #38bdf8; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.3); padding: 3px 10px; border-radius: 4px;">IN_PROGRESS</span>
+          </div>
+
+          <div>
+            <div style="font-size: 20px; font-weight: 800; color: #fff;">
+              Welcome back, <span id="bindCustomer" style="color: #38bdf8; text-decoration: underline; text-decoration-color: rgba(56,189,248,0.4);">Alex Rivera</span>!
+            </div>
+            <div style="font-size: 13px; color: #cbd5e1; margin-top: 4px;">
+              Order Status: <strong id="bindOrderStatusText" style="color: #fff; text-transform: uppercase;">IN_PROGRESS</strong> · Provisioning edge nodes in real time.
+            </div>
+          </div>
+
+          <!-- Dynamic Metrics Grid -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;">
+              <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Active Nodes ({{ nodes }})</div>
+              <div style="font-size: 22px; font-weight: 800; color: #fff; margin-top: 2px;" id="bindNodes">4</div>
+              <div style="font-size: 11px; color: #64748b;">@ $99/mo per node</div>
+            </div>
+            <div style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;">
+              <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Subtotal ({{ nodes * 99 | currency }})</div>
+              <div style="font-size: 22px; font-weight: 800; color: #38bdf8; margin-top: 2px;" id="bindSubtotal">$396.00</div>
+              <div style="font-size: 11px; color: #64748b;">Billed monthly</div>
+            </div>
+          </div>
+
+          <!-- Conditional VIP Banner (::: card if: @isVip) -->
+          <div class="vip-card-banner" id="vipBanner">
+            <span style="font-size: 24px;">👑</span>
+            <div style="flex: 1;">
+              <div style="font-size: 13.5px; font-weight: 700; color: #fbbf24;">::: card if: @isVip (VIP Discount Applied)</div>
+              <div style="font-size: 12px; color: #fde68a;">Enterprise partner rate activated (-20%). New monthly total: <strong id="bindVipTotal" style="color: #fff; font-size: 13px;">$316.80</strong></div>
+            </div>
+          </div>
+
+          <!-- Conditional Completed Banner (::: card if: @orderStatus == "completed") -->
+          <div class="vip-card-banner hidden" id="completedBanner" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(5, 150, 105, 0.28) 100%); border-color: rgba(16, 185, 129, 0.5);">
+            <span style="font-size: 24px;">✅</span>
+            <div style="flex: 1;">
+              <div style="font-size: 13.5px; font-weight: 700; color: #34d399;">::: card if: @orderStatus == "completed"</div>
+              <div style="font-size: 12px; color: #a7f3d0;">All 4 edge cluster nodes are verified, deployed, and serving traffic globally.</div>
+            </div>
+          </div>
+
+          <!-- In-Document Input Field (Writes back to Document State!) -->
+          <div class="state-field" style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <label style="color: #e2e8f0;">Markdown Field: <code style="color: #38bdf8; text-transform: none;">??? note "Add deployment note..."</code></label>
+              <span style="font-size: 10px; color: #34d399; font-weight: 700;">✍️ Writes to Document State</span>
+            </div>
+            <input type="text" class="state-input" id="markdownNoteInput" value="Standard rollout" placeholder="Type here to write back to State..." style="background: rgba(0,0,0,0.4); margin-top: 4px;">
+          </div>
+
+          <!-- Document Action Buttons -->
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button class="card-btn" style="background: #38bdf8; color: #000; font-weight: 700;" onclick="incrementNodesFromMarkdown()">+ Add Node (action:set:nodes)</button>
+            <button class="card-btn" style="background: #10b981; color: #000; font-weight: 700;" onclick="setOrderStatusFromMarkdown('completed')">Complete Order (action:set:orderStatus="completed")</button>
+            <button class="card-btn" style="background: rgba(255,255,255,0.08); color: #fff;" onclick="toggleVipFromMarkdown()">Toggle VIP (action:toggle:isVip)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PURE MARKDOWNUI PROTOCOL SPEC (NO HOST CODE NEEDED) -->
+      <div class="code-box">
+        <div class="code-header">
+          <span class="dot dot-red"></span>
+          <span class="dot dot-yellow"></span>
+          <span class="dot dot-green"></span>
+          <span>Pure MarkdownUI Document (.mdui) — Zero Host Code Needed</span>
+        </div>
+        <pre><code><!-- 1. Pure In-Document State Declarations -->
+@orderStatus("in_progress")
+@customer("Alex Rivera")
+@nodes(4)
+@isVip(true)
+
+<!-- 2. Dynamic Interpolation & Math Evaluation -->
+### Welcome back, {{ customer }}!
+Status: {{ orderStatus || uppercase }{.bold, #38bdf8}
+Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
+
+<!-- 3. Dynamic Conditional Cards Bound to State -->
+::: card if: @isVip
+👑 20% Enterprise VIP Discount applied: {{ nodes * 99 * 0.8 || currency }}/mo
+:::
+
+::: card if: @orderStatus == "completed"
+✅ Order confirmed and live across all global regions!
+:::
+
+<!-- 4. Form Inputs & In-Document State Action Triggers -->
+??? note "Add deployment note..."
+[+ Add Node](action:set:nodes={{ nodes + 1 }}){primary}
+[Complete Order](action:set:orderStatus="completed"){success}</code></pre>
+      </div>
+
+      <!-- DATA INTERPOLATION POLICY & EVALUATOR -->
+      <div class="interp-policy-box">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #c084fc;">Pipeline Architecture</div>
+            <h3 style="font-size: 18px; font-weight: 800; color: #fff; margin-top: 4px;">Data Interpolation Policy (<code style="color: #c084fc;">{{ key | fallback | format }{ style }}</code>)</h3>
+            <p style="font-size: 13px; color: var(--text-muted); margin-top: 2px; max-width: 820px;">
+              MarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
+            </p>
+          </div>
+          <span style="font-size: 11px; font-weight: 700; color: #c084fc; background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3); padding: 4px 10px; border-radius: 9999px;">AST Native Filter Pipeline</span>
+        </div>
+
+        <!-- 4-Segment Anatomy -->
+        <div class="interp-anatomy-grid">
+          <div class="interp-seg" style="border-color: rgba(56, 189, 248, 0.4);">
+            <div class="interp-seg-title" style="color: #38bdf8;">1. Key / Expression</div>
+            <div class="interp-seg-code">nodes * 99</div>
+            <div class="interp-seg-desc">Variable key, dot path (<code>user.name</code>), or math (<code>+ - * / %</code>).</div>
+          </div>
+          <div class="interp-seg" style="border-color: rgba(16, 185, 129, 0.4);">
+            <div class="interp-seg-title" style="color: #34d399;">2. Defensive Fallback</div>
+            <div class="interp-seg-code">| "Valued Guest"</div>
+            <div class="interp-seg-desc">Defensive fallback text rendered if the variable is absent or nil.</div>
+          </div>
+          <div class="interp-seg" style="border-color: rgba(245, 158, 11, 0.4);">
+            <div class="interp-seg-title" style="color: #fbbf24;">3. Format Filter</div>
+            <div class="interp-seg-code">| currency</div>
+            <div class="interp-seg-desc">Transforms value: <code>currency</code>, <code>percent</code>, <code>date</code>, <code>phone</code>, <code>mask</code>.</div>
+          </div>
+          <div class="interp-seg" style="border-color: rgba(236, 72, 153, 0.4);">
+            <div class="interp-seg-title" style="color: #f472b6;">4. Inline Style</div>
+            <div class="interp-seg-code">{.bold, #38bdf8}</div>
+            <div class="interp-seg-desc">Applies font weight, color, or design tokens to the interpolated span.</div>
+          </div>
+        </div>
+
+        <!-- Interactive Interpolation Playground -->
+        <div class="interp-tester">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span style="font-size: 12.5px; font-weight: 700; color: #e2e8f0;">Live Pipeline Tester: Select or Click an Interpolation Pattern</span>
+            <span style="font-size: 11px; color: var(--text-muted);">Reactive against live $orderState</span>
+          </div>
+
+          <div class="interp-presets">
+            <button class="interp-preset-btn active" id="btnInterp1" onclick="testInterpolation('nodes_currency', this)">{{ nodes * 99 || currency }}</button>
+            <button class="interp-preset-btn" id="btnInterp2" onclick="testInterpolation('customer_fallback', this)">{{ customer | "Valued Guest" }}</button>
+            <button class="interp-preset-btn" id="btnInterp3" onclick="testInterpolation('phone_mask', this)">{{ phone || (###) ###-#### }}</button>
+            <button class="interp-preset-btn" id="btnInterp4" onclick="testInterpolation('discount_percent', this)">{{ discount || percent }}</button>
+            <button class="interp-preset-btn" id="btnInterp5" onclick="testInterpolation('status_styled', this)">{{ status || uppercase }{.bold, #10b981}}</button>
+            <button class="interp-preset-btn" id="btnInterp6" onclick="testInterpolation('relative_time', this)">{{ createdAt || relativetime }}</button>
+          </div>
+
+          <div class="interp-result-box">
+            <div>
+              <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #94a3b8; letter-spacing: 0.05em;">Compiled Expression</div>
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #c084fc; margin-top: 2px;" id="interpExprDisplay">{{ nodes * 99 || currency }}</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <span style="font-size: 16px; color: #64748b;">➔</span>
+              <div style="text-align: right;">
+                <div style="font-size: 11px; text-transform: uppercase; font-weight: 700; color: #94a3b8; letter-spacing: 0.05em;">Evaluated Output</div>
+                <div style="font-size: 18px; font-weight: 800; color: #fff; margin-top: 2px;" id="interpResultDisplay">$396.00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter Reference Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; font-size: 12px; color: #94a3b8; background: rgba(0,0,0,0.25); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+          <div><strong style="color: #fff;">currency</strong>: $1,250.00</div>
+          <div><strong style="color: #fff;">percent</strong>: 20%</div>
+          <div><strong style="color: #fff;">number</strong>: 12,450</div>
+          <div><strong style="color: #fff;">phone / mask</strong>: (###) ###-####</div>
+          <div><strong style="color: #fff;">date-short</strong>: 9/27/26</div>
+          <div><strong style="color: #fff;">relativetime</strong>: 2m ago</div>
+          <div><strong style="color: #fff;">uppercase</strong>: ACTIVE</div>
+          <div><strong style="color: #fff;">countdown</strong>: 04:59</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUICK SYNTAX CHEAT SHEET -->
+    <div class="cheatsheet-section">
+      <h3 style="font-size: 18px; font-weight: 700;">Cheatsheet: MarkdownUI Protocol Core Specs</h3>
+      <table class="cheatsheet-table">
+        <thead>
+          <tr>
+            <th>Protocol Feature</th>
+            <th>Markup Syntax</th>
+            <th>Universal Behavior Across Renderers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>In-Document State & Binding</strong></td>
+            <td><span class="code-tag-sm">@key(val)</span> (e.g. <span class="code-tag-sm">@orderStatus("pending")</span>)</td>
+            <td>Declares reactive state directly in markdown; consumes silently and binds to interpolations, conditionals, and forms with zero host code.</td>
+          </tr>
+          <tr>
+            <td><strong>Data Interpolation</strong></td>
+            <td><span class="code-tag-sm">{{ customer | default:"Guest" }}</span></td>
+            <td>Inline variable evaluation with format filters (<code>currency</code>, <code>plural</code>, <code>relativeTime</code>, arithmetic).</td>
+          </tr>
+          <tr>
+            <td><strong>Reactive Conditionals</strong></td>
+            <td><span class="code-tag-sm">::: card if: @isVip</span></td>
+            <td>Mounts, transitions, and unmounts views dynamically as the bound boolean/expression updates.</td>
+          </tr>
+          <tr>
+            <td><strong>State Action Trigger</strong></td>
+            <td><span class="code-tag-sm">[+ Node](action:set:nodes=5)</span></td>
+            <td>Directly mutates the host state dictionary on user click without network roundtrips.</td>
+          </tr>
+          <tr>
+            <td><strong>Compound Skeletons</strong></td>
+            <td><span class="code-tag-sm">::: card+skeleton if:!isLoading</span></td>
+            <td>Renders real content when ready, or a 120 FPS shimmering placeholder skeleton while loading.</td>
+          </tr>
+          <tr>
+            <td><strong>Live Countdowns</strong></td>
+            <td><span class="code-tag-sm">{{ promoEnds | countdown }}</span></td>
+            <td>Live decrementing timer (<code>04:59</code> → <code>04:58</code>) ticked every second by client timeline schedules.</td>
+          </tr>
+          <tr>
+            <td><strong>Relative Timestamps</strong></td>
+            <td><span class="code-tag-sm">{{ lastSync | relativeTime }}</span></td>
+            <td>Calculates human elapsed intervals (<code>just now</code>, <code>2m ago</code>) against the client's local system clock.</td>
+          </tr>
+          <tr>
+            <td><strong>Interactive Inputs</strong></td>
+            <td><span class="code-tag-sm">??? plan typeOf:picker</span></td>
+            <td>Inflates native segmented pickers (iOS), radio chips (Android), or select menus (Web).</td>
+          </tr>
+          <tr>
+            <td><strong>Semantic Action Triggers</strong></td>
+            <td><span class="code-tag-sm">[Submit](action:checkout){primary}</span></td>
+            <td>Dispatches platform-native event payloads to the host app or LLM agent.</td>
+          </tr>
+          <tr>
+            <td><strong>Adaptive Flex Layout</strong></td>
+            <td><span class="code-tag-sm">::: auto</span></td>
+            <td>Intelligent content-driven flex layout: elements &gt;70% width claim full rows, while compact elements share rows dynamically.</td>
+          </tr>
+          <tr>
+            <td><strong>Wrapping Flow Chips</strong></td>
+            <td><span class="code-tag-sm">::: flow</span></td>
+            <td>Content-hugging flex flow: chips, tags, and pills wrap naturally across lines without clipping.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="footer">
+      The MarkdownUI (MDUI) Protocol · Open Specification for Server-Driven UI & AI Canvases · Implementable Across All Platforms
+    </footer>
+
+  </div>
+
+  <script>
+    // Live countdown ticker simulation
+    let secondsLeft = 299;
+    const countdownEl = document.getElementById('countdownDisplay');
+    setInterval(() => {
+      if (secondsLeft > 0) {
+        secondsLeft--;
+        const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
+        const s = (secondsLeft % 60).toString().padStart(2, '0');
+        countdownEl.innerText = `${m}:${s}`;
+      }
+    }, 1000);
+
+    // Toggle Skeleton Loading State
+    const cardEl = document.getElementById('previewCard');
+    const switchEl = document.getElementById('loadingSwitch');
+
+    function toggleLoadingState() {
+      switchEl.checked = !switchEl.checked;
+      updateLoadingUI();
+    }
+
+    switchEl.addEventListener('change', (e) => {
+      e.stopPropagation();
+      updateLoadingUI();
+    });
+
+    function updateLoadingUI() {
+      if (switchEl.checked) {
+        cardEl.classList.add('is-loading');
+      } else {
+        cardEl.classList.remove('is-loading');
+      }
+    }
+
+    // Style Override Switcher
+    function selectStyleOverride(style) {
+      const card = document.getElementById('overrideCard');
+      const badge = document.getElementById('overrideCardBadge');
+      const snippet = document.getElementById('overrideCodeSnippet');
+      const tabStandard = document.getElementById('tabStandard');
+      const tabGlass = document.getElementById('tabGlass');
+      const tabNeon = document.getElementById('tabNeon');
+
+      tabStandard.classList.remove('active');
+      tabGlass.classList.remove('active');
+      tabNeon.classList.remove('active');
+
+      card.classList.remove('style-standard', 'style-glass', 'style-neon');
+
+      if (style === 'standard') {
+        tabStandard.classList.add('active');
+        card.classList.add('style-standard');
+        badge.innerText = 'Standard HIG';
+        badge.style.color = '#94a3b8';
+        badge.style.background = 'rgba(255,255,255,0.06)';
+        snippet.innerText = `// Markdown Source (.mdui):
+::: promoBanner
+style: promoCard
+---
+### ⚡ Nitro Acceleration
+Provisioning dynamic edge clusters in real time.
+[Upgrade Plan](action:upgrade){primary}
+:::
+
+// Default rendering: Standard HIG rounded card`;
+      } else if (style === 'glass') {
+        tabGlass.classList.add('active');
+        card.classList.add('style-glass');
+        badge.innerText = 'Host Override: Glassmorphic';
+        badge.style.color = '#c084fc';
+        badge.style.background = 'rgba(168, 85, 247, 0.2)';
+        snippet.innerText = `// Host SwiftUI Override (.markdownBlockStyle):
+MarkdownView(markdown: doc)
+    .markdownBlockStyle(.group, style: .custom("promoCard")) { config in
+        VStack(alignment: .leading, spacing: 14) {
+            config.content
+        }
+        .padding(24)
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(.ultraThinMaterial)
+                .overlay(RoundedRectangle(cornerRadius: 16)
+                    .stroke(LinearGradient(colors: [.indigo, .purple], 
+                                           startPoint: .topLeading, 
+                                           endPoint: .bottomTrailing), lineWidth: 1.5))
+        )
+    }`;
+      } else if (style === 'neon') {
+        tabNeon.classList.add('active');
+        card.classList.add('style-neon');
+        badge.innerText = 'Host Override: Cyberpunk';
+        badge.style.color = '#10b981';
+        badge.style.background = 'rgba(16, 185, 129, 0.2)';
+        snippet.innerText = `// Host SwiftUI Override (.markdownBlockStyle):
+MarkdownView(markdown: doc)
+    .markdownBlockStyle(.group, style: .custom("promoCard")) { config in
+        VStack(alignment: .leading, spacing: 12) {
+            config.content
+        }
+        .padding(24)
+        .background(Color.black)
+        .overlay(Rectangle().stroke(Color.green, lineWidth: 2))
+        .shadow(color: Color.green.opacity(0.3), radius: 15)
+    }`;
+      }
+    }
+
+    // In-Document Data Binding Interactive Studio Logic
+    const hostOrderStatusSelect = document.getElementById('hostOrderStatusSelect');
+    const hostCustomerInput = document.getElementById('hostCustomerInput');
+    const hostNodesSlider = document.getElementById('hostNodesSlider');
+    const hostVipCheckbox = document.getElementById('hostVipCheckbox');
+    const sliderValueLabel = document.getElementById('sliderValueLabel');
+    const hostJsonPreview = document.getElementById('hostJsonPreview');
+
+    const bindOrderStatusBadge = document.getElementById('bindOrderStatusBadge');
+    const bindOrderStatusText = document.getElementById('bindOrderStatusText');
+    const completedBanner = document.getElementById('completedBanner');
+    const bindCustomer = document.getElementById('bindCustomer');
+    const bindNodes = document.getElementById('bindNodes');
+    const bindSubtotal = document.getElementById('bindSubtotal');
+    const vipBanner = document.getElementById('vipBanner');
+    const bindVipTotal = document.getElementById('bindVipTotal');
+    const markdownNoteInput = document.getElementById('markdownNoteInput');
+
+    let bindingState = {
+      orderStatus: 'in_progress',
+      customer: 'Alex Rivera',
+      nodes: 4,
+      isVip: true,
+      note: 'Standard rollout'
+    };
+
+    function updateBindingUI() {
+      // Sync State Controls
+      if (hostOrderStatusSelect) hostOrderStatusSelect.value = bindingState.orderStatus;
+      hostCustomerInput.value = bindingState.customer;
+      hostNodesSlider.value = bindingState.nodes;
+      hostVipCheckbox.checked = bindingState.isVip;
+      sliderValueLabel.innerText = `${bindingState.nodes} Nodes`;
+
+      // Sync Markdown Rendered Components
+      if (bindOrderStatusBadge) {
+        bindOrderStatusBadge.innerText = bindingState.orderStatus.toUpperCase();
+        if (bindingState.orderStatus === 'completed') {
+          bindOrderStatusBadge.style.color = '#34d399';
+          bindOrderStatusBadge.style.borderColor = 'rgba(52,211,153,0.5)';
+          bindOrderStatusBadge.style.background = 'rgba(16,185,129,0.15)';
+        } else {
+          bindOrderStatusBadge.style.color = '#38bdf8';
+          bindOrderStatusBadge.style.borderColor = 'rgba(56,189,248,0.3)';
+          bindOrderStatusBadge.style.background = 'rgba(56,189,248,0.15)';
+        }
+      }
+      if (bindOrderStatusText) {
+        bindOrderStatusText.innerText = bindingState.orderStatus.toUpperCase();
+      }
+
+      if (completedBanner) {
+        if (bindingState.orderStatus === 'completed') {
+          completedBanner.classList.remove('hidden');
+        } else {
+          completedBanner.classList.add('hidden');
+        }
+      }
+
+      bindCustomer.innerText = bindingState.customer.trim() ? bindingState.customer : 'Guest';
+      bindNodes.innerText = bindingState.nodes;
+      const subtotal = bindingState.nodes * 99;
+      bindSubtotal.innerText = `$${subtotal.toFixed(2)}`;
+
+      if (bindingState.isVip) {
+        vipBanner.classList.remove('hidden');
+        const discounted = subtotal * 0.8;
+        bindVipTotal.innerText = `$${discounted.toFixed(2)}`;
+      } else {
+        vipBanner.classList.add('hidden');
+      }
+
+      markdownNoteInput.value = bindingState.note;
+
+      // Update JSON State Inspector
+      hostJsonPreview.innerText = JSON.stringify(bindingState, null, 2);
+    }
+
+    if (hostCustomerInput && hostNodesSlider && hostVipCheckbox) {
+      if (hostOrderStatusSelect) {
+        hostOrderStatusSelect.addEventListener('change', (e) => {
+          bindingState.orderStatus = e.target.value;
+          updateBindingUI();
+        });
+      }
+
+      hostCustomerInput.addEventListener('input', (e) => {
+        bindingState.customer = e.target.value;
+        updateBindingUI();
+      });
+
+      hostNodesSlider.addEventListener('input', (e) => {
+        bindingState.nodes = parseInt(e.target.value, 10);
+        updateBindingUI();
+      });
+
+      hostVipCheckbox.addEventListener('change', (e) => {
+        bindingState.isVip = e.target.checked;
+        updateBindingUI();
+      });
+
+      markdownNoteInput.addEventListener('input', (e) => {
+        bindingState.note = e.target.value;
+        updateBindingUI();
+      });
+
+      // Initial sync on load
+      updateBindingUI();
+    }
+
+    function setOrderStatusFromMarkdown(newStatus) {
+      bindingState.orderStatus = newStatus;
+      updateBindingUI();
+    }
+
+    function incrementNodesFromMarkdown() {
+      if (bindingState.nodes < 10) {
+        bindingState.nodes += 1;
+        updateBindingUI();
+      }
+    }
+
+    function toggleVipFromMarkdown() {
+      bindingState.isVip = !bindingState.isVip;
+      updateBindingUI();
+    }
+
+    // Interactive Interpolation Tester Logic
+    let currentInterpPreset = 'nodes_currency';
+    const interpExprDisplay = document.getElementById('interpExprDisplay');
+    const interpResultDisplay = document.getElementById('interpResultDisplay');
+
+    function testInterpolation(preset, btnEl) {
+      currentInterpPreset = preset;
+      if (btnEl) {
+        document.querySelectorAll('.interp-preset-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      renderActiveInterpolation();
+    }
+
+    function renderActiveInterpolation() {
+      if (!interpExprDisplay || !interpResultDisplay) return;
+
+      const subtotal = bindingState.nodes * 99;
+      const customer = bindingState.customer.trim() ? bindingState.customer : 'Valued Guest';
+
+      switch (currentInterpPreset) {
+        case 'nodes_currency':
+          interpExprDisplay.innerText = '{{ nodes * 99 || currency }}';
+          interpResultDisplay.innerHTML = `<span style="color: #38bdf8; font-weight: 800;">$${subtotal.toFixed(2)}</span>`;
+          break;
+        case 'customer_fallback':
+          interpExprDisplay.innerText = '{{ customer | "Valued Guest" }}';
+          interpResultDisplay.innerHTML = `<span style="color: #fff; font-weight: 700;">${customer}</span>`;
+          break;
+        case 'phone_mask':
+          interpExprDisplay.innerText = '{{ phone || (###) ###-#### }}';
+          interpResultDisplay.innerHTML = `<span style="color: #a78bfa; font-family: monospace;">(415) 555-0192</span>`;
+          break;
+        case 'discount_percent':
+          interpExprDisplay.innerText = '{{ discount || percent }}';
+          const pct = bindingState.isVip ? '20%' : '0%';
+          interpResultDisplay.innerHTML = `<span style="color: #fbbf24; font-weight: 800;">${pct}</span>`;
+          break;
+        case 'status_styled':
+          interpExprDisplay.innerText = '{{ status || uppercase }{.bold, #10b981}}';
+          interpResultDisplay.innerHTML = `<span style="color: #10b981; font-weight: 800; text-shadow: 0 0 12px rgba(16,185,129,0.5); letter-spacing: 0.05em;">ACTIVE</span>`;
+          break;
+        case 'relative_time':
+          interpExprDisplay.innerText = '{{ createdAt || relativetime }}';
+          interpResultDisplay.innerHTML = `<span style="color: #94a3b8; font-style: italic;">just now</span>`;
+          break;
+      }
+    }
+
+    // Attach to updateBindingUI so live adjustments in Host panel update the interpolation tester too!
+    const originalUpdateBindingUI = updateBindingUI;
+    updateBindingUI = function() {
+      originalUpdateBindingUI();
+      renderActiveInterpolation();
+    };
+  </script>
+</body>
+</html>
