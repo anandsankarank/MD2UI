@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MarkdownUI: The Universal UI Protocol</title>
+  <title>AMarkdownUI: The Universal UI Protocol</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -185,10 +185,17 @@
     }
 
     .platform-pill-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
       margin-top: 4px;
+    }
+
+    @media (max-width: 960px) {
+      .platform-pill-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      }
     }
 
     .platform-pill {
@@ -982,15 +989,15 @@
     <header class="hero-header">
       <div class="badge-bar">
         <div class="badge">🌐 Open UI Specification</div>
-        <div class="badge badge-platforms">🍏 iOS / macOS · 🤖 Android · 💻 Web · 🎯 Flutter</div>
+        <div class="badge badge-platforms">🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web</div>
       </div>
-      <h1>MarkdownUI: The Universal UI Protocol</h1>
+      <h1>AMarkdownUI: The Universal UI Protocol</h1>
       <p class="subtitle">A technology-agnostic UI protocol. Write one plaintext Markdown document and stream it everywhere. Native renderers inflate it into 100% native widgets on Apple, Android, and Web.</p>
     </header>
 
     <!-- PROTOCOL ARCHITECTURE MAP (ONE PROTOCOL, ANY PLATFORM) -->
     <div class="protocol-diagram">
-      <div class="diagram-title">The MarkdownUI (MDUI) Protocol Architecture</div>
+      <div class="diagram-title">The AMarkdownUI (MDUI) Protocol Architecture</div>
       <div class="protocol-columns">
         
         <!-- COLUMN 1: UNIVERSAL FEEDS -->
@@ -1046,29 +1053,22 @@
             <div class="platform-pill">
               <span>🍏</span>
               <div>
-                <strong>SwiftUI</strong>
-                <div style="font-size: 11px; color: var(--text-muted);">Apple Metal Native</div>
+                <strong>Swift</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">iOS / macOS · SwiftUI</div>
               </div>
             </div>
             <div class="platform-pill">
               <span>🤖</span>
               <div>
-                <strong>Compose</strong>
-                <div style="font-size: 11px; color: var(--text-muted);">Android Material 3</div>
+                <strong>Kotlin</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">Android · Jetpack Compose</div>
               </div>
             </div>
             <div class="platform-pill">
               <span>🌐</span>
               <div>
-                <strong>React / Web</strong>
-                <div style="font-size: 11px; color: var(--text-muted);">DOM & Web Comps</div>
-              </div>
-            </div>
-            <div class="platform-pill">
-              <span>🎯</span>
-              <div>
-                <strong>Flutter</strong>
-                <div style="font-size: 11px; color: var(--text-muted);">Canvas / Impeller</div>
+                <strong>Web</strong>
+                <div style="font-size: 11px; color: var(--text-muted);">DOM & React Components</div>
               </div>
             </div>
           </div>
@@ -1143,7 +1143,7 @@
             <div class="audience-icon">💻</div>
             <div>
               <div class="audience-title">Frontend & Mobile Devs</div>
-              <div class="audience-role">SwiftUI, Compose, React</div>
+              <div class="audience-role">Swift, Kotlin, Web</div>
             </div>
           </div>
           <div class="audience-value">"Zero Duplicate Boilerplate"</div>
@@ -1226,7 +1226,7 @@ Shipped via FedEx Express Priority.
         <div class="badge" style="background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7;">👑 The Killer Advantage</div>
         <h2 style="font-size: 26px; font-weight: 800; margin-top: 6px;">100% Consuming App Style Overrides</h2>
         <p style="font-size: 14px; color: var(--text-muted); max-width: 840px; margin-top: 4px;">
-          MarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown (e.g. <code>style: promoCard</code>), while the consuming application holds 100% control over the visual presentation, branding, and design system.
+          AMarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown (e.g. <code>style: promoCard</code>), while the consuming application holds 100% control over the visual presentation, branding, and design system.
         </p>
       </div>
 
@@ -1245,7 +1245,7 @@ Shipped via FedEx Express Priority.
         <div class="tier-card" style="border-color: rgba(99, 102, 241, 0.4);">
           <div class="tier-badge" style="color: #818cf8;">Level 3: Custom Decorators</div>
           <div class="tier-title">.markdownBlockStyle</div>
-          <div class="tier-desc">The ultimate power: the host receives raw child content and applies glassmorphism, 3D cards, custom gradients, or custom animations with ZERO layout constraints from MarkdownUI.</div>
+          <div class="tier-desc">The ultimate power: the host receives raw child content and applies glassmorphism, 3D cards, custom gradients, or custom animations with ZERO layout constraints from AMarkdownUI.</div>
         </div>
       </div>
 
@@ -1306,7 +1306,7 @@ Provisioning dynamic edge clusters in real time.
         <div class="badge" style="background: rgba(56, 189, 248, 0.15); border-color: rgba(56, 189, 248, 0.35); color: #38bdf8;">⚡ Autonomous In-Document Reactivity</div>
         <h2 style="font-size: 26px; font-weight: 800; margin-top: 6px;">In-Document Reactive State & Binding (<code style="color: #38bdf8;">@key(val)</code>)</h2>
         <p style="font-size: 14px; color: var(--text-muted); max-width: 860px; margin-top: 4px;">
-          No host code or framework-specific boilerplate needed. MarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using <code style="color: #38bdf8;">@orderStatus("in_progress")</code>, <code style="color: #38bdf8;">@customer("Alex")</code>, and <code style="color: #38bdf8;">@nodes(4)</code>. The document is 100% self-contained and universally portable across Apple, Android, Web, and Flutter.
+          No host code or framework-specific boilerplate needed. AMarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using <code style="color: #38bdf8;">@orderStatus("in_progress")</code>, <code style="color: #38bdf8;">@customer("Alex")</code>, and <code style="color: #38bdf8;">@nodes(4)</code>. The document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
         </p>
       </div>
 
@@ -1375,7 +1375,7 @@ Provisioning dynamic edge clusters in real time.
           </div>
 
           <div class="state-field">
-            <label>MarkdownUI Internal State Inspector</label>
+            <label>AMarkdownUI Internal State Inspector</label>
             <div class="state-json-box" id="hostJsonPreview">{
   "orderStatus": "in_progress",
   "customer": "Alex Rivera",
@@ -1386,12 +1386,12 @@ Provisioning dynamic edge clusters in real time.
           </div>
         </div>
 
-        <!-- Rendered MarkdownUI View Side -->
+        <!-- Rendered AMarkdownUI View Side -->
         <div class="markdown-rendered-panel">
           <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 12px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 16px;">📄</span>
-              <span style="font-size: 14px; font-weight: 700; color: #f1f5f9;">Rendered MarkdownUI View</span>
+              <span style="font-size: 14px; font-weight: 700; color: #f1f5f9;">Rendered AMarkdownUI View</span>
             </div>
             <span id="bindOrderStatusBadge" style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #38bdf8; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.3); padding: 3px 10px; border-radius: 4px;">IN_PROGRESS</span>
           </div>
@@ -1455,13 +1455,13 @@ Provisioning dynamic edge clusters in real time.
         </div>
       </div>
 
-      <!-- PURE MARKDOWNUI PROTOCOL SPEC (NO HOST CODE NEEDED) -->
+      <!-- PURE AMARKDOWNUI PROTOCOL SPEC (NO HOST CODE NEEDED) -->
       <div class="code-box">
         <div class="code-header">
           <span class="dot dot-red"></span>
           <span class="dot dot-yellow"></span>
           <span class="dot dot-green"></span>
-          <span>Pure MarkdownUI Document (.mdui) — Zero Host Code Needed</span>
+          <span>Pure AMarkdownUI Document (.mdui) — Zero Host Code Needed</span>
         </div>
         <pre><code><!-- 1. Pure In-Document State Declarations -->
 @orderStatus("in_progress")
@@ -1496,7 +1496,7 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
             <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #c084fc;">Pipeline Architecture</div>
             <h3 style="font-size: 18px; font-weight: 800; color: #fff; margin-top: 4px;">Data Interpolation Policy (<code style="color: #c084fc;">{{ key | fallback | format }{ style }}</code>)</h3>
             <p style="font-size: 13px; color: var(--text-muted); margin-top: 2px; max-width: 820px;">
-              MarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
+              AMarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
             </p>
           </div>
           <span style="font-size: 11px; font-weight: 700; color: #c084fc; background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.3); padding: 4px 10px; border-radius: 9999px;">AST Native Filter Pipeline</span>
@@ -1573,7 +1573,7 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
 
     <!-- QUICK SYNTAX CHEAT SHEET -->
     <div class="cheatsheet-section">
-      <h3 style="font-size: 18px; font-weight: 700;">Cheatsheet: MarkdownUI Protocol Core Specs</h3>
+      <h3 style="font-size: 18px; font-weight: 700;">Cheatsheet: AMarkdownUI Protocol Core Specs</h3>
       <table class="cheatsheet-table">
         <thead>
           <tr>
@@ -1643,7 +1643,7 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
     </div>
 
     <footer class="footer">
-      The MarkdownUI (MDUI) Protocol · Open Specification for Server-Driven UI & AI Canvases · Implementable Across All Platforms
+      The AMarkdownUI (MDUI) Protocol · Open Specification for Server-Driven UI & AI Canvases · Implementable Across All Platforms
     </footer>
 
   </div>
