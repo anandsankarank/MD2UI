@@ -8,6 +8,7 @@ Cross-platform specification, compiler tooling, and client component libraries f
 
 - [**Formal Specification (RFC.md)**](spec/RFC.md) &mdash; AST schema, parser conformance, expression evaluation, and reactive state model.
 - [**Syntax Guide & Cheatsheet (Syntax.md)**](spec/Syntax.md) &mdash; Authoring guide and normative grammar rules for `.amdui` / `.mdui` documents.
+- [**Visual Architecture Poster & Interactive Demo**](amarkdownui_visual_poster.html) &mdash; Interactive visual overview of the AMarkdownUI protocol, syntax architecture, state reactivity, and style overrides.
 
 ---
 
