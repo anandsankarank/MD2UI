@@ -5,6 +5,7 @@ Thumbs.db
 # Swift / Apple
 .build/
 Packages/
+!packages/
 *.xcodeproj
 *.xcworkspace
 .swiftpm/

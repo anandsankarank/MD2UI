@@ -7,6 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- A-MDUI Web Engine Bundle -->
+  <link rel="stylesheet" href="./packages/web/dist/a-mdui.bundle.css">
+  <script src="./packages/web/dist/a-mdui.bundle.js"></script>
   <style>
     :root {
       --bg: #070a13;
@@ -979,9 +983,95 @@
       color: var(--text-muted);
       padding-top: 10px;
     }
+
+    /* A-MDUI Web Component Integration */
+    a-mdui {
+      display: block;
+      width: 100%;
+    }
+
+    .demo-preview-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 280px;
+    }
+
+    .action-toast {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .action-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Style Override custom card styling demonstration */
+    #overrideCardMdui {
+      width: 100%;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #overrideCardMdui.style-standard .mdui-card {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+    #overrideCardMdui.style-standard .mdui-action-btn-primary {
+      background: #ffffff;
+      color: #000000;
+    }
+    #overrideCardMdui.style-glass .mdui-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(168, 85, 247, 0.15) 100%);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1.5px solid rgba(168, 85, 247, 0.55);
+      border-radius: 18px;
+      box-shadow: 0 15px 35px -5px rgba(168, 85, 247, 0.3);
+    }
+    #overrideCardMdui.style-glass .mdui-action-btn-primary {
+      background: linear-gradient(90deg, #6366f1, #a855f7);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(168, 85, 247, 0.4);
+    }
+    #overrideCardMdui.style-neon .mdui-card {
+      background: #000000;
+      border: 2px solid #10b981;
+      border-radius: 6px;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.3);
+    }
+    #overrideCardMdui.style-neon .mdui-action-btn-primary {
+      background: #10b981;
+      color: #000000;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+    }
+
+    #reactiveStateMdui {
+      width: 100%;
+    }
+    #reactiveStateMdui .mdui-root {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
   </style>
 </head>
-<body>
+<body class="theme-dark">
 
   <div class="poster-container">
 
@@ -1197,24 +1287,17 @@ Shipped via FedEx Express Priority.
 
         <!-- LIVE PREVIEW BOX -->
         <div class="preview-box">
-          <div class="native-card" id="previewCard">
-            <!-- Top Indeterminate Shimmer Line -->
-            <div class="card-progress-bar"></div>
-
-            <div class="card-title shimmer-target">
-              <span>📦</span> Order #MD-9042
+          <div class="preview-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 16px;">📱</span>
+              <span style="font-weight: 700; color: #cbd5e1;">Native Web Component Preview (<code style="color: #38bdf8;">&lt;a-mdui&gt;</code>)</span>
             </div>
-            <div class="card-body shimmer-target">
-              Shipped via FedEx Express Priority. Tracking updates are active.
-            </div>
+            <span class="live-pill" style="font-size: 10px; font-weight: 800; background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid rgba(56,189,248,0.3); padding: 3px 8px; border-radius: 4px;">LIVE A-MDUI AST</span>
+          </div>
 
-            <div class="card-details">
-              <div class="detail-row shimmer-target">• <strong>Carrier</strong>: FedEx Priority Overnight</div>
-              <div class="detail-row shimmer-target">• <strong>Status</strong>: Out for Delivery · <span id="relativeTimeDisplay" style="color: #38bdf8;">2m ago</span></div>
-              <div class="detail-row shimmer-target">• <strong>Offer Ends</strong>: <span class="countdown-pill" id="countdownDisplay">04:59</span></div>
-            </div>
-
-            <a class="card-btn shimmer-target" href="#track">Track Package</a>
+          <div class="demo-preview-wrapper">
+            <div id="demoActionToast" class="action-toast">🚀 Dispatched: action:trackOrder</div>
+            <a-mdui id="interactiveDemoMdui"></a-mdui>
           </div>
         </div>
       </div>
@@ -1282,19 +1365,17 @@ Provisioning dynamic edge clusters in real time.
 
         <!-- LIVE RESULT DISPLAY -->
         <div class="preview-box">
-          <div class="override-demo-card style-standard" id="overrideCard">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span id="overrideCardBadge" style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; background: rgba(255,255,255,0.06); padding: 3px 8px; border-radius: 4px;">Standard HIG</span>
-              <span style="font-size: 12px; color: var(--text-muted);">v2.4 Live</span>
+          <div class="preview-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 16px;">🎨</span>
+              <span style="font-weight: 700; color: #cbd5e1;">Live Host App Styled Component (<code style="color: #c084fc;">&lt;a-mdui&gt;</code>)</span>
             </div>
+            <span class="live-pill" id="overrideCardBadge" style="background: rgba(255,255,255,0.06); color: #94a3b8; font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 8px; border-radius: 4px;">Standard HIG</span>
+          </div>
 
-            <div style="font-size: 20px; font-weight: 800; color: #fff;" id="overrideCardHeading">⚡ Nitro Acceleration</div>
-            <div style="font-size: 13.5px; color: #cbd5e1;" id="overrideCardDesc">Provisioning dynamic edge clusters in real time across 42 global regions.</div>
-
-            <div style="display: flex; gap: 10px; align-items: center; margin-top: 6px;">
-              <a class="card-btn btn-override" href="#upgrade" id="overrideCardBtn">Upgrade Plan</a>
-              <span style="font-size: 12px; color: var(--text-muted);">$49/mo</span>
-            </div>
+          <div style="position: relative; width: 100%; min-height: 220px; display: flex; align-items: center; justify-content: center;">
+            <div id="overrideActionToast" class="action-toast">⚡ Dispatched: action:upgrade</div>
+            <a-mdui id="overrideCardMdui" class="style-standard"></a-mdui>
           </div>
         </div>
       </div>
@@ -1391,67 +1472,16 @@ Provisioning dynamic edge clusters in real time.
           <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 12px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 16px;">📄</span>
-              <span style="font-size: 14px; font-weight: 700; color: #f1f5f9;">Rendered AMarkdownUI View</span>
+              <span style="font-size: 14px; font-weight: 700; color: #f1f5f9;">Rendered AMarkdownUI View (<code style="color: #38bdf8;">&lt;a-mdui&gt;</code>)</span>
             </div>
-            <span id="bindOrderStatusBadge" style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #38bdf8; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.3); padding: 3px 10px; border-radius: 4px;">IN_PROGRESS</span>
-          </div>
-
-          <div>
-            <div style="font-size: 20px; font-weight: 800; color: #fff;">
-              Welcome back, <span id="bindCustomer" style="color: #38bdf8; text-decoration: underline; text-decoration-color: rgba(56,189,248,0.4);">Alex Rivera</span>!
-            </div>
-            <div style="font-size: 13px; color: #cbd5e1; margin-top: 4px;">
-              Order Status: <strong id="bindOrderStatusText" style="color: #fff; text-transform: uppercase;">IN_PROGRESS</strong> · Provisioning edge nodes in real time.
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div id="reactiveActionToast" class="action-toast" style="position: static; opacity: 0; padding: 2px 8px; font-size: 11px;">Action</div>
+              <span id="bindOrderStatusBadge" style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #38bdf8; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.3); padding: 3px 10px; border-radius: 4px;">IN_PROGRESS</span>
             </div>
           </div>
 
-          <!-- Dynamic Metrics Grid -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-            <div style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;">
-              <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Active Nodes ({{ nodes }})</div>
-              <div style="font-size: 22px; font-weight: 800; color: #fff; margin-top: 2px;" id="bindNodes">4</div>
-              <div style="font-size: 11px; color: #64748b;">@ $99/mo per node</div>
-            </div>
-            <div style="background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px;">
-              <div style="font-size: 11px; color: #94a3b8; text-transform: uppercase; font-weight: 700;">Subtotal ({{ nodes * 99 | currency }})</div>
-              <div style="font-size: 22px; font-weight: 800; color: #38bdf8; margin-top: 2px;" id="bindSubtotal">$396.00</div>
-              <div style="font-size: 11px; color: #64748b;">Billed monthly</div>
-            </div>
-          </div>
-
-          <!-- Conditional VIP Banner (::: card if: @isVip) -->
-          <div class="vip-card-banner" id="vipBanner">
-            <span style="font-size: 24px;">👑</span>
-            <div style="flex: 1;">
-              <div style="font-size: 13.5px; font-weight: 700; color: #fbbf24;">::: card if: @isVip (VIP Discount Applied)</div>
-              <div style="font-size: 12px; color: #fde68a;">Enterprise partner rate activated (-20%). New monthly total: <strong id="bindVipTotal" style="color: #fff; font-size: 13px;">$316.80</strong></div>
-            </div>
-          </div>
-
-          <!-- Conditional Completed Banner (::: card if: @orderStatus == "completed") -->
-          <div class="vip-card-banner hidden" id="completedBanner" style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(5, 150, 105, 0.28) 100%); border-color: rgba(16, 185, 129, 0.5);">
-            <span style="font-size: 24px;">✅</span>
-            <div style="flex: 1;">
-              <div style="font-size: 13.5px; font-weight: 700; color: #34d399;">::: card if: @orderStatus == "completed"</div>
-              <div style="font-size: 12px; color: #a7f3d0;">All 4 edge cluster nodes are verified, deployed, and serving traffic globally.</div>
-            </div>
-          </div>
-
-          <!-- In-Document Input Field (Writes back to Document State!) -->
-          <div class="state-field" style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <label style="color: #e2e8f0;">Markdown Field: <code style="color: #38bdf8; text-transform: none;">??? note "Add deployment note..."</code></label>
-              <span style="font-size: 10px; color: #34d399; font-weight: 700;">✍️ Writes to Document State</span>
-            </div>
-            <input type="text" class="state-input" id="markdownNoteInput" value="Standard rollout" placeholder="Type here to write back to State..." style="background: rgba(0,0,0,0.4); margin-top: 4px;">
-          </div>
-
-          <!-- Document Action Buttons -->
-          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-            <button class="card-btn" style="background: #38bdf8; color: #000; font-weight: 700;" onclick="incrementNodesFromMarkdown()">+ Add Node (action:set:nodes)</button>
-            <button class="card-btn" style="background: #10b981; color: #000; font-weight: 700;" onclick="setOrderStatusFromMarkdown('completed')">Complete Order (action:set:orderStatus="completed")</button>
-            <button class="card-btn" style="background: rgba(255,255,255,0.08); color: #fff;" onclick="toggleVipFromMarkdown()">Toggle VIP (action:toggle:isVip)</button>
-          </div>
+          <!-- Real A-MDUI AST Instance Driven by Protocol Document -->
+          <a-mdui id="reactiveStateMdui"></a-mdui>
         </div>
       </div>
 
@@ -1649,62 +1679,110 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
   </div>
 
   <script>
-    // Live countdown ticker simulation
-    let secondsLeft = 299;
-    const countdownEl = document.getElementById('countdownDisplay');
-    setInterval(() => {
-      if (secondsLeft > 0) {
-        secondsLeft--;
-        const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
-        const s = (secondsLeft % 60).toString().padStart(2, '0');
-        countdownEl.innerText = `${m}:${s}`;
-      }
-    }, 1000);
-
-    // Toggle Skeleton Loading State
-    const cardEl = document.getElementById('previewCard');
+    // -------------------------------------------------------------
+    // 1. SECTION: INTERACTIVE DEMO (ORDER TRACKING WITH A-MDUI)
+    // -------------------------------------------------------------
+    const interactiveDemoMdui = document.getElementById('interactiveDemoMdui');
     const switchEl = document.getElementById('loadingSwitch');
+    const demoToast = document.getElementById('demoActionToast');
+
+    const orderDoc = `::: card+skeleton if:!isLoading
+### 📦 Order #MD-9042
+Shipped via FedEx Express Priority.
+
+- **Carrier**: FedEx Priority Overnight
+- **Status**: Out for Delivery · {{ syncTime | relativeTime }}
+- **Offer Ends**: {{ promoEnds | countdown }}
+
+[Track Package](action:trackOrder){primary}
+:::`;
+
+    if (interactiveDemoMdui) {
+      interactiveDemoMdui.content = orderDoc;
+      const now = Date.now();
+      interactiveDemoMdui.values = {
+        isLoading: false,
+        syncTime: new Date(now - 120000).toISOString(),
+        promoEnds: new Date(now + 299000).toISOString()
+      };
+
+      interactiveDemoMdui.addEventListener('action', (e) => {
+        if (demoToast) {
+          demoToast.textContent = `🚀 Dispatched: ${e.detail?.id || 'action:trackOrder'}`;
+          demoToast.classList.add('visible');
+          setTimeout(() => demoToast.classList.remove('visible'), 2200);
+        }
+      });
+    }
 
     function toggleLoadingState() {
-      switchEl.checked = !switchEl.checked;
-      updateLoadingUI();
-    }
-
-    switchEl.addEventListener('change', (e) => {
-      e.stopPropagation();
-      updateLoadingUI();
-    });
-
-    function updateLoadingUI() {
-      if (switchEl.checked) {
-        cardEl.classList.add('is-loading');
-      } else {
-        cardEl.classList.remove('is-loading');
+      if (switchEl) {
+        switchEl.checked = !switchEl.checked;
+        updateLoadingUI();
       }
     }
 
-    // Style Override Switcher
+    if (switchEl) {
+      switchEl.addEventListener('change', (e) => {
+        e.stopPropagation();
+        updateLoadingUI();
+      });
+    }
+
+    function updateLoadingUI() {
+      if (interactiveDemoMdui && switchEl) {
+        interactiveDemoMdui.values = {
+          ...interactiveDemoMdui.values,
+          isLoading: switchEl.checked
+        };
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 2. SECTION: 100% CONSUMING APP STYLE OVERRIDES (A-MDUI)
+    // -------------------------------------------------------------
+    const overrideCardMdui = document.getElementById('overrideCardMdui');
+    const overrideBadge = document.getElementById('overrideCardBadge');
+    const overrideSnippet = document.getElementById('overrideCodeSnippet');
+    const overrideToast = document.getElementById('overrideActionToast');
+    const tabStandard = document.getElementById('tabStandard');
+    const tabGlass = document.getElementById('tabGlass');
+    const tabNeon = document.getElementById('tabNeon');
+
+    const promoCardDoc = `::: promoBanner
+style: promoCard
+---
+### ⚡ Nitro Acceleration
+Provisioning dynamic edge clusters in real time across 42 global regions.
+[Upgrade Plan](action:upgrade){primary}
+:::`;
+
+    if (overrideCardMdui) {
+      overrideCardMdui.content = promoCardDoc;
+      overrideCardMdui.addEventListener('action', (e) => {
+        if (overrideToast) {
+          overrideToast.textContent = `⚡ Dispatched: ${e.detail?.id || 'action:upgrade'}`;
+          overrideToast.classList.add('visible');
+          setTimeout(() => overrideToast.classList.remove('visible'), 2200);
+        }
+      });
+    }
+
     function selectStyleOverride(style) {
-      const card = document.getElementById('overrideCard');
-      const badge = document.getElementById('overrideCardBadge');
-      const snippet = document.getElementById('overrideCodeSnippet');
-      const tabStandard = document.getElementById('tabStandard');
-      const tabGlass = document.getElementById('tabGlass');
-      const tabNeon = document.getElementById('tabNeon');
+      if (!overrideCardMdui || !overrideBadge || !overrideSnippet) return;
 
       tabStandard.classList.remove('active');
       tabGlass.classList.remove('active');
       tabNeon.classList.remove('active');
-
-      card.classList.remove('style-standard', 'style-glass', 'style-neon');
+      overrideCardMdui.classList.remove('style-standard', 'style-glass', 'style-neon');
 
       if (style === 'standard') {
         tabStandard.classList.add('active');
-        card.classList.add('style-standard');
-        badge.innerText = 'Standard HIG';
-        badge.style.color = '#94a3b8';
-        badge.style.background = 'rgba(255,255,255,0.06)';
-        snippet.innerText = `// Markdown Source (.mdui):
+        overrideCardMdui.classList.add('style-standard');
+        overrideBadge.innerText = 'Standard HIG';
+        overrideBadge.style.color = '#94a3b8';
+        overrideBadge.style.background = 'rgba(255,255,255,0.06)';
+        overrideSnippet.innerText = `// Markdown Source (.mdui):
 ::: promoBanner
 style: promoCard
 ---
@@ -1716,11 +1794,11 @@ Provisioning dynamic edge clusters in real time.
 // Default rendering: Standard HIG rounded card`;
       } else if (style === 'glass') {
         tabGlass.classList.add('active');
-        card.classList.add('style-glass');
-        badge.innerText = 'Host Override: Glassmorphic';
-        badge.style.color = '#c084fc';
-        badge.style.background = 'rgba(168, 85, 247, 0.2)';
-        snippet.innerText = `// Host SwiftUI Override (.markdownBlockStyle):
+        overrideCardMdui.classList.add('style-glass');
+        overrideBadge.innerText = 'Host Override: Glassmorphic';
+        overrideBadge.style.color = '#c084fc';
+        overrideBadge.style.background = 'rgba(168, 85, 247, 0.2)';
+        overrideSnippet.innerText = `// Host SwiftUI Override (.markdownBlockStyle):
 MarkdownView(markdown: doc)
     .markdownBlockStyle(.group, style: .custom("promoCard")) { config in
         VStack(alignment: .leading, spacing: 14) {
@@ -1738,11 +1816,11 @@ MarkdownView(markdown: doc)
     }`;
       } else if (style === 'neon') {
         tabNeon.classList.add('active');
-        card.classList.add('style-neon');
-        badge.innerText = 'Host Override: Cyberpunk';
-        badge.style.color = '#10b981';
-        badge.style.background = 'rgba(16, 185, 129, 0.2)';
-        snippet.innerText = `// Host SwiftUI Override (.markdownBlockStyle):
+        overrideCardMdui.classList.add('style-neon');
+        overrideBadge.innerText = 'Host Override: Cyberpunk';
+        overrideBadge.style.color = '#10b981';
+        overrideBadge.style.background = 'rgba(16, 185, 129, 0.2)';
+        overrideSnippet.innerText = `// Host SwiftUI Override (.markdownBlockStyle):
 MarkdownView(markdown: doc)
     .markdownBlockStyle(.group, style: .custom("promoCard")) { config in
         VStack(alignment: .leading, spacing: 12) {
@@ -1756,23 +1834,52 @@ MarkdownView(markdown: doc)
       }
     }
 
-    // In-Document Data Binding Interactive Studio Logic
+    // -------------------------------------------------------------
+    // 3. SECTION: IN-DOCUMENT REACTIVE STATE & DATA BINDING (A-MDUI)
+    // -------------------------------------------------------------
+    const reactiveStateMdui = document.getElementById('reactiveStateMdui');
     const hostOrderStatusSelect = document.getElementById('hostOrderStatusSelect');
     const hostCustomerInput = document.getElementById('hostCustomerInput');
     const hostNodesSlider = document.getElementById('hostNodesSlider');
     const hostVipCheckbox = document.getElementById('hostVipCheckbox');
     const sliderValueLabel = document.getElementById('sliderValueLabel');
     const hostJsonPreview = document.getElementById('hostJsonPreview');
-
     const bindOrderStatusBadge = document.getElementById('bindOrderStatusBadge');
-    const bindOrderStatusText = document.getElementById('bindOrderStatusText');
-    const completedBanner = document.getElementById('completedBanner');
-    const bindCustomer = document.getElementById('bindCustomer');
-    const bindNodes = document.getElementById('bindNodes');
-    const bindSubtotal = document.getElementById('bindSubtotal');
-    const vipBanner = document.getElementById('vipBanner');
-    const bindVipTotal = document.getElementById('bindVipTotal');
-    const markdownNoteInput = document.getElementById('markdownNoteInput');
+    const reactiveActionToast = document.getElementById('reactiveActionToast');
+
+    const reactiveDoc = `@orderStatus("in_progress")
+@customer("Alex Rivera")
+@nodes(4)
+@isVip(true)
+
+### Welcome back, {{ customer | "Guest" }}!
+Status: {{ orderStatus || uppercase }} · Provisioning edge nodes in real time.
+
+::: grid(2)
+::: card
+Active Nodes ({{ nodes }})
+## {{ nodes }}
+@ \\$99/mo per node
+:::
+::: card
+Subtotal ({{ nodes * 99 || currency }})
+## {{ nodes * 99 || currency }}
+Billed monthly
+:::
+:::
+
+::: card if: @isVip
+👑 **20% Enterprise VIP Discount applied**: {{ nodes * 99 * 0.8 || currency }}/mo
+:::
+
+::: card if: @orderStatus == "completed"
+✅ **Order confirmed and live across all global regions!**
+:::
+
+??? note "Add deployment note..."
+[+ Add Node](action:set:nodes={{ nodes + 1 }}){primary}
+[Complete Order](action:set:orderStatus="completed"){success}
+[Toggle VIP](action:toggle:isVip){ghost}`;
 
     let bindingState = {
       orderStatus: 'in_progress',
@@ -1782,15 +1889,23 @@ MarkdownView(markdown: doc)
       note: 'Standard rollout'
     };
 
-    function updateBindingUI() {
-      // Sync State Controls
-      if (hostOrderStatusSelect) hostOrderStatusSelect.value = bindingState.orderStatus;
-      hostCustomerInput.value = bindingState.customer;
-      hostNodesSlider.value = bindingState.nodes;
-      hostVipCheckbox.checked = bindingState.isVip;
-      sliderValueLabel.innerText = `${bindingState.nodes} Nodes`;
+    function showReactiveActionToast(text) {
+      if (reactiveActionToast) {
+        reactiveActionToast.textContent = text;
+        reactiveActionToast.classList.add('visible');
+        setTimeout(() => reactiveActionToast.classList.remove('visible'), 2000);
+      }
+    }
 
-      // Sync Markdown Rendered Components
+    function updateBindingUI() {
+      // Sync Host State Controls on the left
+      if (hostOrderStatusSelect) hostOrderStatusSelect.value = bindingState.orderStatus;
+      if (hostCustomerInput) hostCustomerInput.value = bindingState.customer;
+      if (hostNodesSlider) hostNodesSlider.value = bindingState.nodes;
+      if (hostVipCheckbox) hostVipCheckbox.checked = bindingState.isVip;
+      if (sliderValueLabel) sliderValueLabel.innerText = `${bindingState.nodes} Nodes`;
+
+      // Status Badge
       if (bindOrderStatusBadge) {
         bindOrderStatusBadge.innerText = bindingState.orderStatus.toUpperCase();
         if (bindingState.orderStatus === 'completed') {
@@ -1803,35 +1918,52 @@ MarkdownView(markdown: doc)
           bindOrderStatusBadge.style.background = 'rgba(56,189,248,0.15)';
         }
       }
-      if (bindOrderStatusText) {
-        bindOrderStatusText.innerText = bindingState.orderStatus.toUpperCase();
+
+      // JSON Preview
+      if (hostJsonPreview) {
+        hostJsonPreview.innerText = JSON.stringify(bindingState, null, 2);
       }
 
-      if (completedBanner) {
-        if (bindingState.orderStatus === 'completed') {
-          completedBanner.classList.remove('hidden');
+      // Sync into the real <a-mdui> element
+      if (reactiveStateMdui) {
+        reactiveStateMdui.values = { ...bindingState };
+      }
+    }
+
+    if (reactiveStateMdui) {
+      reactiveStateMdui.content = reactiveDoc;
+      reactiveStateMdui.values = { ...bindingState };
+
+      // Handle bi-directional actions triggered from within <a-mdui>
+      reactiveStateMdui.addEventListener('action', (e) => {
+        const action = e.detail;
+        const actId = action?.id || action?.actionId || '';
+        const payload = action?.trigger?.payload || '';
+
+        if (actId === 'nodes' || payload.includes('nodes')) {
+          if (bindingState.nodes < 10) bindingState.nodes++;
+          showReactiveActionToast('+1 Node added');
+        } else if (actId.includes('orderStatus') || payload.includes('completed')) {
+          bindingState.orderStatus = 'completed';
+          showReactiveActionToast('Order marked completed');
+        } else if (actId.includes('isVip') || payload.includes('isVip')) {
+          bindingState.isVip = !bindingState.isVip;
+          showReactiveActionToast(`VIP set to ${bindingState.isVip}`);
         } else {
-          completedBanner.classList.add('hidden');
+          showReactiveActionToast(`Action: ${actId || 'click'}`);
         }
-      }
+        updateBindingUI();
+      });
 
-      bindCustomer.innerText = bindingState.customer.trim() ? bindingState.customer : 'Guest';
-      bindNodes.innerText = bindingState.nodes;
-      const subtotal = bindingState.nodes * 99;
-      bindSubtotal.innerText = `$${subtotal.toFixed(2)}`;
-
-      if (bindingState.isVip) {
-        vipBanner.classList.remove('hidden');
-        const discounted = subtotal * 0.8;
-        bindVipTotal.innerText = `$${discounted.toFixed(2)}`;
-      } else {
-        vipBanner.classList.add('hidden');
-      }
-
-      markdownNoteInput.value = bindingState.note;
-
-      // Update JSON State Inspector
-      hostJsonPreview.innerText = JSON.stringify(bindingState, null, 2);
+      // Handle user typing into <a-mdui> form inputs
+      reactiveStateMdui.addEventListener('valuesChange', (e) => {
+        if (e.detail?.key) {
+          bindingState[e.detail.key] = e.detail.value;
+          if (hostJsonPreview) {
+            hostJsonPreview.innerText = JSON.stringify(bindingState, null, 2);
+          }
+        }
+      });
     }
 
     if (hostCustomerInput && hostNodesSlider && hostVipCheckbox) {
@@ -1857,33 +1989,13 @@ MarkdownView(markdown: doc)
         updateBindingUI();
       });
 
-      markdownNoteInput.addEventListener('input', (e) => {
-        bindingState.note = e.target.value;
-        updateBindingUI();
-      });
-
       // Initial sync on load
       updateBindingUI();
     }
 
-    function setOrderStatusFromMarkdown(newStatus) {
-      bindingState.orderStatus = newStatus;
-      updateBindingUI();
-    }
-
-    function incrementNodesFromMarkdown() {
-      if (bindingState.nodes < 10) {
-        bindingState.nodes += 1;
-        updateBindingUI();
-      }
-    }
-
-    function toggleVipFromMarkdown() {
-      bindingState.isVip = !bindingState.isVip;
-      updateBindingUI();
-    }
-
-    // Interactive Interpolation Tester Logic
+    // -------------------------------------------------------------
+    // 4. SECTION: DATA INTERPOLATION PIPELINE TESTER (A-MDUI)
+    // -------------------------------------------------------------
     let currentInterpPreset = 'nodes_currency';
     const interpExprDisplay = document.getElementById('interpExprDisplay');
     const interpResultDisplay = document.getElementById('interpResultDisplay');
@@ -1900,35 +2012,37 @@ MarkdownView(markdown: doc)
     function renderActiveInterpolation() {
       if (!interpExprDisplay || !interpResultDisplay) return;
 
-      const subtotal = bindingState.nodes * 99;
-      const customer = bindingState.customer.trim() ? bindingState.customer : 'Valued Guest';
+      const exprMap = {
+        'nodes_currency': '{{ nodes * 99 || currency }}',
+        'customer_fallback': '{{ customer | "Valued Guest" }}',
+        'phone_mask': '{{ phone || (###) ###-#### }}',
+        'discount_percent': '{{ discount || percent }}',
+        'status_styled': '{{ status || uppercase }}',
+        'relative_time': '{{ createdAt || relativetime }}'
+      };
 
-      switch (currentInterpPreset) {
-        case 'nodes_currency':
-          interpExprDisplay.innerText = '{{ nodes * 99 || currency }}';
+      const expr = exprMap[currentInterpPreset] || '{{ nodes * 99 || currency }}';
+      interpExprDisplay.innerText = expr;
+
+      const sampleState = {
+        ...bindingState,
+        phone: '4155550192',
+        discount: bindingState.isVip ? 0.20 : 0.0,
+        status: bindingState.orderStatus,
+        createdAt: new Date(Date.now() - 120000).toISOString()
+      };
+
+      if (window.AMarkdownUI && window.AMarkdownUI.TemplateInterpolator) {
+        const evaluated = window.AMarkdownUI.TemplateInterpolator.interpolate(expr, sampleState);
+        interpResultDisplay.innerHTML = `<span style="color: #38bdf8; font-weight: 800;">${evaluated}</span>`;
+      } else {
+        const subtotal = bindingState.nodes * 99;
+        const customer = bindingState.customer.trim() ? bindingState.customer : 'Valued Guest';
+        if (currentInterpPreset === 'nodes_currency') {
           interpResultDisplay.innerHTML = `<span style="color: #38bdf8; font-weight: 800;">$${subtotal.toFixed(2)}</span>`;
-          break;
-        case 'customer_fallback':
-          interpExprDisplay.innerText = '{{ customer | "Valued Guest" }}';
+        } else if (currentInterpPreset === 'customer_fallback') {
           interpResultDisplay.innerHTML = `<span style="color: #fff; font-weight: 700;">${customer}</span>`;
-          break;
-        case 'phone_mask':
-          interpExprDisplay.innerText = '{{ phone || (###) ###-#### }}';
-          interpResultDisplay.innerHTML = `<span style="color: #a78bfa; font-family: monospace;">(415) 555-0192</span>`;
-          break;
-        case 'discount_percent':
-          interpExprDisplay.innerText = '{{ discount || percent }}';
-          const pct = bindingState.isVip ? '20%' : '0%';
-          interpResultDisplay.innerHTML = `<span style="color: #fbbf24; font-weight: 800;">${pct}</span>`;
-          break;
-        case 'status_styled':
-          interpExprDisplay.innerText = '{{ status || uppercase }{.bold, #10b981}}';
-          interpResultDisplay.innerHTML = `<span style="color: #10b981; font-weight: 800; text-shadow: 0 0 12px rgba(16,185,129,0.5); letter-spacing: 0.05em;">ACTIVE</span>`;
-          break;
-        case 'relative_time':
-          interpExprDisplay.innerText = '{{ createdAt || relativetime }}';
-          interpResultDisplay.innerHTML = `<span style="color: #94a3b8; font-style: italic;">just now</span>`;
-          break;
+        }
       }
     }
 
@@ -1938,6 +2052,9 @@ MarkdownView(markdown: doc)
       originalUpdateBindingUI();
       renderActiveInterpolation();
     };
+
+    // Initial run
+    renderActiveInterpolation();
   </script>
 </body>
 </html>
