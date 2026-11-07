@@ -1,0 +1,3 @@
+# GitHub Linguist language mapping for AMarkdownUI (.mdui)
+# Treats .mdui files as Markdown for syntax highlighting in the GitHub code viewer
+*.mdui linguist-language=Markdown linguist-detectable=true
