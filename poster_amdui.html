@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -32,10 +32,16 @@
       --mdui-color-primary: #6366f1;
       --mdui-color-bg: transparent;
       --mdui-color-card-bg: rgba(15, 23, 42, 0.75);
+      --mdui-color-card-border: rgba(255, 255, 255, 0.1);
       --mdui-color-border: rgba(255, 255, 255, 0.1);
       --mdui-color-text: #f8fafc;
+      --mdui-color-heading: #f8fafc;
       --mdui-color-text-secondary: #94a3b8;
+      --mdui-color-text-muted: #94a3b8;
       --mdui-color-code-bg: #090d16;
+      --mdui-color-surface-subtle: rgba(255, 255, 255, 0.08);
+      --mdui-color-secondary: rgba(255, 255, 255, 0.08);
+      --mdui-color-secondary-text: #cbd5e1;
       --mdui-color-input-bg: rgba(255, 255, 255, 0.05);
       --mdui-color-input-border: rgba(255, 255, 255, 0.12);
       --mdui-card-padding: 24px;
@@ -95,6 +101,42 @@
       width: 100% !important;
       max-width: 100% !important;
       box-sizing: border-box !important;
+    }
+
+    /* BASE TYPOGRAPHY (WHITE HEADINGS & READABLE PROSE) */
+    a-mdui .mdui-heading,
+    a-mdui h1, a-mdui h2, a-mdui h3, a-mdui h4, a-mdui h5, a-mdui h6 {
+      color: #ffffff !important;
+    }
+
+    a-mdui .mdui-paragraph,
+    a-mdui p {
+      color: var(--text-muted) !important;
+    }
+
+    a-mdui .mdui-list,
+    a-mdui .mdui-list-item {
+      color: #cbd5e1 !important;
+    }
+
+    /* INLINE CODE & HIGHLIGHTING TEXT CONTENT (NO WHITE BOXES) */
+    a-mdui code,
+    a-mdui .mdui-inline-code {
+      font-family: 'JetBrains Mono', monospace !important;
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #38bdf8 !important;
+      padding: 2px 7px !important;
+      border-radius: 6px !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      font-size: 0.88em !important;
+      font-weight: 500 !important;
+    }
+
+    a-mdui pre code {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      color: inherit !important;
     }
 
     /* HERO HEADER */
@@ -628,13 +670,56 @@
       box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4) !important;
     }
 
-    /* OVERRIDE CARDS (STANDARD, GLASS, NEON) */
+    /* OVERRIDE CARDS (STANDARD, GLASS, NEON - SPRING LAUNCH PASS) */
     a-mdui .promoCard {
       background: #1e293b !important;
       border: 1px solid rgba(255, 255, 255, 0.12) !important;
       border-radius: 14px !important;
       padding: 24px !important;
       box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+
+    a-mdui .promoCard .mdui-h3 {
+      font-size: 20px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .promoCard .mdui-paragraph {
+      font-size: 14px !important;
+      color: #cbd5e1 !important;
+      line-height: 1.5 !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .promoCard .mdui-list {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      margin: 4px 0 12px !important;
+      padding-left: 0 !important;
+      list-style: none !important;
+    }
+
+    a-mdui .promoCard .mdui-list-item {
+      font-size: 13.5px !important;
+      color: #94a3b8 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+    }
+
+    a-mdui .promoCard .mdui-list-item strong {
+      color: #ffffff !important;
+    }
+
+    a-mdui .promoCard .mdui-action-btn-primary {
+      width: 100% !important;
+      margin-top: 6px !important;
     }
 
     a-mdui .glassCard {
@@ -645,6 +730,30 @@
       border-radius: 14px !important;
       padding: 24px !important;
       box-shadow: 0 15px 35px -5px rgba(168, 85, 247, 0.3) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+
+    a-mdui .glassCard .mdui-h3 {
+      font-size: 20px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .glassCard .mdui-paragraph,
+    a-mdui .glassCard .mdui-list-item {
+      color: #e2e8f0 !important;
+    }
+
+    a-mdui .glassCard .mdui-list-item strong {
+      color: #ffffff !important;
+    }
+
+    a-mdui .glassCard .mdui-action-btn-primary {
+      width: 100% !important;
+      margin-top: 6px !important;
     }
 
     a-mdui .neonCard {
@@ -653,6 +762,25 @@
       border-radius: 6px !important;
       padding: 24px !important;
       box-shadow: 0 0 25px rgba(16, 185, 129, 0.3) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+
+    a-mdui .neonCard .mdui-h3 {
+      font-size: 20px !important;
+      font-weight: 800 !important;
+      color: #10b981 !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .neonCard .mdui-paragraph,
+    a-mdui .neonCard .mdui-list-item {
+      color: #a7f3d0 !important;
+    }
+
+    a-mdui .neonCard .mdui-list-item strong {
+      color: #ffffff !important;
     }
 
     a-mdui .neonCard .mdui-action-btn {
@@ -662,6 +790,8 @@
       font-weight: 700 !important;
       text-transform: uppercase !important;
       box-shadow: 0 0 15px rgba(16, 185, 129, 0.5) !important;
+      width: 100% !important;
+      margin-top: 6px !important;
     }
 
     /* REACTIVE STATE STUDIO */
@@ -778,6 +908,24 @@
       flex-direction: column !important;
       gap: 16px !important;
       box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    a-mdui .markdownRenderedPanel > .mdui-h3 {
+      font-size: 22px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      margin: 6px 0 2px 0 !important;
+    }
+
+    a-mdui .markdownRenderedPanel > .mdui-paragraph {
+      font-size: 14px !important;
+      color: #94a3b8 !important;
+      margin-bottom: 4px !important;
+    }
+
+    a-mdui .markdownRenderedPanel > .mdui-paragraph strong {
+      color: #38bdf8 !important;
+      font-weight: 700 !important;
     }
 
     a-mdui .nodeCard {
@@ -910,6 +1058,30 @@
       color: #ffffff !important;
     }
 
+    /* DATA INTERPOLATION POLICY (PIPELINE ARCHITECTURE) */
+    a-mdui .interpPolicyBox > .mdui-action-btn,
+    a-mdui .databindingSection > .mdui-action-btn,
+    a-mdui .overrideSection > .mdui-action-btn {
+      width: fit-content !important;
+      align-self: flex-start !important;
+    }
+
+    a-mdui .interpPolicyBox .mdui-h3 {
+      font-size: 22px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      letter-spacing: -0.015em !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .interpPolicyBox > .mdui-paragraph {
+      font-size: 15px !important;
+      color: var(--text-muted) !important;
+      line-height: 1.6 !important;
+      max-width: 900px !important;
+      margin: 0 !important;
+    }
+
     /* DATA INTERPOLATION POLICY SEGMENTS */
     a-mdui .interpAnatomyGrid {
       display: grid !important;
@@ -927,11 +1099,18 @@
 
     a-mdui .interpSeg h4,
     a-mdui .interpSeg .mdui-h4 {
-      font-size: 11px !important;
+      font-size: 12px !important;
       font-weight: 700 !important;
       text-transform: uppercase !important;
       letter-spacing: 0.05em !important;
-      margin-bottom: 4px !important;
+      margin-bottom: 6px !important;
+    }
+
+    a-mdui .interpSeg > .mdui-paragraph {
+      font-size: 12.5px !important;
+      color: var(--text-muted) !important;
+      line-height: 1.45 !important;
+      margin-top: 6px !important;
     }
 
     a-mdui .interpSeg:nth-child(1) h4 { color: #38bdf8 !important; }
@@ -1053,10 +1232,10 @@
     }
   </style>
 </head>
-<body>
+<body class="theme-dark dark">
 
   <div class="poster-container">
-    <a-mdui id="posterMdui"></a-mdui>
+    <a-mdui id="posterMdui" theme="dark" class="mdui-theme-dark" data-mdui-theme="dark"></a-mdui>
   </div>
 
   <div id="actionToast" class="action-toast">🚀 Dispatched Action</div>
@@ -1570,6 +1749,7 @@ Applies font weight, color, or design tokens to the interpolated span.
 
     // Intelligent loader: uses pure fetch() over http/https, fallback for file:///
     if (posterEl) {
+      posterEl.setAttribute('theme', 'dark');
       if (window.location.protocol === 'file:' || !window.location.protocol) {
         posterEl.content = markupText;
       } else {
