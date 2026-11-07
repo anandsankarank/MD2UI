@@ -253,17 +253,37 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 :::
 
 ::: card databindingSection
-[⚡ Two-Way Reactivity](action:none){secondary}
+[⚡ Autonomous In-Document Reactivity](action:none){secondary}
 
-## In-Document Reactive State Studio (@key)
-Three Core Pillars of AMarkdownUI State:
-- **Pillar 1: In-Document State Bindings**: Declared at the top of markdown with `@orderStatus("in_progress")`, `@nodes(4)`.
-- **Pillar 2: Zero-Lag In-Place Writes**: User input fields (`??? note`) and button actions (`action:set:orderStatus="completed"`) mutate variables instantly.
-- **Pillar 3: Dynamic Branching**: Blocks like `::: card if: @orderStatus == "completed"` or `::: card if: @isVip` mount and unmount dynamically.
+## In-Document Reactive State & Binding (`@key(val)`)
+No host code or framework-specific boilerplate needed. AMarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using `@orderStatus("in_progress")`, `@customer("Alex")`, and `@nodes(4)`. The document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
 
-::: grid splitView columns:2
+::: grid tierCards columns:3
+::: card tierCard style:tierPillar1
+PILLAR 1: SELF-CONTAINED DECLARATIONS
+### In-Document State (@key)
+Declare strings, numbers, booleans, dates, or JSON objects directly in markdown: `@orderStatus("in_progress")`, `@nodes(4)`. Silently ingested into the document state dictionary.
+:::
+
+::: card tierCard style:tierPillar2
+PILLAR 2: ZERO-LAG IN-PLACE WRITES
+### Bi-Directional Action Mutations
+User input fields (`??? note`) and in-document button actions (`action:set:orderStatus="completed"`) mutate variables instantly without network roundtrips.
+:::
+
+::: card tierCard style:tierPillar3
+PILLAR 3: DYNAMIC BRANCHING
+### State-Driven Conditionals
+Blocks like `::: card if: @orderStatus == "completed"` or `::: card if: @isVip` mount, transition, and unmount instantly as bound state variables change.
+:::
+:::
+
+::: grid bindingStudio columns:2
 ::: card hostStatePanel
+::: flow headerRow
 ### ⚡ In-Document State Controller (@key)
+[Reactive State Live](action:none){success}
+:::
 
 ??? orderStatus
 typeOf: segmented
@@ -290,18 +310,33 @@ typeOf: toggle
 label: Enterprise VIP Tier (@isVip)
 ???
 
-??? note
-typeOf: text
-placeholder: Add deployment note...
-label: Deployment Note (@note)
-???
+::: card stateInspector
+#### AMarkdownUI Internal State Inspector
+Status: **{{ orderStatus }}** · Customer: **{{ customer }}** · Nodes: **{{ nodes }}** · VIP: **{{ isVip }}**
+:::
 :::
 
 ::: card markdownRenderedPanel
-### 📄 Rendered AMarkdownUI View
-### Welcome back, {{ customer }}!
-Status: {{ orderStatus | uppercase }{.badge}  
-Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 | currency }}/mo
+::: flow headerRow
+### 📄 Rendered AMarkdownUI View (<a-mdui>)
+[{{ orderStatus | uppercase }}](action:none){primary}
+:::
+
+### Welcome back, {{ customer | "Guest" }}!
+Status: **{{ orderStatus | uppercase }}** · Provisioning edge nodes in real time.
+
+::: grid(2)
+::: card nodeCard
+Active Nodes ({{ nodes }})
+## {{ nodes }}
+@ \$99/mo per node
+:::
+::: card nodeCard
+Subtotal ({{ nodes * 99 | currency }})
+## {{ nodes * 99 | currency }}
+Billed monthly
+:::
+:::
 
 ::: card vipBanner if: @isVip
 👑 **20% Enterprise VIP Discount applied**: {{ nodes * 99 * 0.8 | currency }}/mo
@@ -314,6 +349,7 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 | currency }}/mo
 ::: flow
 [+ Add Node](action:set:nodes={{ nodes + 1 }}){primary}
 [Complete Order](action:set:orderStatus="completed"){success}
+[Toggle VIP](action:toggle:isVip){ghost}
 :::
 :::
 :::

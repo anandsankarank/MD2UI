@@ -586,6 +586,83 @@
     }
 
     /* REACTIVE STATE STUDIO */
+    a-mdui .tierCards {
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 16px !important;
+      margin-top: 14px !important;
+    }
+
+    @media (max-width: 860px) {
+      a-mdui .tierCards {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    a-mdui .tierCard {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      padding: 18px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+    }
+
+    a-mdui .tierCard.tierPillar1,
+    a-mdui .tierCard[data-custom-style="tierPillar1"] {
+      border-color: rgba(56, 189, 248, 0.25) !important;
+    }
+
+    a-mdui .tierCard.tierPillar2,
+    a-mdui .tierCard[data-custom-style="tierPillar2"] {
+      border-color: rgba(16, 185, 129, 0.25) !important;
+    }
+
+    a-mdui .tierCard.tierPillar3,
+    a-mdui .tierCard[data-custom-style="tierPillar3"] {
+      border-color: rgba(245, 158, 11, 0.25) !important;
+    }
+
+    a-mdui .tierCard > .mdui-paragraph:first-child {
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.05em !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .tierCard.tierPillar1 > .mdui-paragraph:first-child { color: #38bdf8 !important; }
+    a-mdui .tierCard.tierPillar2 > .mdui-paragraph:first-child { color: #34d399 !important; }
+    a-mdui .tierCard.tierPillar3 > .mdui-paragraph:first-child { color: #fbbf24 !important; }
+
+    a-mdui .tierCard .mdui-h3 {
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      color: #ffffff !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .tierCard > .mdui-paragraph:last-child {
+      font-size: 12.5px !important;
+      color: var(--text-muted) !important;
+      line-height: 1.45 !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .bindingStudio {
+      display: grid !important;
+      grid-template-columns: 1fr 1.25fr !important;
+      gap: 20px !important;
+      align-items: stretch !important;
+    }
+
+    @media (max-width: 900px) {
+      a-mdui .bindingStudio {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
     a-mdui .hostStatePanel {
       background: #0f172a !important;
       border: 1px solid rgba(56, 189, 248, 0.25) !important;
@@ -594,6 +671,23 @@
       display: flex !important;
       flex-direction: column !important;
       gap: 16px !important;
+    }
+
+    a-mdui .headerRow {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      padding-bottom: 12px !important;
+      margin-bottom: 6px !important;
+      width: 100% !important;
+    }
+
+    a-mdui .headerRow .mdui-h3 {
+      margin: 0 !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      color: #f1f5f9 !important;
     }
 
     a-mdui .markdownRenderedPanel {
@@ -607,18 +701,78 @@
       box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
     }
 
+    a-mdui .nodeCard {
+      background: #0f172a !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: 12px !important;
+      padding: 16px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px !important;
+    }
+
+    a-mdui .nodeCard .mdui-paragraph:first-child {
+      font-size: 12px !important;
+      color: var(--text-muted) !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .nodeCard .mdui-h2 {
+      font-size: 26px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      margin: 2px 0 !important;
+    }
+
+    a-mdui .nodeCard .mdui-paragraph:last-child {
+      font-size: 12px !important;
+      color: var(--text-muted) !important;
+      margin: 0 !important;
+    }
+
     a-mdui .vipBanner {
       background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.28) 100%) !important;
       border: 1px solid rgba(245, 158, 11, 0.45) !important;
       border-radius: 10px !important;
       padding: 12px 16px !important;
+      color: #fef3c7 !important;
+      font-size: 13.5px !important;
     }
 
     a-mdui .successBanner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(5, 150, 105, 0.28) 100%) !important;
-      border: 1px solid rgba(16, 185, 129, 0.45) !important;
+      background: rgba(16, 185, 129, 0.15) !important;
+      border: 1px solid rgba(52, 211, 153, 0.4) !important;
       border-radius: 10px !important;
       padding: 12px 16px !important;
+      color: #a7f3d0 !important;
+      font-size: 13.5px !important;
+    }
+
+    a-mdui .stateInspector {
+      background: #020617 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 8px !important;
+      padding: 12px !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 12px !important;
+      color: #38bdf8 !important;
+      line-height: 1.5 !important;
+      margin-top: 6px !important;
+    }
+
+    a-mdui .stateInspector .mdui-h4 {
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.04em !important;
+      color: #94a3b8 !important;
+      margin: 0 0 6px 0 !important;
+    }
+
+    a-mdui .stateInspector p {
+      margin: 0 !important;
+      font-size: 12px !important;
+      color: #38bdf8 !important;
     }
 
     /* FORM INPUTS & SELECTS */
@@ -1084,17 +1238,37 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 :::
 
 ::: card databindingSection
-[⚡ Two-Way Reactivity](action:none){secondary}
+[⚡ Autonomous In-Document Reactivity](action:none){secondary}
 
-## In-Document Reactive State Studio (@key)
-Three Core Pillars of AMarkdownUI State:
-- **Pillar 1: In-Document State Bindings**: Declared at the top of markdown with `@orderStatus("in_progress")`, `@nodes(4)`.
-- **Pillar 2: Zero-Lag In-Place Writes**: User input fields (`??? note`) and button actions (`action:set:orderStatus="completed"`) mutate variables instantly.
-- **Pillar 3: Dynamic Branching**: Blocks like `::: card if: @orderStatus == "completed"` or `::: card if: @isVip` mount and unmount dynamically.
+## In-Document Reactive State & Binding (`@key(val)`)
+No host code or framework-specific boilerplate needed. AMarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using `@orderStatus("in_progress")`, `@customer("Alex")`, and `@nodes(4)`. The document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
 
-::: grid splitView columns:2
+::: grid tierCards columns:3
+::: card tierCard style:tierPillar1
+PILLAR 1: SELF-CONTAINED DECLARATIONS
+### In-Document State (@key)
+Declare strings, numbers, booleans, dates, or JSON objects directly in markdown: `@orderStatus("in_progress")`, `@nodes(4)`. Silently ingested into the document state dictionary.
+:::
+
+::: card tierCard style:tierPillar2
+PILLAR 2: ZERO-LAG IN-PLACE WRITES
+### Bi-Directional Action Mutations
+User input fields (`??? note`) and in-document button actions (`action:set:orderStatus="completed"`) mutate variables instantly without network roundtrips.
+:::
+
+::: card tierCard style:tierPillar3
+PILLAR 3: DYNAMIC BRANCHING
+### State-Driven Conditionals
+Blocks like `::: card if: @orderStatus == "completed"` or `::: card if: @isVip` mount, transition, and unmount instantly as bound state variables change.
+:::
+:::
+
+::: grid bindingStudio columns:2
 ::: card hostStatePanel
+::: flow headerRow
 ### ⚡ In-Document State Controller (@key)
+[Reactive State Live](action:none){success}
+:::
 
 ??? orderStatus
 typeOf: segmented
@@ -1121,18 +1295,33 @@ typeOf: toggle
 label: Enterprise VIP Tier (@isVip)
 ???
 
-??? note
-typeOf: text
-placeholder: Add deployment note...
-label: Deployment Note (@note)
-???
+::: card stateInspector
+#### AMarkdownUI Internal State Inspector
+Status: **{{ orderStatus }}** · Customer: **{{ customer }}** · Nodes: **{{ nodes }}** · VIP: **{{ isVip }}**
+:::
 :::
 
 ::: card markdownRenderedPanel
-### 📄 Rendered AMarkdownUI View
-### Welcome back, {{ customer }}!
-Status: {{ orderStatus | uppercase }{.badge}  
-Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 | currency }}/mo
+::: flow headerRow
+### 📄 Rendered AMarkdownUI View (<a-mdui>)
+[{{ orderStatus | uppercase }}](action:none){primary}
+:::
+
+### Welcome back, {{ customer | "Guest" }}!
+Status: **{{ orderStatus | uppercase }}** · Provisioning edge nodes in real time.
+
+::: grid(2)
+::: card nodeCard
+Active Nodes ({{ nodes }})
+## {{ nodes }}
+@ \$99/mo per node
+:::
+::: card nodeCard
+Subtotal ({{ nodes * 99 | currency }})
+## {{ nodes * 99 | currency }}
+Billed monthly
+:::
+:::
 
 ::: card vipBanner if: @isVip
 👑 **20% Enterprise VIP Discount applied**: {{ nodes * 99 * 0.8 | currency }}/mo
@@ -1145,6 +1334,7 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 | currency }}/mo
 ::: flow
 [+ Add Node](action:set:nodes={{ nodes + 1 }}){primary}
 [Complete Order](action:set:orderStatus="completed"){success}
+[Toggle VIP](action:toggle:isVip){ghost}
 :::
 :::
 :::
