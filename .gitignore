@@ -19,3 +19,6 @@ local.properties
 # Web / Node
 node_modules/
 !/dist/
+
+# Recorded Video Evidence Output
+evidence/

@@ -1,0 +1,142 @@
+name: Nightly Sample App Video Evidence
+
+on:
+  schedule:
+    # 11:00 PM CST (05:00 UTC) every night
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+    inputs:
+      force_run:
+        description: 'Force video recording even if no commits were pushed in the last 24h'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  check-commits:
+    name: Check for Commits Today on main
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.gate.outputs.should_run }}
+      commit_summary: ${{ steps.gate.outputs.commit_summary }}
+    steps:
+      - name: Checkout main with submodules
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Check commits in last 24 hours
+        id: gate
+        run: |
+          ROOT_COUNT=$(git log --since="24 hours ago" --oneline | wc -l | tr -d ' ')
+          SUB_COUNT=$(git submodule foreach -q 'git log --since="24 hours ago" --oneline' | wc -l | tr -d ' ')
+          TOTAL=$((ROOT_COUNT + SUB_COUNT))
+
+          echo "Commits in last 24h — Root: ${ROOT_COUNT}, Submodules: ${SUB_COUNT}, Total: ${TOTAL}"
+
+          if [ "${{ inputs.force_run }}" = "true" ] || [ "${TOTAL}" -gt 0 ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+            echo "commit_summary=Found ${TOTAL} commit(s) in the last 24h (force_run=${{ inputs.force_run }})" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            echo "commit_summary=No commits pushed in the last 24h. Skipping nightly recording." >> "$GITHUB_OUTPUT"
+          fi
+
+  record-web:
+    name: Record Web Sample App Evidence
+    needs: check-commits
+    if: needs.check-commits.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies & build Web packages
+        run: |
+          npm --prefix packages/web ci
+          npm --prefix packages/web run build
+          npx playwright install --with-deps chromium
+
+      - name: Execute Web Sample App & Record Video
+        run: node scripts/record-web-evidence.mjs
+
+      - name: Upload Web Video Evidence Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-sample-video-evidence
+          path: evidence/web/*.webm
+          retention-days: 30
+
+  record-ios:
+    name: Record iOS Sample App Evidence
+    needs: check-commits
+    if: needs.check-commits.outputs.should_run == 'true'
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+
+      - name: Execute iOS Sample App & Record Simulator Video
+        run: ./scripts/record-ios-evidence.sh
+
+      - name: Upload iOS Video Evidence Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-sample-video-evidence
+          path: evidence/ios/*.mp4
+          retention-days: 30
+
+  record-android:
+    name: Record Android Sample App Evidence
+    needs: check-commits
+    if: needs.check-commits.outputs.should_run == 'true'
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository with submodules
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle Cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Launch Android Emulator & Record Sample App Video
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: arm64-v8a
+          profile: pixel_6
+          disable-animations: false
+          script: ./scripts/record-android-evidence.sh
+
+      - name: Upload Android Video Evidence Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-sample-video-evidence
+          path: evidence/android/*.mp4
+          retention-days: 30
+
