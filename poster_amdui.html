@@ -1255,7 +1255,7 @@
 ::: hero heroHeader
 ::: flow badgeBar
 [🌐 Open UI Specification](open-url:https://github.com/anandsankarank/MD2UI/blob/main/spec/RFC.md){secondary}
-[🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web](action:none){primary}
+[🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web](action:viewPlatforms){primary}
 :::
 
 # A-MarkdownUI: The Universal UI Protocol
@@ -1426,7 +1426,7 @@ Shipped via FedEx Express Priority.
 :::
 
 ::: card overrideSection
-[👑 The Killer Advantage](action:none){secondary}
+[👑 The Killer Advantage](action:viewCustomDecorators){secondary}
 
 ## 100% Consuming App Style Overrides
 A-MarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown, while the consuming application holds 100% control over visual presentation, branding, and design tokens.
@@ -1558,7 +1558,7 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 :::
 
 ::: card databindingSection
-[⚡ Autonomous In-Document Reactivity](action:none){secondary}
+[⚡ Autonomous In-Document Reactivity](action:viewReactivityPillars){secondary}
 
 ## In-Document Reactive State & Binding (`@key(val)`)
 No host code or framework-specific boilerplate needed. A-MarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using `@orderStatus("in_progress")`, `@customer("Alex")`, and `@nodes(4)`. The document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
@@ -1587,7 +1587,7 @@ Blocks like `::: card if: @orderStatus == "completed"` or `::: card if: @isVip` 
 ::: card hostStatePanel
 ::: flow headerRow
 ### ⚡ In-Document State Controller (@key)
-[Reactive State Live](action:none){success}
+[Reactive State Live](action:inspectLiveState){success}
 :::
 
 ??? orderStatus
@@ -1624,7 +1624,7 @@ Status: **{{ orderStatus }}** · Customer: **{{ customer }}** · Nodes: **{{ nod
 ::: card markdownRenderedPanel
 ::: flow headerRow
 ### 📄 Rendered A-MarkdownUI View (<a-mdui>)
-[{{ orderStatus | uppercase }}](action:none){primary}
+[{{ orderStatus | uppercase }}](action:inspectOrderStatus){primary}
 :::
 
 ### Welcome back, {{ customer | "Guest" }}!
@@ -1687,7 +1687,7 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
 :::
 
 ::: card interpPolicyBox
-[Pipeline Architecture](action:none){secondary}
+[Pipeline Architecture](action:viewPipelineArchitecture){secondary}
 
 ### Data Interpolation Policy (`{{ key | fallback | format }{ style }}`)
 A-MarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
@@ -1767,6 +1767,59 @@ Applies font weight, color, or design tokens to the interpolated span.
       }
     }
 
+    function formatMeaningfulAction(action) {
+      if (!action) return 'Action';
+
+      const label = (action.label || '').trim();
+      const trigger = action.trigger || {};
+      const type = trigger.type || 'action';
+      const payload = (trigger.payload || '').trim();
+
+      // State mutations (set, toggle, clear)
+      if (type === 'set') {
+        const assignments = trigger.assignments;
+        if (assignments && Object.keys(assignments).length > 0) {
+          const detail = Object.entries(assignments).map(([k, v]) => `${k} = ${v}`).join(', ');
+          return label ? `${label} (${detail})` : `Set: ${detail}`;
+        }
+        if (payload) {
+          return label ? `${label} (${payload})` : `Set: ${payload}`;
+        }
+        return label || 'State Mutation';
+      }
+
+      if (type === 'toggle') {
+        return label ? `${label} (toggle: ${payload || 'value'})` : `Toggle: ${payload}`;
+      }
+
+      if (type === 'clear') {
+        return label ? `${label} (clear: ${payload})` : `Clear: ${payload}`;
+      }
+
+      if (type === 'submit') {
+        return `Submit Form ${payload ? `(${payload})` : ''}`.trim();
+      }
+
+      if (type === 'open-panel') {
+        return `Open Panel (${payload})`;
+      }
+
+      // Explicit named actions (e.g. claimPass, trackOrder, viewPlatforms, viewCustomDecorators)
+      if (payload && payload !== 'none') {
+        if (label && label !== payload) {
+          return `${label} (${payload})`;
+        }
+        return payload;
+      }
+
+      // Fallback to visible button label
+      if (label) {
+        return label;
+      }
+
+      return action.id || 'Action Dispatched';
+    }
+
     // Action listener
     if (posterEl) {
       posterEl.addEventListener('action', (e) => {
@@ -1776,8 +1829,8 @@ Applies font weight, color, or design tokens to the interpolated span.
           window.open(trigger.payload, '_blank', 'noopener,noreferrer');
           return;
         }
-        const actionId = action?.id || 'action';
-        showToast(`Dispatched: ${actionId}`);
+        const actionText = formatMeaningfulAction(action);
+        showToast(`Dispatched Action: ${actionText}`);
       });
     }
 
