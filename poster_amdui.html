@@ -130,6 +130,9 @@
       border: 1px solid rgba(255, 255, 255, 0.1) !important;
       font-size: 0.88em !important;
       font-weight: 500 !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      white-space: normal !important;
     }
 
     a-mdui pre code {
@@ -137,6 +140,9 @@
       border: none !important;
       padding: 0 !important;
       color: inherit !important;
+      white-space: pre !important;
+      overflow-wrap: normal !important;
+      word-break: normal !important;
     }
 
     /* HERO HEADER */
@@ -164,15 +170,17 @@
     a-mdui .heroHeader .badgeBar,
     a-mdui .heroHeader .mdui-flow {
       display: flex !important;
+      flex-wrap: wrap !important;
       justify-content: center !important;
       align-items: center !important;
       margin: 0 auto 16px !important;
-      width: fit-content !important;
+      width: 100% !important;
+      max-width: 100% !important;
       gap: 10px !important;
     }
 
     a-mdui .heroHeader .mdui-h1 {
-      font-size: 46px !important;
+      font-size: clamp(28px, 6.8vw, 46px) !important;
       font-weight: 800 !important;
       letter-spacing: -0.025em !important;
       margin-bottom: 14px !important;
@@ -182,6 +190,7 @@
       text-align: center !important;
       width: 100% !important;
       display: block !important;
+      line-height: 1.2 !important;
     }
 
     a-mdui .heroHeader .mdui-paragraph {
@@ -615,12 +624,28 @@
       margin: 0 !important;
     }
 
-    a-mdui .tierCard code {
+    a-mdui .overrideSection .tierCard code {
       font-size: 15px !important;
       font-weight: 700 !important;
       color: #ffffff !important;
       background: transparent !important;
       padding: 0 !important;
+      border: none !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+    }
+
+    a-mdui .databindingSection .tierCard code {
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      color: #38bdf8 !important;
+      background: rgba(56, 189, 248, 0.1) !important;
+      border: 1px solid rgba(56, 189, 248, 0.22) !important;
+      padding: 1px 6px !important;
+      border-radius: 5px !important;
+      overflow-wrap: anywhere !important;
+      word-break: break-word !important;
+      white-space: normal !important;
     }
 
     a-mdui .tierCard p {
@@ -884,6 +909,8 @@
 
     a-mdui .headerRow {
       display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
       justify-content: space-between !important;
       align-items: center !important;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -936,6 +963,7 @@
       display: flex !important;
       flex-direction: column !important;
       gap: 4px !important;
+      min-width: 0 !important;
     }
 
     a-mdui .nodeCard .mdui-paragraph:first-child {
@@ -945,10 +973,11 @@
     }
 
     a-mdui .nodeCard .mdui-h2 {
-      font-size: 26px !important;
+      font-size: clamp(20px, 5.2vw, 26px) !important;
       font-weight: 800 !important;
       color: #ffffff !important;
       margin: 2px 0 !important;
+      overflow-wrap: anywhere !important;
     }
 
     a-mdui .nodeCard .mdui-paragraph:last-child {
@@ -1048,14 +1077,58 @@
       display: flex !important;
       justify-content: space-between !important;
       align-items: center !important;
-      background: rgba(255, 255, 255, 0.03) !important;
+      gap: 12px !important;
+      background: rgba(255, 255, 255, 0.04) !important;
       padding: 10px 14px !important;
-      border-radius: 8px !important;
-      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 10px !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
       cursor: pointer !important;
       font-size: 13.5px !important;
       font-weight: 600 !important;
       color: #ffffff !important;
+    }
+
+    a-mdui .mdui-toggle-label .mdui-input-label {
+      text-transform: none !important;
+      color: #f8fafc !important;
+      font-size: 13.5px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0 !important;
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      line-height: 1.35 !important;
+    }
+
+    a-mdui .mdui-toggle-switch {
+      flex: 0 0 48px !important;
+      width: 48px !important;
+      min-width: 48px !important;
+      height: 26px !important;
+      border-radius: 9999px !important;
+      background: rgba(255, 255, 255, 0.18) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      position: relative !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      box-sizing: border-box !important;
+    }
+
+    a-mdui .mdui-toggle-switch::after {
+      width: 20px !important;
+      height: 20px !important;
+      top: 2px !important;
+      left: 2px !important;
+      background: #ffffff !important;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    a-mdui input[type="checkbox"]:checked + .mdui-toggle-switch {
+      background: linear-gradient(135deg, #6366f1 0%, #38bdf8 100%) !important;
+      border-color: rgba(56, 189, 248, 0.5) !important;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35) !important;
+    }
+
+    a-mdui input[type="checkbox"]:checked + .mdui-toggle-switch::after {
+      transform: translateX(22px) !important;
     }
 
     /* DATA INTERPOLATION POLICY (PIPELINE ARCHITECTURE) */
@@ -1171,6 +1244,42 @@
       align-items: center !important;
       justify-content: center !important;
       text-decoration: none !important;
+      max-width: 100% !important;
+      white-space: normal !important;
+      text-align: center !important;
+      height: auto !important;
+      line-height: 1.35 !important;
+      box-sizing: border-box !important;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 20px 12px 40px !important;
+      }
+
+      a-mdui .protocolDiagram,
+      a-mdui .audienceSection,
+      a-mdui .showcasePanel,
+      a-mdui .overrideSection,
+      a-mdui .databindingSection,
+      a-mdui .interpPolicyBox,
+      a-mdui .cheatsheetSection {
+        padding: 18px 14px !important;
+      }
+
+      a-mdui .hostStatePanel,
+      a-mdui .markdownRenderedPanel {
+        padding: 16px 14px !important;
+      }
+
+      a-mdui .nodeCard {
+        padding: 12px 14px !important;
+      }
+
+      a-mdui .heroHeader .mdui-action-btn {
+        font-size: 12.5px !important;
+        padding: 8px 14px !important;
+      }
     }
 
     a-mdui .mdui-action-btn-primary {
