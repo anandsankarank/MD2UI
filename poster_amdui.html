@@ -513,7 +513,7 @@
       margin: 0 !important;
       display: flex !important;
       align-items: center !important;
-      gap: 8px !important;
+      gap: 10px !important;
     }
 
     a-mdui .codeBox h4::before,
@@ -522,6 +522,8 @@
       color: #ff5f56;
       letter-spacing: 3px;
       font-size: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     a-mdui .codeBox pre {
@@ -1279,6 +1281,15 @@
       a-mdui .heroHeader .mdui-action-btn {
         font-size: 12.5px !important;
         padding: 8px 14px !important;
+      }
+
+      a-mdui .codeBox h4::before,
+      a-mdui .codeBox .mdui-h4::before {
+        content: "●\A●\A●" !important;
+        white-space: pre !important;
+        line-height: 1.1 !important;
+        letter-spacing: 0 !important;
+        flex-shrink: 0 !important;
       }
     }
 
