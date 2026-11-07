@@ -1494,18 +1494,15 @@ Provisioning dynamic edge clusters in real time.
           <span class="dot dot-green"></span>
           <span>Pure AMarkdownUI Document (.mdui) — Zero Host Code Needed</span>
         </div>
-        <pre><code><!-- 1. Pure In-Document State Declarations -->
-@orderStatus("in_progress")
+        <pre><code>@orderStatus("in_progress")
 @customer("Alex Rivera")
 @nodes(4)
 @isVip(true)
 
-<!-- 2. Dynamic Interpolation & Math Evaluation -->
 ### Welcome back, {{ customer }}!
 Status: {{ orderStatus || uppercase }{.bold, #38bdf8}
 Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
 
-<!-- 3. Dynamic Conditional Cards Bound to State -->
 ::: card if: @isVip
 👑 20% Enterprise VIP Discount applied: {{ nodes * 99 * 0.8 || currency }}/mo
 :::
@@ -1514,7 +1511,6 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
 ✅ Order confirmed and live across all global regions!
 :::
 
-<!-- 4. Form Inputs & In-Document State Action Triggers -->
 ??? note "Add deployment note..."
 [+ Add Node](action:set:nodes={{ nodes + 1 }}){primary}
 [Complete Order](action:set:orderStatus="completed"){success}</code></pre>
