@@ -1338,6 +1338,32 @@ Billed monthly
 :::
 :::
 :::
+
+::: card codeBox
+#### Pure AMarkdownUI Document (.mdui) — Zero Host Code Needed
+```mdui
+@orderStatus("in_progress")
+@customer("Alex Rivera")
+@nodes(4)
+@isVip(true)
+
+### Welcome back, {{ customer }}!
+Status: {{ orderStatus || uppercase }{.bold, #38bdf8}
+Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
+
+::: card if: @isVip
+👑 20% Enterprise VIP Discount applied: {{ nodes * 99 * 0.8 || currency }}/mo
+:::
+
+::: card if: @orderStatus == "completed"
+✅ Order confirmed and live across all global regions!
+:::
+
+??? note "Add deployment note..."
+[+ Add Node](action:set:nodes={{ nodes + 1 }}){primary}
+[Complete Order](action:set:orderStatus="completed"){success}
+```
+:::
 :::
 
 ::: card interpPolicyBox
