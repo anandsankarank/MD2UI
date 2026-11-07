@@ -1,4 +1,4 @@
-name: Deploy AMarkdownUI Poster to GitHub Pages
+name: Deploy A-MarkdownUI Poster to GitHub Pages
 
 on:
   push:

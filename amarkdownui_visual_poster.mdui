@@ -5,7 +5,7 @@
 @isVip(true)
 @note("Standard rollout")
 @activeTheme("Default Apple HIG Card")
-@overridePlatform("📄 MDUI Markup")
+@overridePlatform("📄 A-MDUI Markup")
 @syncTime("2m ago")
 @promoEnds("04:59")
 
@@ -15,7 +15,7 @@
 [🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web](action:none){primary}
 :::
 
-# AMarkdownUI: The Universal UI Protocol
+# A-MarkdownUI: The Universal UI Protocol
 A technology-agnostic UI protocol. Write one plaintext Markdown document and stream it everywhere. Native renderers inflate it into 100% native widgets on Apple, Android, and Web.
 :::
 
@@ -186,7 +186,7 @@ Shipped via FedEx Express Priority.
 [👑 The Killer Advantage](action:none){secondary}
 
 ## 100% Consuming App Style Overrides
-AMarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown, while the consuming application holds 100% control over visual presentation, branding, and design tokens.
+A-MarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown, while the consuming application holds 100% control over visual presentation, branding, and design tokens.
 
 ::: grid tierCards columns:3
 ::: card tierCard
@@ -204,7 +204,7 @@ Plug your design system's exact colors, typography scale, and dark-mode luminanc
 ::: card tierCard style:accent
 #### Level 3: Custom Decorators
 `.markdownBlockStyle`  
-The host receives raw child content and applies glassmorphism, 3D cards, custom gradients, or custom animations with ZERO layout constraints from AMarkdownUI.
+The host receives raw child content and applies glassmorphism, 3D cards, custom gradients, or custom animations with ZERO layout constraints from A-MarkdownUI.
 :::
 :::
 
@@ -220,13 +220,13 @@ label: Live Interactive Preview: Toggle Consuming Application Styles
 
 ??? overridePlatform
 typeOf: segmented
-options: ["📄 MDUI Markup", "🍏 Swift (SwiftUI)", "🤖 Kotlin (Compose)", "🌐 Web (React)"]
+options: ["📄 A-MDUI Markup", "🍏 Swift (SwiftUI)", "🤖 Kotlin (Compose)", "🌐 Web (React)"]
 label: Select View
 ???
 
-::: card if: @overridePlatform == "📄 MDUI Markup"
+::: card if: @overridePlatform == "📄 A-MDUI Markup"
 ```mdui
-// Universal AMarkdownUI Markup (.mdui)
+// Universal A-MarkdownUI Markup (.mdui)
 ::: card promoCard
 ### 🚀 Spring Launch Pass
 Unlock all 24 pro modules across iOS, Android, and Web.
@@ -318,7 +318,7 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 [⚡ Autonomous In-Document Reactivity](action:none){secondary}
 
 ## In-Document Reactive State & Binding (`@key(val)`)
-No host code or framework-specific boilerplate needed. AMarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using `@orderStatus("in_progress")`, `@customer("Alex")`, and `@nodes(4)`. The document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
+No host code or framework-specific boilerplate needed. A-MarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using `@orderStatus("in_progress")`, `@customer("Alex")`, and `@nodes(4)`. The document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
 
 ::: grid tierCards columns:3
 ::: card tierCard style:tierPillar1
@@ -373,14 +373,14 @@ label: Enterprise VIP Tier (@isVip)
 ???
 
 ::: card stateInspector
-#### AMarkdownUI Internal State Inspector
+#### A-MarkdownUI Internal State Inspector
 Status: **{{ orderStatus }}** · Customer: **{{ customer }}** · Nodes: **{{ nodes }}** · VIP: **{{ isVip }}**
 :::
 :::
 
 ::: card markdownRenderedPanel
 ::: flow headerRow
-### 📄 Rendered AMarkdownUI View (<a-mdui>)
+### 📄 Rendered A-MarkdownUI View (<a-mdui>)
 [{{ orderStatus | uppercase }}](action:none){primary}
 :::
 
@@ -417,7 +417,7 @@ Billed monthly
 :::
 
 ::: card codeBox
-#### Pure AMarkdownUI Document (.mdui) — Zero Host Code Needed
+#### Pure A-MarkdownUI Document (.mdui) — Zero Host Code Needed
 ```mdui
 @orderStatus("in_progress")
 @customer("Alex Rivera")
@@ -447,7 +447,7 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
 [Pipeline Architecture](action:none){secondary}
 
 ### Data Interpolation Policy (`{{ key | fallback | format }{ style }}`)
-AMarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
+A-MarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
 
 ::: grid interpAnatomyGrid columns:4
 ::: card interpSeg
@@ -477,7 +477,7 @@ Applies font weight, color, or design tokens to the interpolated span.
 :::
 
 ::: card cheatsheetSection
-### Cheatsheet: AMarkdownUI Protocol Core Specs
+### Cheatsheet: A-MarkdownUI Protocol Core Specs
 
 | Protocol Feature | Markup Syntax | Universal Behavior Across Renderers |
 |---|---|---|
