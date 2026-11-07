@@ -1,0 +1,254 @@
+<!-- Document State Declarations -->
+@isLoading(false)
+@orderStatus("in_progress")
+@customer("Alex Rivera")
+@nodes(4)
+@isVip(true)
+@note("Standard rollout")
+@activeTheme("standard")
+@syncTime("2m ago")
+@promoEnds("04:59")
+
+<!-- HERO HEADER -->
+::: flow
+[🌐 Open UI Specification](action:none){secondary}
+[🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web](action:none){primary}
+:::
+
+# AMarkdownUI: The Universal UI Protocol
+A technology-agnostic UI protocol. Write one plaintext Markdown document and stream it everywhere. Native renderers inflate it into 100% native widgets on Apple, Android, and Web.
+
+---
+
+<!-- PROTOCOL ARCHITECTURE MAP (3-COLUMN GRID) -->
+### The AMarkdownUI (MDUI) Protocol Architecture
+
+::: grid columns:3
+::: card
+### 1. Universal Feeds
+#### Who Writes It
+- **🤖 AI Agents & LLMs**: Streaming structured markdown tokens directly from model output.
+- **☁️ Cloud CMS & APIs**: Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
+- **✍️ Product & Growth Teams**: Shipping checkout flows, promos, and onboarding without app rebuilds.
+:::
+
+::: card style:accent
+### 2. The Core Protocol
+#### The MDUI Specification
+Platform-agnostic syntax defining rich components, two-way bindings, and layouts:
+- **Compound Archetypes**: `::: card+skeleton if:!isLoading`
+- **Real-Time Filters**: `{{ expires | countdown }}` & `{{ sync | relativeTime }}`
+- **Interactive Form Bindings**: `??? email typeOf:email` & `@variable(val)`
+- **Adaptive Containers**: Flow chips, equal-height grids, carousels, and tables.
+:::
+
+::: card
+### 3. Native Engines
+#### Where It Runs
+::: flow
+[🍏 Swift (iOS / macOS · SwiftUI)](action:none){secondary}
+[🤖 Kotlin (Android · Jetpack Compose)](action:none){secondary}
+[🌐 Web (DOM & React)](action:none){secondary}
+:::
+
+Each client's native renderer enforces its local design tokens, font hierarchy, and accessibility standards automatically.
+:::
+:::
+
+---
+
+<!-- AUDIENCE MATRIX (4-COLUMN GRID) -->
+## Why Cross-Platform Teams Choose the MDUI Protocol
+
+::: grid columns:4
+::: card
+### ✍️ Product Managers
+*"Write Once, Ship Everywhere"*
+Design the onboarding survey or promo once. It looks natively stunning on iOS, Android, and Web simultaneously.
+- Single source of truth for UI content
+- Zero App Store / Play Store wait times
+- Instant cross-platform experimentation
+:::
+
+::: card
+### 🎨 Design Systems
+*"Native to Each OS"*
+On Apple, it uses HIG design language; on Android, it uses Material 3. Authors can't break your tokens.
+- Automatic light/dark mode adapting
+- Platform-native buttons, toggles, & fonts
+- Equal-height cards & fluid skeletons
+:::
+
+::: card
+### 🤖 AI & Agent Engineers
+*"Universal Output Schema"*
+LLMs don't need to know if the user is on mobile or desktop. Output MDUI markdown and every client renders it.
+- No proprietary JSON UI schema bloat
+- Real-time streaming SAX tokenization
+- Native interactive forms & submit triggers
+:::
+
+::: card
+### 💻 Frontend & Mobile Devs
+*"Zero Duplicate Boilerplate"*
+Stop having 3 separate teams write the same UI screen. Implement the renderer once, drop in markdown anywhere.
+- Zero WebViews needed for SDUI
+- Full native accessibility (VoiceOver, TalkBack)
+- Two-way state synced across apps
+:::
+:::
+
+---
+
+<!-- INTERACTIVE DEMO (SYNTAX TO SCREEN) -->
+## Interactive Demo: The Protocol in Action
+See how the universal markdown markup produces living, native components.
+
+??? isLoading typeOf:toggle "Simulate Network Loading"
+
+::: grid columns:2
+::: card
+#### 📄 order_tracking.mdui (Universal Markup)
+```mdui
+::: card+skeleton if:!isLoading
+### 📦 Order #MD-9042
+Shipped via FedEx Express Priority.
+
+- **Carrier**: FedEx Priority Overnight
+- **Status**: Out for Delivery · {{ syncTime | relativeTime }}
+- **Offer Ends**: {{ promoEnds | countdown }}
+
+[Track Package](action:trackOrder){primary}
+:::
+```
+:::
+
+::: card+skeleton if:!isLoading
+### 📦 Order #MD-9042
+Shipped via FedEx Express Priority.
+
+- **Carrier**: FedEx Priority Overnight
+- **Status**: Out for Delivery · {{ syncTime | relativeTime }}
+- **Offer Ends**: {{ promoEnds | countdown }}
+
+[Track Package](action:trackOrder){primary}
+:::
+:::
+
+---
+
+<!-- CONSUMING APP STYLE OVERRIDES -->
+## 100% Consuming App Style Overrides
+AMarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown, while the consuming application holds 100% control over visual presentation, branding, and design tokens.
+
+::: grid columns:3
+::: card
+#### Level 1: Semantic Theme
+`.markdownGroupTheme`  
+Tweak background colors, corner radii, padding, borders, and shadows for any style identifier without rewriting views.
+:::
+
+::: card
+#### Level 2: Brand Palettes
+`.markdownColorPalette`  
+Plug your design system's exact colors, typography scale, and dark-mode luminance tokens directly into the parser.
+:::
+
+::: card style:accent
+#### Level 3: Custom Decorators
+`.markdownBlockStyle`  
+The host receives raw child content and applies glassmorphism, 3D cards, custom gradients, or custom animations with ZERO layout constraints from AMarkdownUI.
+:::
+:::
+
+---
+
+<!-- IN-DOCUMENT REACTIVE STATE STUDIO -->
+## In-Document Reactive State Studio (@key)
+Three Core Pillars of AMarkdownUI State:
+- **Pillar 1: In-Document State Bindings**: Declared at the top of markdown with `@orderStatus("in_progress")`, `@nodes(4)`.
+- **Pillar 2: Zero-Lag In-Place Writes**: User input fields (`??? note`) and button actions (`action:set:orderStatus="completed"`) mutate variables instantly.
+- **Pillar 3: Dynamic Branching**: Blocks like `::: card if: @orderStatus == "completed"` or `::: card if: @isVip` mount and unmount dynamically.
+
+::: grid columns:2
+::: card
+### ⚡ In-Document State Controller (@key)
+??? orderStatus typeOf:picker ["pending", "in_progress", "completed"] "Order Status (@orderStatus)"
+??? customer typeOf:text "Customer Name (@customer)"
+??? nodes typeOf:slider min:1 max:10 "Cluster Nodes (@nodes)"
+??? isVip typeOf:toggle "Enterprise VIP Tier (@isVip)"
+??? note typeOf:text "Deployment Note (@note)"
+:::
+
+::: card
+### 📄 Rendered AMarkdownUI View
+### Welcome back, {{ customer }}!
+Status: {{ orderStatus | uppercase }{.badge}  
+Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 | currency }}/mo
+
+::: card if: @isVip
+👑 **20% Enterprise VIP Discount applied**: {{ nodes * 99 * 0.8 | currency }}/mo
+:::
+
+::: card if: @orderStatus == "completed"
+✅ **Order confirmed and live across all global regions!**
+:::
+
+[+ Add Node](action:set:nodes={{ nodes + 1 }}){primary}
+[Complete Order](action:set:orderStatus="completed"){success}
+:::
+:::
+
+---
+
+<!-- DATA INTERPOLATION POLICY & ANATOMY -->
+## Data Interpolation Policy ({{ key | fallback | format }{ style }})
+AMarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
+
+::: grid columns:4
+::: card
+#### 1. Key / Expression
+`nodes * 99`  
+Variable key, dot path (`user.name`), or math (`+ - * / %`).
+:::
+
+::: card
+#### 2. Defensive Fallback
+`| "Valued Guest"`  
+Defensive fallback text rendered if the variable is absent or nil.
+:::
+
+::: card
+#### 3. Format Filter
+`| currency`  
+Transforms value: `currency`, `percent`, `date`, `phone`, `mask`.
+:::
+
+::: card
+#### 4. Inline Style
+`{.bold, #38bdf8}`  
+Applies font weight, color, or design tokens to the interpolated span.
+:::
+:::
+
+---
+
+<!-- PROTOCOL CHEATSHEET -->
+### Cheatsheet: AMarkdownUI Protocol Core Specs
+
+| Protocol Feature | Markup Syntax | Universal Behavior Across Renderers |
+|---|---|---|
+| **In-Document State & Binding** | `@key(val)` (e.g. `@orderStatus("pending")`) | Declares reactive state directly in markdown; consumes silently and binds to interpolations, conditionals, and forms with zero host code. |
+| **Data Interpolation** | `{{ customer \| default:"Guest" }}` | Inline variable evaluation with format filters (`currency`, `plural`, `relativeTime`, arithmetic). |
+| **Reactive Conditionals** | `::: card if: @isVip` | Mounts, transitions, and unmounts views dynamically as the bound boolean/expression updates. |
+| **State Action Trigger** | `[+ Node](action:set:nodes=5)` | Directly mutates the host state dictionary on user click without network roundtrips. |
+| **Compound Skeletons** | `::: card+skeleton if:!isLoading` | Renders real content when ready, or a 120 FPS shimmering placeholder skeleton while loading. |
+| **Live Countdowns** | `{{ promoEnds \| countdown }}` | Live decrementing timer (`04:59` → `04:58`) ticked every second by client timeline schedules. |
+| **Relative Timestamps** | `{{ lastSync \| relativeTime }}` | Calculates human elapsed intervals (`just now`, `2m ago`) against the client's local system clock. |
+| **Interactive Inputs** | `??? plan typeOf:picker` | Inflates native segmented pickers (iOS), radio chips (Android), or select menus (Web). |
+| **Semantic Action Triggers** | `[Submit](action:checkout){primary}` | Dispatches platform-native event payloads to the host app or LLM agent. |
+| **Adaptive Flex Layout** | `::: auto` | Elements >70% width claim full rows, while compact elements share rows dynamically. |
+| **Wrapping Flow Chips** | `::: flow` | Content-hugging flex flow: chips, tags, and pills wrap naturally across lines without clipping. |
+
+---
+*The AMarkdownUI (MDUI) Protocol · Open Specification for Server-Driven UI & AI Canvases · Implementable Across All Platforms*
