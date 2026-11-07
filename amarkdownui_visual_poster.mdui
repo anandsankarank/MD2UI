@@ -20,7 +20,7 @@ A technology-agnostic UI protocol. Write one plaintext Markdown document and str
 :::
 
 ::: card protocolDiagram
-### The AMarkdownUI (MDUI) Protocol Architecture
+### The A-MarkdownUI (A-MDUI) Protocol Architecture
 
 ::: grid protoGrid columns:3
 ::: card protoBox
@@ -45,7 +45,7 @@ Writing checkout flows, promos, and onboarding without app rebuilds.
 
 ::: card protoBox style:accent
 ### 2. The Core Protocol
-#### The MDUI Specification
+#### The A-MDUI Specification
 Platform-agnostic syntax defining rich components, two-way bindings, and layouts:
 
 ::: card protoItem
@@ -100,7 +100,7 @@ Each client's native renderer enforces its local design tokens, font hierarchy, 
 :::
 
 ::: card audienceSection
-## Why Cross-Platform Teams Choose the MDUI Protocol
+## Why Cross-Platform Teams Choose the A-MarkdownUI Protocol
 
 ::: grid audienceGrid columns:4
 ::: card audienceCard
@@ -124,7 +124,7 @@ On Apple, it uses HIG design language; on Android, it uses Material 3. Authors c
 ::: card audienceCard
 ### 🤖 AI & Agent Engineers
 *"Universal Output Schema"*
-LLMs don't need to know if the user is on mobile or desktop. Output MDUI markdown and every client renders it.
+LLMs don't need to know if the user is on mobile or desktop. Output A-MDUI markup and every client renders it.
 - No proprietary JSON UI schema bloat
 - Real-time streaming SAX tokenization
 - Native interactive forms & submit triggers
@@ -495,4 +495,4 @@ Applies font weight, color, or design tokens to the interpolated span.
 :::
 
 ---
-*The AMarkdownUI (MDUI) Protocol · Open Specification for Server-Driven UI & AI Canvases · Implementable Across All Platforms*
+*The A-MarkdownUI (A-MDUI) Protocol · Open Specification for Server-Driven UI & AI Canvases · Implementable Across All Platforms*
