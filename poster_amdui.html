@@ -62,22 +62,45 @@
     .poster-container {
       max-width: 1240px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
     }
 
     /* ==========================================================================
        A-MDUI VISUAL POSTER THEME STYLING
        Matches the visual grandeur of the hybrid HTML poster 100%
        ========================================================================== */
+    a-mdui {
+      display: block !important;
+      width: 100% !important;
+      max-width: 1240px !important;
+      margin: 0 auto !important;
+      --mdui-max-paragraph-width: 100% !important;
+      --mdui-resolved-container-width: 100% !important;
+    }
+
     a-mdui .mdui-root {
       display: flex !important;
       flex-direction: column !important;
       gap: 36px !important;
       width: 100% !important;
       max-width: 100% !important;
+      margin: 0 auto !important;
+      box-sizing: border-box !important;
+    }
+
+    a-mdui .mdui-root > * {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
     }
 
     /* HERO HEADER */
-    a-mdui .heroHeader {
+    a-mdui .heroHeader,
+    a-mdui .heroHeader.mdui-bleed,
+    a-mdui .heroHeader[data-layout-bleed] {
       text-align: center !important;
       padding: 16px 12px 10px !important;
       background: transparent !important;
@@ -86,14 +109,24 @@
       display: flex !important;
       flex-direction: column !important;
       align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
     }
 
-    a-mdui .heroHeader .badgeBar {
+    a-mdui .heroHeader * {
+      text-align: center !important;
+    }
+
+    a-mdui .heroHeader .badgeBar,
+    a-mdui .heroHeader .mdui-flow {
       display: flex !important;
       justify-content: center !important;
+      align-items: center !important;
+      margin: 0 auto 16px !important;
+      width: fit-content !important;
       gap: 10px !important;
-      flex-wrap: wrap !important;
-      margin-bottom: 16px !important;
     }
 
     a-mdui .heroHeader .mdui-h1 {
@@ -105,6 +138,8 @@
       -webkit-background-clip: text !important;
       -webkit-text-fill-color: transparent !important;
       text-align: center !important;
+      width: 100% !important;
+      display: block !important;
     }
 
     a-mdui .heroHeader .mdui-paragraph {
@@ -114,6 +149,23 @@
       margin: 0 auto !important;
       text-align: center !important;
       line-height: 1.55 !important;
+      display: block !important;
+    }
+
+    /* FOOTER & DIVIDERS */
+    a-mdui .mdui-root > .mdui-divider {
+      width: 100% !important;
+      margin: 20px auto 0 !important;
+      border: none !important;
+      border-top: 1px solid var(--border) !important;
+    }
+
+    a-mdui .mdui-root > .mdui-paragraph:last-child {
+      text-align: center !important;
+      color: var(--text-muted) !important;
+      font-size: 13px !important;
+      margin: 0 auto !important;
+      width: 100% !important;
     }
 
     /* SECTION CONTAINERS (GLASS CARDS) */
