@@ -5,6 +5,7 @@
 @isVip(true)
 @note("Standard rollout")
 @activeTheme("Default Apple HIG Card")
+@overridePlatform("🍏 Swift (SwiftUI)")
 @syncTime("2m ago")
 @promoEnds("04:59")
 
@@ -215,7 +216,15 @@ label: Live Interactive Preview: Toggle Consuming Application Styles
 
 ::: grid splitView columns:2
 ::: card codeBox
-#### 📄 Host Custom Override Code (Swift · Kotlin · Web)
+#### 📄 Host Custom Override Code
+
+??? overridePlatform
+typeOf: segmented
+options: ["🍏 Swift (SwiftUI)", "🤖 Kotlin (Compose)", "🌐 Web (React)"]
+label: Select Host Platform
+???
+
+::: card if: @overridePlatform == "🍏 Swift (SwiftUI)"
 ```swift
 // 🍏 Swift / SwiftUI: .markdownBlockStyle
 MarkdownView(doc)
@@ -226,7 +235,9 @@ MarkdownView(doc)
             .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 ```
+:::
 
+::: card if: @overridePlatform == "🤖 Kotlin (Compose)"
 ```kotlin
 // 🤖 Kotlin / Jetpack Compose: markdownBlockStyle
 MarkdownView(doc, blockStyles = mapOf(
@@ -239,7 +250,9 @@ MarkdownView(doc, blockStyles = mapOf(
     }
 ))
 ```
+:::
 
+::: card if: @overridePlatform == "🌐 Web (React)"
 ```tsx
 // 🌐 Web / React & CSS: customComponents
 <AMarkdownUI
@@ -253,6 +266,7 @@ MarkdownView(doc, blockStyles = mapOf(
   }}
 />
 ```
+:::
 :::
 
 ::: card previewBox

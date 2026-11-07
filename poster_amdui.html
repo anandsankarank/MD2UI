@@ -485,6 +485,52 @@
       overflow-x: auto !important;
     }
 
+    a-mdui .codeBox .mdui-card,
+    a-mdui .codeBox .card {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+    }
+
+    a-mdui .codeBox .mdui-input-wrapper {
+      padding: 10px 14px 6px 14px !important;
+      background: rgba(255, 255, 255, 0.02) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    }
+
+    a-mdui .codeBox .mdui-input-label {
+      display: none !important;
+    }
+
+    a-mdui .codeBox .mdui-segmented {
+      margin: 0 !important;
+      background: rgba(0, 0, 0, 0.35) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      padding: 3px !important;
+      border-radius: 8px !important;
+      gap: 4px !important;
+      width: 100% !important;
+      display: flex !important;
+    }
+
+    a-mdui .codeBox .mdui-segmented-btn {
+      flex: 1 !important;
+      text-align: center !important;
+      padding: 6px 10px !important;
+      font-size: 11.5px !important;
+      font-weight: 600 !important;
+      border-radius: 6px !important;
+      white-space: nowrap !important;
+    }
+
+    a-mdui .codeBox .mdui-segmented-btn[data-selected="true"] {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4) !important;
+    }
+
     a-mdui .codeBox pre + pre {
       border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
@@ -1018,6 +1064,7 @@
 @isVip(true)
 @note("Standard rollout")
 @activeTheme("Default Apple HIG Card")
+@overridePlatform("🍏 Swift (SwiftUI)")
 @syncTime("2m ago")
 @promoEnds("04:59")
 
@@ -1228,7 +1275,15 @@ label: Live Interactive Preview: Toggle Consuming Application Styles
 
 ::: grid splitView columns:2
 ::: card codeBox
-#### 📄 Host Custom Override Code (Swift · Kotlin · Web)
+#### 📄 Host Custom Override Code
+
+??? overridePlatform
+typeOf: segmented
+options: ["🍏 Swift (SwiftUI)", "🤖 Kotlin (Compose)", "🌐 Web (React)"]
+label: Select Host Platform
+???
+
+::: card if: @overridePlatform == "🍏 Swift (SwiftUI)"
 ```swift
 // 🍏 Swift / SwiftUI: .markdownBlockStyle
 MarkdownView(doc)
@@ -1239,7 +1294,9 @@ MarkdownView(doc)
             .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 ```
+:::
 
+::: card if: @overridePlatform == "🤖 Kotlin (Compose)"
 ```kotlin
 // 🤖 Kotlin / Jetpack Compose: markdownBlockStyle
 MarkdownView(doc, blockStyles = mapOf(
@@ -1252,7 +1309,9 @@ MarkdownView(doc, blockStyles = mapOf(
     }
 ))
 ```
+:::
 
+::: card if: @overridePlatform == "🌐 Web (React)"
 ```tsx
 // 🌐 Web / React & CSS: customComponents
 <AMarkdownUI
@@ -1266,6 +1325,7 @@ MarkdownView(doc, blockStyles = mapOf(
   }}
 />
 ```
+:::
 :::
 
 ::: card previewBox
