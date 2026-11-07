@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMarkdownUI: Pure Protocol Specification (.amdui)</title>
+  <title>AMarkdownUI: The Universal UI Protocol (.amdui)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -17,17 +17,18 @@
       --bg: #070a13;
       --surface: #0f172a;
       --surface-elevated: #1e293b;
-      --surface-glass: rgba(15, 23, 42, 0.85);
+      --surface-glass: rgba(15, 23, 42, 0.75);
       --border: rgba(255, 255, 255, 0.1);
       --border-accent: rgba(99, 102, 241, 0.35);
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --accent: #6366f1;
       --emerald: #10b981;
+      --amber: #f59e0b;
       --sky: #38bdf8;
       --radius: 16px;
 
-      /* A-MDUI Global Theme Overrides */
+      /* A-MDUI Global Engine Design Tokens */
       --mdui-max-paragraph-width: 100%;
       --mdui-color-primary: #6366f1;
       --mdui-color-bg: transparent;
@@ -51,7 +52,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 24px 20px 60px;
+      padding: 30px 24px 60px;
       min-height: 100vh;
       background-image: 
         radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.18) 0%, transparent 40%),
@@ -59,12 +60,14 @@
         radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
     }
 
+    /* TOP APPLICATION BAR */
     .app-bar {
       max-width: 1240px;
-      margin: 0 auto 28px;
+      margin: 0 auto 32px;
       padding: 12px 18px;
       background: var(--surface-glass);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 12px;
       display: flex;
@@ -122,30 +125,624 @@
       margin: 0 auto;
     }
 
-    /* Raw Source Inspector Panel */
-    #rawSourcePanel {
-      display: none;
-      background: #090d16;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      overflow-x: auto;
+    /* ==========================================================================
+       A-MDUI VISUAL POSTER THEME STYLING
+       Matches the visual grandeur of the hybrid HTML poster 100%
+       ========================================================================== */
+    a-mdui .mdui-root {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 36px !important;
+      width: 100% !important;
+      max-width: 100% !important;
     }
 
-    /* Custom Style Extensions for A-MDUI Content */
-    .mdui-card[style*="accent"],
-    .mdui-card.accent {
-      background: linear-gradient(180deg, rgba(30, 27, 75, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%) !important;
-      border-color: var(--border-accent) !important;
-      box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.25) !important;
+    /* HERO HEADER */
+    a-mdui .heroHeader {
+      text-align: center !important;
+      padding: 16px 12px 10px !important;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
     }
 
-    /* Action Dispatched Toast */
+    a-mdui .heroHeader .badgeBar {
+      display: flex !important;
+      justify-content: center !important;
+      gap: 10px !important;
+      flex-wrap: wrap !important;
+      margin-bottom: 16px !important;
+    }
+
+    a-mdui .heroHeader .mdui-h1 {
+      font-size: 46px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.025em !important;
+      margin-bottom: 14px !important;
+      background: linear-gradient(135deg, #ffffff 20%, #a5b4fc 60%, #38bdf8 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+      text-align: center !important;
+    }
+
+    a-mdui .heroHeader .mdui-paragraph {
+      font-size: 19px !important;
+      color: var(--text-muted) !important;
+      max-width: 780px !important;
+      margin: 0 auto !important;
+      text-align: center !important;
+      line-height: 1.55 !important;
+    }
+
+    /* SECTION CONTAINERS (GLASS CARDS) */
+    a-mdui .protocolDiagram,
+    a-mdui .audienceSection,
+    a-mdui .showcasePanel,
+    a-mdui .overrideSection,
+    a-mdui .databindingSection,
+    a-mdui .interpPolicyBox,
+    a-mdui .cheatsheetSection {
+      background: var(--surface-glass) !important;
+      backdrop-filter: blur(16px) !important;
+      -webkit-backdrop-filter: blur(16px) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius) !important;
+      padding: 30px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 22px !important;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    a-mdui .protocolDiagram {
+      gap: 24px !important;
+    }
+
+    a-mdui .protocolDiagram > .mdui-h3 {
+      font-size: 18px !important;
+      font-weight: 700 !important;
+      text-align: center !important;
+      color: #cbd5e1 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.06em !important;
+    }
+
+    a-mdui .mdui-h2 {
+      font-size: 24px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.015em !important;
+      margin-bottom: 4px !important;
+      color: #ffffff !important;
+    }
+
+    /* PROTOCOL ARCHITECTURE MAP (3-COLUMN GRID) */
+    a-mdui .protoGrid {
+      display: grid !important;
+      grid-template-columns: 1fr 1.35fr 1fr !important;
+      gap: 20px !important;
+      align-items: stretch !important;
+    }
+
+    @media (max-width: 960px) {
+      a-mdui .protoGrid { grid-template-columns: 1fr !important; }
+    }
+
+    a-mdui .protoBox {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 14px !important;
+      padding: 22px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+    }
+
+    a-mdui .protoBox.accent,
+    a-mdui .protoBox[style*="accent"],
+    a-mdui .protoBox[data-custom-style="accent"] {
+      border: 2px solid #6366f1 !important;
+      background: linear-gradient(180deg, rgba(99, 102, 241, 0.12) 0%, rgba(15, 23, 42, 0.8) 100%) !important;
+      box-shadow: 0 0 30px rgba(99, 102, 241, 0.2) !important;
+    }
+
+    a-mdui .protoBox .mdui-h3 {
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      color: #a5b4fc !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.06em !important;
+    }
+
+    a-mdui .protoBox .mdui-h4 {
+      font-size: 18px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+    }
+
+    a-mdui .protoBox ul {
+      list-style: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      padding-left: 0 !important;
+      margin-top: 6px !important;
+    }
+
+    a-mdui .protoBox li {
+      background: var(--surface-elevated) !important;
+      border: 1px solid rgba(255, 255, 255, 0.06) !important;
+      border-radius: 10px !important;
+      padding: 10px 14px !important;
+      font-size: 13px !important;
+      color: var(--text-muted) !important;
+    }
+
+    a-mdui .protoBox li strong {
+      color: #ffffff !important;
+      display: block !important;
+      margin-bottom: 2px !important;
+    }
+
+    a-mdui .protoBox.accent li {
+      background: rgba(0, 0, 0, 0.3) !important;
+      border-color: rgba(99, 102, 241, 0.4) !important;
+    }
+
+    a-mdui .platformPills {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 10px !important;
+      margin-top: 4px !important;
+    }
+
+    /* AUDIENCE GRID */
+    a-mdui .audienceGrid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+      gap: 20px !important;
+    }
+
+    a-mdui .audienceCard {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: var(--radius) !important;
+      padding: 24px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 12px !important;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    a-mdui .audienceCard:hover {
+      transform: translateY(-2px) !important;
+      border-color: rgba(99, 102, 241, 0.4) !important;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    a-mdui .audienceCard .mdui-h3 {
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      color: #ffffff !important;
+    }
+
+    a-mdui .audienceCard em,
+    a-mdui .audienceCard p:first-of-type {
+      font-size: 14px !important;
+      color: #e2e8f0 !important;
+      font-weight: 600 !important;
+    }
+
+    a-mdui .audienceCard ul {
+      list-style: none !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      padding-left: 0 !important;
+      font-size: 13px !important;
+      color: var(--text-muted) !important;
+    }
+
+    a-mdui .audienceCard li::before {
+      content: "✓ ";
+      color: #10b981;
+      font-weight: bold;
+    }
+
+    /* SPLIT VIEW (CODE VS RENDERED PREVIEW) */
+    a-mdui .splitView {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 24px !important;
+      align-items: stretch !important;
+    }
+
+    @media (max-width: 860px) {
+      a-mdui .splitView { grid-template-columns: 1fr !important; }
+    }
+
+    /* CODE BOX (TERMINAL WITH HEADER DOTS) */
+    a-mdui .codeBox {
+      background: #090d16 !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      padding: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
+    }
+
+    a-mdui .codeBox h4,
+    a-mdui .codeBox .mdui-h4 {
+      background: rgba(255, 255, 255, 0.03) !important;
+      padding: 10px 16px !important;
+      font-size: 12px !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      color: var(--text-muted) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+      margin: 0 !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+    }
+
+    a-mdui .codeBox h4::before,
+    a-mdui .codeBox .mdui-h4::before {
+      content: "● ● ●";
+      color: #ff5f56;
+      letter-spacing: 3px;
+      font-size: 10px;
+    }
+
+    a-mdui .codeBox pre {
+      padding: 16px !important;
+      margin: 0 !important;
+      background: transparent !important;
+      border: none !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 13px !important;
+      color: #e6edf3 !important;
+      line-height: 1.65 !important;
+      overflow-x: auto !important;
+    }
+
+    /* PREVIEW BOX */
+    a-mdui .previewBox {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      padding: 24px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    /* TIER CARDS (LEVEL 1, 2, 3) */
+    a-mdui .tierCards {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+      gap: 16px !important;
+    }
+
+    a-mdui .tierCard {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      padding: 18px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
+
+    a-mdui .tierCard h4,
+    a-mdui .tierCard .mdui-h4 {
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.05em !important;
+      color: #a5b4fc !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .tierCard code {
+      font-size: 15px !important;
+      font-weight: 700 !important;
+      color: #ffffff !important;
+      background: transparent !important;
+      padding: 0 !important;
+    }
+
+    a-mdui .tierCard p {
+      font-size: 12.5px !important;
+      color: var(--text-muted) !important;
+      line-height: 1.5 !important;
+    }
+
+    /* SEGMENTED TAB SWITCHER */
+    a-mdui .mdui-segmented {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      padding: 6px !important;
+      border-radius: 12px !important;
+      gap: 8px !important;
+      width: fit-content !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      margin: 8px 0 16px !important;
+    }
+
+    a-mdui .mdui-segmented-btn {
+      background: transparent !important;
+      border: none !important;
+      color: var(--text-muted) !important;
+      font-family: inherit !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      padding: 8px 16px !important;
+      border-radius: 8px !important;
+      cursor: pointer !important;
+      transition: all 0.2s !important;
+    }
+
+    a-mdui .mdui-segmented-btn:hover {
+      color: #ffffff !important;
+    }
+
+    a-mdui .mdui-segmented-btn[data-selected="true"] {
+      background: var(--accent) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4) !important;
+    }
+
+    /* OVERRIDE CARDS (STANDARD, GLASS, NEON) */
+    a-mdui .promoCard {
+      background: #1e293b !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      border-radius: 14px !important;
+      padding: 24px !important;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    a-mdui .glassCard {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22) 0%, rgba(168, 85, 247, 0.15) 100%) !important;
+      backdrop-filter: blur(24px) !important;
+      -webkit-backdrop-filter: blur(24px) !important;
+      border: 1.5px solid rgba(168, 85, 247, 0.55) !important;
+      border-radius: 14px !important;
+      padding: 24px !important;
+      box-shadow: 0 15px 35px -5px rgba(168, 85, 247, 0.3) !important;
+    }
+
+    a-mdui .neonCard {
+      background: #000000 !important;
+      border: 2px solid #10b981 !important;
+      border-radius: 6px !important;
+      padding: 24px !important;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.3) !important;
+    }
+
+    a-mdui .neonCard .mdui-action-btn {
+      background: #10b981 !important;
+      color: #000000 !important;
+      border-radius: 4px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.5) !important;
+    }
+
+    /* REACTIVE STATE STUDIO */
+    a-mdui .hostStatePanel {
+      background: #0f172a !important;
+      border: 1px solid rgba(56, 189, 248, 0.25) !important;
+      border-radius: 14px !important;
+      padding: 20px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 16px !important;
+    }
+
+    a-mdui .markdownRenderedPanel {
+      background: #1e293b !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      border-radius: 14px !important;
+      padding: 24px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 16px !important;
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    a-mdui .vipBanner {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(217, 119, 6, 0.28) 100%) !important;
+      border: 1px solid rgba(245, 158, 11, 0.45) !important;
+      border-radius: 10px !important;
+      padding: 12px 16px !important;
+    }
+
+    a-mdui .successBanner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(5, 150, 105, 0.28) 100%) !important;
+      border: 1px solid rgba(16, 185, 129, 0.45) !important;
+      border-radius: 10px !important;
+      padding: 12px 16px !important;
+    }
+
+    /* FORM INPUTS & SELECTS */
+    a-mdui .mdui-input-wrapper {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 6px !important;
+      width: 100% !important;
+    }
+
+    a-mdui .mdui-input-label {
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      color: #94a3b8 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.04em !important;
+    }
+
+    a-mdui input[type="text"],
+    a-mdui select.mdui-select-control {
+      background: rgba(255, 255, 255, 0.06) !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      color: #ffffff !important;
+      padding: 8px 12px !important;
+      border-radius: 8px !important;
+      font-family: inherit !important;
+      font-size: 13.5px !important;
+      outline: none !important;
+      transition: border-color 0.2s !important;
+      box-sizing: border-box !important;
+      width: 100% !important;
+    }
+
+    a-mdui input[type="text"]:focus,
+    a-mdui select.mdui-select-control:focus {
+      border-color: #38bdf8 !important;
+    }
+
+    a-mdui input[type="range"] {
+      accent-color: #38bdf8 !important;
+      cursor: pointer !important;
+      width: 100% !important;
+    }
+
+    a-mdui .mdui-toggle-label {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      background: rgba(255, 255, 255, 0.03) !important;
+      padding: 10px 14px !important;
+      border-radius: 8px !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      cursor: pointer !important;
+      font-size: 13.5px !important;
+      font-weight: 600 !important;
+      color: #ffffff !important;
+    }
+
+    /* DATA INTERPOLATION POLICY SEGMENTS */
+    a-mdui .interpAnatomyGrid {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+      gap: 10px !important;
+      margin: 8px 0 !important;
+    }
+
+    a-mdui .interpSeg {
+      background: rgba(255, 255, 255, 0.04) !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      border-radius: 8px !important;
+      padding: 12px 14px !important;
+    }
+
+    a-mdui .interpSeg h4,
+    a-mdui .interpSeg .mdui-h4 {
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.05em !important;
+      margin-bottom: 4px !important;
+    }
+
+    a-mdui .interpSeg:nth-child(1) h4 { color: #38bdf8 !important; }
+    a-mdui .interpSeg:nth-child(2) h4 { color: #34d399 !important; }
+    a-mdui .interpSeg:nth-child(3) h4 { color: #fbbf24 !important; }
+    a-mdui .interpSeg:nth-child(4) h4 { color: #f472b6 !important; }
+    a-mdui .interpSeg:nth-child(1) { border-color: rgba(56, 189, 248, 0.4) !important; }
+    a-mdui .interpSeg:nth-child(2) { border-color: rgba(16, 185, 129, 0.4) !important; }
+    a-mdui .interpSeg:nth-child(3) { border-color: rgba(245, 158, 11, 0.4) !important; }
+    a-mdui .interpSeg:nth-child(4) { border-color: rgba(236, 72, 153, 0.4) !important; }
+
+    /* CHEATSHEET TABLE */
+    a-mdui .cheatsheetSection table {
+      width: 100% !important;
+      border-collapse: separate !important;
+      border-spacing: 0 !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      overflow: hidden !important;
+      margin-top: 14px !important;
+      background: rgba(15, 23, 42, 0.5) !important;
+    }
+
+    a-mdui .cheatsheetSection th {
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: #cbd5e1 !important;
+      font-weight: 700 !important;
+      padding: 12px 16px !important;
+      border-bottom: 1px solid var(--border) !important;
+      text-align: left !important;
+    }
+
+    a-mdui .cheatsheetSection td {
+      padding: 12px 16px !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+      color: #cbd5e1 !important;
+      font-size: 13.5px !important;
+    }
+
+    a-mdui .cheatsheetSection tr:last-child td {
+      border-bottom: none !important;
+    }
+
+    a-mdui .cheatsheetSection tr:hover td {
+      background: rgba(255, 255, 255, 0.02) !important;
+    }
+
+    /* ACTION BUTTONS */
+    a-mdui .mdui-action-btn {
+      border-radius: 9999px !important;
+      padding: 9px 20px !important;
+      font-weight: 600 !important;
+      font-size: 13.5px !important;
+      cursor: pointer !important;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+      border: none !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-decoration: none !important;
+    }
+
+    a-mdui .mdui-action-btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4) !important;
+    }
+
+    a-mdui .mdui-action-btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6) !important;
+    }
+
+    a-mdui .mdui-action-btn-secondary {
+      background: rgba(255, 255, 255, 0.08) !important;
+      color: #cbd5e1 !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    }
+
+    a-mdui .mdui-action-btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+    }
+
+    a-mdui .mdui-action-btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4) !important;
+    }
+
+    a-mdui .mdui-action-btn-success:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.6) !important;
+    }
+
+    /* ACTION DISPATCH TOAST */
     .action-toast {
       position: fixed;
       bottom: 24px;
@@ -168,11 +765,26 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* RAW SOURCE PANEL */
+    #rawSourcePanel {
+      display: none;
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Top App Bar Navigation -->
+  <!-- Top Navigation Bar -->
   <div class="app-bar">
     <div class="brand-title">
       <span style="font-size: 18px;">⚡</span>
@@ -183,7 +795,7 @@
     <div class="nav-actions">
       <button class="nav-btn active" id="btnShowRender" onclick="setViewMode('render')">📱 Native Rendered View</button>
       <button class="nav-btn" id="btnShowSource" onclick="setViewMode('source')">📄 Raw .amdui Source</button>
-      <a class="nav-btn" href="./amarkdownui_visual_poster.html" target="_blank">🔍 Compare with Hybrid HTML ↗</a>
+      <a class="nav-btn" href="./amarkdownui_visual_poster.html" target="_blank">🔍 Compare with Hybrid HTML ➔</a>
     </div>
   </div>
 
@@ -198,7 +810,7 @@
   <!-- Floating Action Toast -->
   <div id="actionToast" class="action-toast">🚀 Dispatched Action</div>
 
-  <!-- Fallback Embedded Markup for Direct file:/// protocol launch -->
+  <!-- Fallback Embedded Markup for Direct file:/// launch -->
   <script type="text/markdown" id="fallbackMarkup">
 <!-- Document State Declarations -->
 @isLoading(false)
@@ -207,26 +819,27 @@
 @nodes(4)
 @isVip(true)
 @note("Standard rollout")
-@activeTheme("standard")
+@activeTheme("Default Apple HIG Card")
 @syncTime("2m ago")
 @promoEnds("04:59")
 
 <!-- HERO HEADER -->
-::: flow
+::: hero heroHeader
+::: flow badgeBar
 [🌐 Open UI Specification](action:none){secondary}
 [🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web](action:none){primary}
 :::
 
 # AMarkdownUI: The Universal UI Protocol
 A technology-agnostic UI protocol. Write one plaintext Markdown document and stream it everywhere. Native renderers inflate it into 100% native widgets on Apple, Android, and Web.
+:::
 
----
-
-<!-- PROTOCOL ARCHITECTURE MAP (3-COLUMN GRID) -->
+<!-- PROTOCOL ARCHITECTURE MAP -->
+::: card protocolDiagram
 ### The AMarkdownUI (MDUI) Protocol Architecture
 
-::: grid columns:3
-::: card
+::: grid protoGrid columns:3
+::: card protoBox
 ### 1. Universal Feeds
 #### Who Writes It
 - **🤖 AI Agents & LLMs**: Streaming structured markdown tokens directly from model output.
@@ -234,7 +847,7 @@ A technology-agnostic UI protocol. Write one plaintext Markdown document and str
 - **✍️ Product & Growth Teams**: Shipping checkout flows, promos, and onboarding without app rebuilds.
 :::
 
-::: card style:accent
+::: card protoBox style:accent
 ### 2. The Core Protocol
 #### The MDUI Specification
 Platform-agnostic syntax defining rich components, two-way bindings, and layouts:
@@ -244,10 +857,10 @@ Platform-agnostic syntax defining rich components, two-way bindings, and layouts
 - **Adaptive Containers**: Flow chips, equal-height grids, carousels, and tables.
 :::
 
-::: card
+::: card protoBox
 ### 3. Native Engines
 #### Where It Runs
-::: flow
+::: flow platformPills
 [🍏 Swift (iOS / macOS · SwiftUI)](action:none){secondary}
 [🤖 Kotlin (Android · Jetpack Compose)](action:none){secondary}
 [🌐 Web (DOM & React)](action:none){secondary}
@@ -256,14 +869,14 @@ Platform-agnostic syntax defining rich components, two-way bindings, and layouts
 Each client's native renderer enforces its local design tokens, font hierarchy, and accessibility standards automatically.
 :::
 :::
+:::
 
----
-
-<!-- AUDIENCE MATRIX (4-COLUMN GRID) -->
+<!-- AUDIENCE MATRIX (CROSS-PLATFORM VALUE) -->
+::: card audienceSection
 ## Why Cross-Platform Teams Choose the MDUI Protocol
 
-::: grid columns:4
-::: card
+::: grid audienceGrid columns:4
+::: card audienceCard
 ### ✍️ Product Managers
 *"Write Once, Ship Everywhere"*
 Design the onboarding survey or promo once. It looks natively stunning on iOS, Android, and Web simultaneously.
@@ -272,7 +885,7 @@ Design the onboarding survey or promo once. It looks natively stunning on iOS, A
 - Instant cross-platform experimentation
 :::
 
-::: card
+::: card audienceCard
 ### 🎨 Design Systems
 *"Native to Each OS"*
 On Apple, it uses HIG design language; on Android, it uses Material 3. Authors can't break your tokens.
@@ -281,7 +894,7 @@ On Apple, it uses HIG design language; on Android, it uses Material 3. Authors c
 - Equal-height cards & fluid skeletons
 :::
 
-::: card
+::: card audienceCard
 ### 🤖 AI & Agent Engineers
 *"Universal Output Schema"*
 LLMs don't need to know if the user is on mobile or desktop. Output MDUI markdown and every client renders it.
@@ -290,7 +903,7 @@ LLMs don't need to know if the user is on mobile or desktop. Output MDUI markdow
 - Native interactive forms & submit triggers
 :::
 
-::: card
+::: card audienceCard
 ### 💻 Frontend & Mobile Devs
 *"Zero Duplicate Boilerplate"*
 Stop having 3 separate teams write the same UI screen. Implement the renderer once, drop in markdown anywhere.
@@ -299,17 +912,20 @@ Stop having 3 separate teams write the same UI screen. Implement the renderer on
 - Two-way state synced across apps
 :::
 :::
-
----
+:::
 
 <!-- INTERACTIVE DEMO (SYNTAX TO SCREEN) -->
+::: card showcasePanel
 ## Interactive Demo: The Protocol in Action
 See how the universal markdown markup produces living, native components.
 
-??? isLoading typeOf:toggle "Simulate Network Loading"
+??? isLoading
+typeOf: toggle
+label: Simulate Network Loading
+???
 
-::: grid columns:2
-::: card
+::: grid splitView columns:2
+::: card codeBox
 #### 📄 order_tracking.mdui (Universal Markup)
 ```mdui
 ::: card+skeleton if:!isLoading
@@ -325,6 +941,7 @@ Shipped via FedEx Express Priority.
 ```
 :::
 
+::: card previewBox
 ::: card+skeleton if:!isLoading
 ### 📦 Order #MD-9042
 Shipped via FedEx Express Priority.
@@ -336,106 +953,191 @@ Shipped via FedEx Express Priority.
 [Track Package](action:trackOrder){primary}
 :::
 :::
-
----
+:::
+:::
 
 <!-- CONSUMING APP STYLE OVERRIDES -->
+::: card overrideSection
+[👑 The Killer Advantage](action:none){secondary}
+
 ## 100% Consuming App Style Overrides
 AMarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown, while the consuming application holds 100% control over visual presentation, branding, and design tokens.
 
-::: grid columns:3
-::: card
+::: grid tierCards columns:3
+::: card tierCard
 #### Level 1: Semantic Theme
 `.markdownGroupTheme`  
 Tweak background colors, corner radii, padding, borders, and shadows for any style identifier without rewriting views.
 :::
 
-::: card
+::: card tierCard
 #### Level 2: Brand Palettes
 `.markdownColorPalette`  
 Plug your design system's exact colors, typography scale, and dark-mode luminance tokens directly into the parser.
 :::
 
-::: card style:accent
+::: card tierCard style:accent
 #### Level 3: Custom Decorators
 `.markdownBlockStyle`  
 The host receives raw child content and applies glassmorphism, 3D cards, custom gradients, or custom animations with ZERO layout constraints from AMarkdownUI.
 :::
 :::
 
----
+??? activeTheme
+typeOf: segmented
+options: ["Default Apple HIG Card", "Frosted Glassmorphism", "Cyberpunk Brand"]
+label: Live Interactive Preview: Toggle Consuming Application Styles
+???
+
+::: grid splitView columns:2
+::: card codeBox
+#### 📄 Host Custom Override Code
+```swift
+// Level 3: Consuming Application Custom Decorator
+.markdownBlockStyle("promoCard") { content in
+    content
+        .background(GlassmorphicBackground())
+        .overlay(LinearGradient(colors: [.indigo, .purple]))
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+}
+```
+:::
+
+::: card previewBox
+::: card promoCard if: @activeTheme == "Default Apple HIG Card"
+### 🚀 Spring Launch Pass
+Unlock all 24 pro modules across iOS, Android, and Web.
+- **Includes**: Lifetime access to core specs & engines
+- **Price**: $49/year (Billed annually)
+
+[Claim Spring Pass](action:claimPass){primary}
+:::
+
+::: card glassCard if: @activeTheme == "Frosted Glassmorphism"
+### 🚀 Spring Launch Pass
+Unlock all 24 pro modules across iOS, Android, and Web.
+- **Includes**: Lifetime access to core specs & engines
+- **Price**: $49/year (Billed annually)
+
+[Claim Spring Pass](action:claimPass){primary}
+:::
+
+::: card neonCard if: @activeTheme == "Cyberpunk Brand"
+### 🚀 Spring Launch Pass
+Unlock all 24 pro modules across iOS, Android, and Web.
+- **Includes**: Lifetime access to core specs & engines
+- **Price**: $49/year (Billed annually)
+
+[Claim Spring Pass](action:claimPass){primary}
+:::
+:::
+:::
+:::
 
 <!-- IN-DOCUMENT REACTIVE STATE STUDIO -->
+::: card databindingSection
+[⚡ Two-Way Reactivity](action:none){secondary}
+
 ## In-Document Reactive State Studio (@key)
 Three Core Pillars of AMarkdownUI State:
 - **Pillar 1: In-Document State Bindings**: Declared at the top of markdown with `@orderStatus("in_progress")`, `@nodes(4)`.
 - **Pillar 2: Zero-Lag In-Place Writes**: User input fields (`??? note`) and button actions (`action:set:orderStatus="completed"`) mutate variables instantly.
 - **Pillar 3: Dynamic Branching**: Blocks like `::: card if: @orderStatus == "completed"` or `::: card if: @isVip` mount and unmount dynamically.
 
-::: grid columns:2
-::: card
+::: grid splitView columns:2
+::: card hostStatePanel
 ### ⚡ In-Document State Controller (@key)
-??? orderStatus typeOf:picker ["pending", "in_progress", "completed"] "Order Status (@orderStatus)"
-??? customer typeOf:text "Customer Name (@customer)"
-??? nodes typeOf:slider min:1 max:10 "Cluster Nodes (@nodes)"
-??? isVip typeOf:toggle "Enterprise VIP Tier (@isVip)"
-??? note typeOf:text "Deployment Note (@note)"
+
+??? orderStatus
+typeOf: segmented
+style: menu
+options: ["pending", "in_progress", "completed"]
+label: Order Status (@orderStatus)
+???
+
+??? customer
+typeOf: text
+placeholder: Enter name...
+label: Customer Name (@customer)
+???
+
+??? nodes
+typeOf: slider
+min: 1
+max: 10
+label: Cluster Nodes (@nodes)
+???
+
+??? isVip
+typeOf: toggle
+label: Enterprise VIP Tier (@isVip)
+???
+
+??? note
+typeOf: text
+placeholder: Add deployment note...
+label: Deployment Note (@note)
+???
 :::
 
-::: card
+::: card markdownRenderedPanel
 ### 📄 Rendered AMarkdownUI View
 ### Welcome back, {{ customer }}!
 Status: {{ orderStatus | uppercase }{.badge}  
 Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 | currency }}/mo
 
-::: card if: @isVip
+::: card vipBanner if: @isVip
 👑 **20% Enterprise VIP Discount applied**: {{ nodes * 99 * 0.8 | currency }}/mo
 :::
 
-::: card if: @orderStatus == "completed"
+::: card successBanner if: @orderStatus == "completed"
 ✅ **Order confirmed and live across all global regions!**
 :::
 
+::: flow
 [+ Add Node](action:set:nodes={{ nodes + 1 }}){primary}
 [Complete Order](action:set:orderStatus="completed"){success}
 :::
 :::
-
----
+:::
+:::
 
 <!-- DATA INTERPOLATION POLICY & ANATOMY -->
-## Data Interpolation Policy ({{ key | fallback | format }{ style }})
+::: card interpPolicyBox
+[Pipeline Architecture](action:none){secondary}
+
+### Data Interpolation Policy (`{{ key | fallback | format }{ style }}`)
 AMarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
 
-::: grid columns:4
-::: card
+::: grid interpAnatomyGrid columns:4
+::: card interpSeg
 #### 1. Key / Expression
 `nodes * 99`  
 Variable key, dot path (`user.name`), or math (`+ - * / %`).
 :::
 
-::: card
+::: card interpSeg
 #### 2. Defensive Fallback
 `| "Valued Guest"`  
 Defensive fallback text rendered if the variable is absent or nil.
 :::
 
-::: card
+::: card interpSeg
 #### 3. Format Filter
 `| currency`  
 Transforms value: `currency`, `percent`, `date`, `phone`, `mask`.
 :::
 
-::: card
+::: card interpSeg
 #### 4. Inline Style
 `{.bold, #38bdf8}`  
 Applies font weight, color, or design tokens to the interpolated span.
 :::
 :::
-
----
+:::
 
 <!-- PROTOCOL CHEATSHEET -->
+::: card cheatsheetSection
 ### Cheatsheet: AMarkdownUI Protocol Core Specs
 
 | Protocol Feature | Markup Syntax | Universal Behavior Across Renderers |
@@ -451,6 +1153,7 @@ Applies font weight, color, or design tokens to the interpolated span.
 | **Semantic Action Triggers** | `[Submit](action:checkout){primary}` | Dispatches platform-native event payloads to the host app or LLM agent. |
 | **Adaptive Flex Layout** | `::: auto` | Elements >70% width claim full rows, while compact elements share rows dynamically. |
 | **Wrapping Flow Chips** | `::: flow` | Content-hugging flex flow: chips, tags, and pills wrap naturally across lines without clipping. |
+:::
 
 ---
 *The AMarkdownUI (MDUI) Protocol · Open Specification for Server-Driven UI & AI Canvases · Implementable Across All Platforms*
@@ -490,7 +1193,7 @@ Applies font weight, color, or design tokens to the interpolated span.
     if (posterEl) {
       posterEl.addEventListener('action', (e) => {
         const actionId = e.detail?.id || 'action';
-        showToast(`Dispatched Action: ${actionId}`);
+        showToast(`Dispatched: ${actionId}`);
       });
     }
 
