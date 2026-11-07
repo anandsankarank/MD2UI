@@ -228,7 +228,7 @@
       padding: 22px !important;
       display: flex !important;
       flex-direction: column !important;
-      gap: 12px !important;
+      gap: 10px !important;
     }
 
     a-mdui .protoBox.accent,
@@ -245,49 +245,106 @@
       color: #a5b4fc !important;
       text-transform: uppercase !important;
       letter-spacing: 0.06em !important;
+      margin: 0 !important;
     }
 
     a-mdui .protoBox .mdui-h4 {
       font-size: 18px !important;
       font-weight: 800 !important;
       color: #ffffff !important;
+      margin: 0 0 2px 0 !important;
     }
 
-    a-mdui .protoBox ul {
-      list-style: none !important;
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 10px !important;
-      padding-left: 0 !important;
+    a-mdui .protoBox > .mdui-paragraph {
+      font-size: 13px !important;
+      color: #cbd5e1 !important;
+      line-height: 1.4 !important;
+      margin: 0 0 4px 0 !important;
+    }
+
+    a-mdui .protoBox > .mdui-paragraph:last-child {
+      font-size: 12.5px !important;
+      color: var(--text-muted) !important;
+      line-height: 1.45 !important;
       margin-top: 6px !important;
     }
 
-    a-mdui .protoBox li {
+    /* UNIFIED ARCHITECTURE ITEM CARDS */
+    a-mdui .protoItem {
       background: var(--surface-elevated) !important;
       border: 1px solid rgba(255, 255, 255, 0.06) !important;
       border-radius: 10px !important;
       padding: 10px 14px !important;
-      font-size: 13px !important;
-      color: var(--text-muted) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 2px !important;
+      box-shadow: none !important;
+      margin: 0 !important;
     }
 
-    a-mdui .protoBox li strong {
-      color: #ffffff !important;
-      display: block !important;
-      margin-bottom: 3px !important;
-      font-size: 13.5px !important;
-    }
-
-    a-mdui .protoBox.accent li {
+    a-mdui .protoBox.accent .protoItem,
+    a-mdui .protoBox[data-custom-style="accent"] .protoItem {
       background: rgba(0, 0, 0, 0.3) !important;
       border-color: rgba(99, 102, 241, 0.4) !important;
     }
 
-    a-mdui .platformPills {
-      display: flex !important;
-      flex-direction: column !important;
-      gap: 10px !important;
-      margin-top: 4px !important;
+    a-mdui .protoItem .mdui-paragraph {
+      font-size: 13px !important;
+      color: var(--text-muted) !important;
+      line-height: 1.45 !important;
+      margin: 0 !important;
+    }
+
+    a-mdui .protoItem strong {
+      color: #ffffff !important;
+      font-size: 13.5px !important;
+      font-weight: 700 !important;
+      display: block !important;
+      margin-bottom: 2px !important;
+    }
+
+    a-mdui .protoItem code,
+    a-mdui .protoItem .mdui-inline-code {
+      font-family: 'JetBrains Mono', monospace !important;
+      color: #79c0ff !important;
+      background: rgba(121, 192, 255, 0.1) !important;
+      padding: 2px 6px !important;
+      border-radius: 4px !important;
+      font-size: 12px !important;
+      display: inline-block !important;
+      margin-top: 2px !important;
+    }
+
+    /* PLATFORM CARDS */
+    a-mdui .platformPill {
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      border-radius: 10px !important;
+      padding: 10px 14px !important;
+      display: block !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      transition: background 0.2s ease, border-color 0.2s ease !important;
+    }
+
+    a-mdui .platformPill:hover {
+      background: rgba(255, 255, 255, 0.08) !important;
+      border-color: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    a-mdui .platformPill .mdui-paragraph {
+      margin: 0 !important;
+      font-size: 11px !important;
+      color: var(--text-muted) !important;
+      line-height: 1.4 !important;
+    }
+
+    a-mdui .platformPill strong {
+      color: #ffffff !important;
+      font-size: 14px !important;
+      font-weight: 700 !important;
+      margin-bottom: 2px !important;
+      display: inline-block !important;
     }
 
     /* AUDIENCE GRID */
@@ -795,35 +852,66 @@ A technology-agnostic UI protocol. Write one plaintext Markdown document and str
 ::: card protoBox
 ### 1. Universal Feeds
 #### Who Writes It
-- **🤖 AI Agents & LLMs**  
-  Streaming structured markdown tokens directly from model output.
-- **☁️ Cloud CMS & APIs**  
-  Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
-- **✍️ Product & Growth Teams**  
-  Shipping checkout flows, promos, and onboarding without app rebuilds.
+
+::: card protoItem
+**🤖 AI Agents & LLMs**  
+Streaming structured markdown tokens directly from model output.
+:::
+
+::: card protoItem
+**☁️ Cloud CMS & APIs**  
+Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
+:::
+
+::: card protoItem
+**✍️ Product & Growth Teams**  
+Writing checkout flows, promos, and onboarding without app rebuilds.
+:::
 :::
 
 ::: card protoBox style:accent
 ### 2. The Core Protocol
 #### The MDUI Specification
 Platform-agnostic syntax defining rich components, two-way bindings, and layouts:
-- **📦 Compound Archetypes**  
-  `::: card+skeleton if:!isLoading`
-- **⏱️ Real-Time Filters**  
-  `{{ expires | countdown }}` & `{{ sync | relativeTime }}`
-- **📋 Interactive Form Bindings**  
-  `??? email typeOf:email` & `@variable(val)`
-- **📐 Adaptive Containers**  
-  Flow chips, equal-height grids, carousels, and tables.
+
+::: card protoItem
+**📦 Compound Archetypes**  
+`::: card+skeleton if:!isLoading`
+:::
+
+::: card protoItem
+**⏱️ Real-Time Filters**  
+`{{ expires | countdown }}` & `{{ sync | relativeTime }}`
+:::
+
+::: card protoItem
+**📋 Interactive Form Bindings**  
+`??? email typeOf:email` & `@variable(val)`
+:::
+
+::: card protoItem
+**📐 Adaptive Containers**  
+Flow chips, equal-height grids, carousels, and tables.
+:::
 :::
 
 ::: card protoBox
 ### 3. Native Engines
 #### Where It Runs
-::: flow platformPills
-[🍏 Swift (iOS / macOS · SwiftUI)](action:none){secondary}
-[🤖 Kotlin (Android · Jetpack Compose)](action:none){secondary}
-[🌐 Web (DOM & React)](action:none){secondary}
+
+::: card platformPill
+🍏 **Swift**  
+iOS / macOS · SwiftUI
+:::
+
+::: card platformPill
+🤖 **Kotlin**  
+Android · Jetpack Compose
+:::
+
+::: card platformPill
+🌐 **Web**  
+DOM & React Components
 :::
 
 Each client's native renderer enforces its local design tokens, font hierarchy, and accessibility standards automatically.

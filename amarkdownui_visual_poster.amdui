@@ -25,35 +25,66 @@ A technology-agnostic UI protocol. Write one plaintext Markdown document and str
 ::: card protoBox
 ### 1. Universal Feeds
 #### Who Writes It
-- **🤖 AI Agents & LLMs**  
-  Streaming structured markdown tokens directly from model output.
-- **☁️ Cloud CMS & APIs**  
-  Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
-- **✍️ Product & Growth Teams**  
-  Shipping checkout flows, promos, and onboarding without app rebuilds.
+
+::: card protoItem
+**🤖 AI Agents & LLMs**  
+Streaming structured markdown tokens directly from model output.
+:::
+
+::: card protoItem
+**☁️ Cloud CMS & APIs**  
+Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
+:::
+
+::: card protoItem
+**✍️ Product & Growth Teams**  
+Writing checkout flows, promos, and onboarding without app rebuilds.
+:::
 :::
 
 ::: card protoBox style:accent
 ### 2. The Core Protocol
 #### The MDUI Specification
 Platform-agnostic syntax defining rich components, two-way bindings, and layouts:
-- **📦 Compound Archetypes**  
-  `::: card+skeleton if:!isLoading`
-- **⏱️ Real-Time Filters**  
-  `{{ expires | countdown }}` & `{{ sync | relativeTime }}`
-- **📋 Interactive Form Bindings**  
-  `??? email typeOf:email` & `@variable(val)`
-- **📐 Adaptive Containers**  
-  Flow chips, equal-height grids, carousels, and tables.
+
+::: card protoItem
+**📦 Compound Archetypes**  
+`::: card+skeleton if:!isLoading`
+:::
+
+::: card protoItem
+**⏱️ Real-Time Filters**  
+`{{ expires | countdown }}` & `{{ sync | relativeTime }}`
+:::
+
+::: card protoItem
+**📋 Interactive Form Bindings**  
+`??? email typeOf:email` & `@variable(val)`
+:::
+
+::: card protoItem
+**📐 Adaptive Containers**  
+Flow chips, equal-height grids, carousels, and tables.
+:::
 :::
 
 ::: card protoBox
 ### 3. Native Engines
 #### Where It Runs
-::: flow platformPills
-[🍏 Swift (iOS / macOS · SwiftUI)](action:none){secondary}
-[🤖 Kotlin (Android · Jetpack Compose)](action:none){secondary}
-[🌐 Web (DOM & React)](action:none){secondary}
+
+::: card platformPill
+🍏 **Swift**  
+iOS / macOS · SwiftUI
+:::
+
+::: card platformPill
+🤖 **Kotlin**  
+Android · Jetpack Compose
+:::
+
+::: card platformPill
+🌐 **Web**  
+DOM & React Components
 :::
 
 Each client's native renderer enforces its local design tokens, font hierarchy, and accessibility standards automatically.
