@@ -5,7 +5,7 @@
 @isVip(true)
 @note("Standard rollout")
 @activeTheme("Default Apple HIG Card")
-@overridePlatform("🍏 Swift (SwiftUI)")
+@overridePlatform("📄 MDUI Markup")
 @syncTime("2m ago")
 @promoEnds("04:59")
 
@@ -216,13 +216,27 @@ label: Live Interactive Preview: Toggle Consuming Application Styles
 
 ::: grid splitView columns:2
 ::: card codeBox
-#### 📄 Host Custom Override Code
+#### 📄 Universal Markup & Host Overrides
 
 ??? overridePlatform
 typeOf: segmented
-options: ["🍏 Swift (SwiftUI)", "🤖 Kotlin (Compose)", "🌐 Web (React)"]
-label: Select Host Platform
+options: ["📄 MDUI Markup", "🍏 Swift (SwiftUI)", "🤖 Kotlin (Compose)", "🌐 Web (React)"]
+label: Select View
 ???
+
+::: card if: @overridePlatform == "📄 MDUI Markup"
+```mdui
+// Universal AMarkdownUI Markup (.mdui)
+::: card promoCard
+### 🚀 Spring Launch Pass
+Unlock all 24 pro modules across iOS, Android, and Web.
+- **Includes**: Lifetime access to core specs & engines
+- **Price**: $49/year (Billed annually)
+
+[Claim Spring Pass](action:claimPass){primary}
+:::
+```
+:::
 
 ::: card if: @overridePlatform == "🍏 Swift (SwiftUI)"
 ```swift

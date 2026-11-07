@@ -594,20 +594,25 @@
       padding: 6px !important;
       border-radius: 12px !important;
       gap: 8px !important;
-      width: fit-content !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
       display: flex !important;
-      flex-wrap: wrap !important;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
       margin: 8px 0 16px !important;
     }
 
     a-mdui .mdui-segmented-btn {
+      flex: 1 1 0 !important;
+      text-align: center !important;
+      white-space: nowrap !important;
       background: transparent !important;
       border: none !important;
       color: var(--text-muted) !important;
       font-family: inherit !important;
-      font-size: 13px !important;
+      font-size: 13.5px !important;
       font-weight: 600 !important;
-      padding: 8px 16px !important;
+      padding: 10px 16px !important;
       border-radius: 8px !important;
       cursor: pointer !important;
       transition: all 0.2s !important;
@@ -1064,7 +1069,7 @@
 @isVip(true)
 @note("Standard rollout")
 @activeTheme("Default Apple HIG Card")
-@overridePlatform("🍏 Swift (SwiftUI)")
+@overridePlatform("📄 MDUI Markup")
 @syncTime("2m ago")
 @promoEnds("04:59")
 
@@ -1275,13 +1280,27 @@ label: Live Interactive Preview: Toggle Consuming Application Styles
 
 ::: grid splitView columns:2
 ::: card codeBox
-#### 📄 Host Custom Override Code
+#### 📄 Universal Markup & Host Overrides
 
 ??? overridePlatform
 typeOf: segmented
-options: ["🍏 Swift (SwiftUI)", "🤖 Kotlin (Compose)", "🌐 Web (React)"]
-label: Select Host Platform
+options: ["📄 MDUI Markup", "🍏 Swift (SwiftUI)", "🤖 Kotlin (Compose)", "🌐 Web (React)"]
+label: Select View
 ???
+
+::: card if: @overridePlatform == "📄 MDUI Markup"
+```mdui
+// Universal AMarkdownUI Markup (.mdui)
+::: card promoCard
+### 🚀 Spring Launch Pass
+Unlock all 24 pro modules across iOS, Android, and Web.
+- **Includes**: Lifetime access to core specs & engines
+- **Price**: $49/year (Billed annually)
+
+[Claim Spring Pass](action:claimPass){primary}
+:::
+```
+:::
 
 ::: card if: @overridePlatform == "🍏 Swift (SwiftUI)"
 ```swift
