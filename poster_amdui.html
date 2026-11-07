@@ -1254,7 +1254,7 @@
 
 ::: hero heroHeader
 ::: flow badgeBar
-[🌐 Open UI Specification](action:none){secondary}
+[🌐 Open UI Specification](open-url:https://github.com/anandsankarank/MD2UI/blob/main/spec/RFC.md){secondary}
 [🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web](action:none){primary}
 :::
 
@@ -1770,7 +1770,13 @@ Applies font weight, color, or design tokens to the interpolated span.
     // Action listener
     if (posterEl) {
       posterEl.addEventListener('action', (e) => {
-        const actionId = e.detail?.id || 'action';
+        const action = e.detail;
+        const trigger = action?.trigger;
+        if (trigger?.type === 'url' || (trigger?.payload && /^https?:\/\//.test(trigger.payload))) {
+          window.open(trigger.payload, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        const actionId = action?.id || 'action';
         showToast(`Dispatched: ${actionId}`);
       });
     }

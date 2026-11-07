@@ -4,7 +4,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A-MarkdownUI: The Universal UI Protocol</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1175,7 +1174,6 @@
           View Pure .mdui Version ➔</a>
       </div>
       <h1>A-MarkdownUI: The Universal UI Protocol</h1>
-      <p class="subtitle">A technology-agnostic UI protocol. Write one plaintext Markdown document and stream it
         everywhere. Native renderers inflate it into 100% native widgets on Apple, Android, and Web.</p>
     </header>
 
@@ -1416,11 +1414,10 @@ Shipped via FedEx Express Priority.
           Killer Advantage</div>
         <h2 style="font-size: 26px; font-weight: 800; margin-top: 6px;">100% Consuming App Style Overrides</h2>
         <p style="font-size: 14px; color: var(--text-muted); max-width: 840px; margin-top: 4px;">
-          A-MarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown (e.g. <code>style: promoCard</code>), while the consuming application holds 100% control over the visual presentation, branding, and design system.
+          A-MarkdownUI cleanly separates content semantics from visual presentation. Authors write clean,
+          platform-agnostic markdown (e.g. <code>style: promoCard</code>), while the consuming application holds 100%
+          control over the visual presentation, branding, and design system.
         </p>
-      </div>
-
-      <!-- 3 Inversion-of-Control Tiers -->
       <div class="tier-cards">
         <div class="tier-card">
           <div class="tier-badge">Level 1: Semantic Theme</div>
@@ -1437,13 +1434,12 @@ Shipped via FedEx Express Priority.
         <div class="tier-card" style="border-color: rgba(99, 102, 241, 0.4);">
           <div class="tier-badge" style="color: #818cf8;">Level 3: Custom Decorators</div>
           <div class="tier-title">.markdownBlockStyle</div>
-          <div class="tier-desc">The ultimate power: the host receives raw child content and applies glassmorphism, 3D cards, custom gradients, or custom animations with ZERO layout constraints from A-MarkdownUI.</div>
+          <div class="tier-desc">The ultimate power: the host receives raw child content and applies glassmorphism, 3D
+            cards, custom gradients, or custom animations with ZERO layout constraints from A-MarkdownUI.</div>
         </div>
       </div>
 
       <!-- Interactive Switcher -->
-      <div>
-        <div style="font-size: 14px; font-weight: 700; margin-bottom: 10px; color: #e2e8f0;">Live Interactive Preview:
           Toggle Consuming Application Styles</div>
         <div class="tab-bar">
           <button class="tab-btn active" id="tabStandard" onclick="selectStyleOverride('standard')">Default Apple HIG
@@ -1508,18 +1504,17 @@ Provisioning dynamic edge clusters in real time.
         <h2 style="font-size: 26px; font-weight: 800; margin-top: 6px;">In-Document Reactive State & Binding (<code
             style="color: #38bdf8;">@key(val)</code>)</h2>
         <p style="font-size: 14px; color: var(--text-muted); max-width: 860px; margin-top: 4px;">
-          No host code or framework-specific boilerplate needed. A-MarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using <code style="color: #38bdf8;">@orderStatus("in_progress")</code>, <code style="color: #38bdf8;">@customer("Alex")</code>, and <code style="color: #38bdf8;">@nodes(4)</code>. The document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
+          No host code or framework-specific boilerplate needed. A-MarkdownUI documents can declare, bind, compute, and
+          mutate their own reactive state directly inside Markdown using <code
+            style="color: #38bdf8;">@orderStatus("in_progress")</code>, <code
+            style="color: #38bdf8;">@customer("Alex")</code>, and <code style="color: #38bdf8;">@nodes(4)</code>. The
+          document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
         </p>
       </div>
 
       <!-- 3 Reactivity Pillars -->
       <div class="tier-cards">
         <div class="tier-card" style="border-color: rgba(56, 189, 248, 0.25);">
-          <div class="tier-badge" style="color: #38bdf8;">Pillar 1: Self-Contained Declarations</div>
-          <div class="tier-title">In-Document State (@key)</div>
-          <div class="tier-desc">Declare strings, numbers, booleans, dates, or JSON objects directly in markdown:
-            <code>@orderStatus("in_progress")</code>, <code>@nodes(4)</code>. Silently ingested into the document state
-            dictionary.</div>
         </div>
         <div class="tier-card" style="border-color: rgba(16, 185, 129, 0.25);">
           <div class="tier-badge" style="color: #34d399;">Pillar 2: Zero-Lag In-Place Writes</div>
@@ -1600,27 +1595,24 @@ Provisioning dynamic edge clusters in real time.
         </div>
 
         <!-- Rendered A-MarkdownUI View Side -->
-        <div class="markdown-rendered-panel">
           <div
             style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 12px;">
             <div style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 16px;">📄</span>
-              <span style="font-size: 14px; font-weight: 700; color: #f1f5f9;">Rendered A-MarkdownUI View (<code style="color: #38bdf8;">&lt;a-mdui&gt;</code>)</span>
+              <span style="font-size: 14px; font-weight: 700; color: #f1f5f9;">Rendered A-MarkdownUI View (<code
+                  style="color: #38bdf8;">&lt;a-mdui&gt;</code>)</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <div id="reactiveActionToast" class="action-toast"
                 style="position: static; opacity: 0; padding: 2px 8px; font-size: 11px;">Action</div>
               <span id="bindOrderStatusBadge"
                 style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #38bdf8; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.3); padding: 3px 10px; border-radius: 4px;">IN_PROGRESS</span>
-            </div>
           </div>
 
           <!-- Real A-MDUI AST Instance Driven by Protocol Document -->
           <a-mdui id="reactiveStateMdui"></a-mdui>
         </div>
       </div>
-
-      <!-- PURE A-MARKDOWNUI PROTOCOL SPEC (NO HOST CODE NEEDED) -->
       <div class="code-box">
         <div class="code-header">
           <span class="dot dot-red"></span>
@@ -1636,14 +1628,12 @@ Provisioning dynamic edge clusters in real time.
 ### Welcome back, {{ customer }}!
 Status: {{ orderStatus || uppercase }{.bold, #38bdf8}
 Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
-
 ::: card if: @isVip
 👑 20% Enterprise VIP Discount applied: {{ nodes * 99 * 0.8 || currency }}/mo
 :::
 
 ::: card if: @orderStatus == "completed"
 ✅ Order confirmed and live across all global regions!
-:::
 
 ??? note "Add deployment note..."
 [+ Add Node](action:set:nodes={{ nodes + 1 }}){primary}
@@ -1661,7 +1651,9 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
             <h3 style="font-size: 18px; font-weight: 800; color: #fff; margin-top: 4px;">Data Interpolation Policy
               (<code style="color: #c084fc;">{{ key | fallback | format }{ style }}</code>)</h3>
             <p style="font-size: 13px; color: var(--text-muted); margin-top: 2px; max-width: 820px;">
-              A-MarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
+              A-MarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve
+              dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling
+              tokens without DOM thrashing.
             </p>
           </div>
           <span
@@ -1679,14 +1671,12 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
           </div>
           <div class="interp-seg" style="border-color: rgba(16, 185, 129, 0.4);">
             <div class="interp-seg-title" style="color: #34d399;">2. Defensive Fallback</div>
-            <div class="interp-seg-code">| "Valued Guest"</div>
-            <div class="interp-seg-desc">Defensive fallback text rendered if the variable is absent or nil.</div>
-          </div>
           <div class="interp-seg" style="border-color: rgba(245, 158, 11, 0.4);">
             <div class="interp-seg-title" style="color: #fbbf24;">3. Format Filter</div>
             <div class="interp-seg-code">| currency</div>
             <div class="interp-seg-desc">Transforms value: <code>currency</code>, <code>percent</code>,
-              <code>date</code>, <code>phone</code>, <code>mask</code>.</div>
+              <code>date</code>, <code>phone</code>, <code>mask</code>.
+            </div>
           </div>
           <div class="interp-seg" style="border-color: rgba(236, 72, 153, 0.4);">
             <div class="interp-seg-title" style="color: #f472b6;">4. Inline Style</div>
@@ -1777,7 +1767,6 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
             <td><strong>Data Interpolation</strong></td>
             <td><span class="code-tag-sm">{{ customer | default:"Guest" }}</span></td>
             <td>Inline variable evaluation with format filters (<code>currency</code>, <code>plural</code>,
-              <code>relativeTime</code>, arithmetic).</td>
           </tr>
           <tr>
             <td><strong>Reactive Conditionals</strong></td>

@@ -11,7 +11,7 @@
 
 ::: hero heroHeader
 ::: flow badgeBar
-[🌐 Open UI Specification](action:none){secondary}
+[🌐 Open UI Specification](open-url:https://github.com/anandsankarank/MD2UI/blob/main/spec/RFC.md){secondary}
 [🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web](action:none){primary}
 :::
 
