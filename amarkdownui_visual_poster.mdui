@@ -73,17 +73,23 @@ Flow chips, equal-height grids, carousels, and tables.
 #### Where It Runs
 
 ::: card platformPill
-🍏 **Swift**  
+🍏
+
+**Swift**  
 iOS / macOS · SwiftUI
 :::
 
 ::: card platformPill
-🤖 **Kotlin**  
+🤖
+
+**Kotlin**  
 Android · Jetpack Compose
 :::
 
 ::: card platformPill
-🌐 **Web**  
+🌐
+
+**Web**  
 DOM & React Components
 :::
 
