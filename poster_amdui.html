@@ -485,6 +485,10 @@
       overflow-x: auto !important;
     }
 
+    a-mdui .codeBox pre + pre {
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
     /* PREVIEW BOX */
     a-mdui .previewBox {
       background: var(--surface) !important;
@@ -1224,15 +1228,43 @@ label: Live Interactive Preview: Toggle Consuming Application Styles
 
 ::: grid splitView columns:2
 ::: card codeBox
-#### 📄 Host Custom Override Code
+#### 📄 Host Custom Override Code (Swift · Kotlin · Web)
 ```swift
-// Level 3: Consuming Application Custom Decorator
-.markdownBlockStyle("promoCard") { content in
-    content
-        .background(GlassmorphicBackground())
-        .overlay(LinearGradient(colors: [.indigo, .purple]))
-        .clipShape(RoundedRectangle(cornerRadius: 16))
-}
+// 🍏 Swift / SwiftUI: .markdownBlockStyle
+MarkdownView(doc)
+    .markdownBlockStyle("promoCard") { content in
+        content
+            .background(GlassmorphicBackground())
+            .overlay(LinearGradient(colors: [.indigo, .purple]))
+            .clipShape(RoundedRectangle(cornerRadius: 16))
+    }
+```
+
+```kotlin
+// 🤖 Kotlin / Jetpack Compose: markdownBlockStyle
+MarkdownView(doc, blockStyles = mapOf(
+    "promoCard" to { content ->
+        Box(
+            modifier = Modifier
+                .background(Brush.linearGradient(listOf(Color(0xFF6366F1), Color(0xFFA855F7))))
+                .clip(RoundedCornerShape(16.dp))
+        ) { content() }
+    }
+))
+```
+
+```tsx
+// 🌐 Web / React & CSS: customComponents
+<AMarkdownUI
+  content={doc}
+  components={{
+    promoCard: ({ children }) => (
+      <div className="promo-glass-card">
+        {children}
+      </div>
+    )
+  }}
+/>
 ```
 :::
 
