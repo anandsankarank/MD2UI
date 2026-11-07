@@ -52,72 +52,12 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding: 30px 24px 60px;
+      padding: 40px 24px 60px;
       min-height: 100vh;
       background-image: 
         radial-gradient(circle at 10% 10%, rgba(99, 102, 241, 0.18) 0%, transparent 40%),
         radial-gradient(circle at 90% 85%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
         radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
-    }
-
-    /* TOP APPLICATION BAR */
-    .app-bar {
-      max-width: 1240px;
-      margin: 0 auto 32px;
-      padding: 12px 18px;
-      background: var(--surface-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 14.5px;
-      color: #fff;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-btn {
-      padding: 7px 14px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.25);
-    }
-
-    .nav-btn.active {
-      background: rgba(99, 102, 241, 0.2);
-      border-color: var(--border-accent);
-      color: #a5b4fc;
     }
 
     .poster-container {
@@ -283,7 +223,8 @@
     a-mdui .protoBox li strong {
       color: #ffffff !important;
       display: block !important;
-      margin-bottom: 2px !important;
+      margin-bottom: 3px !important;
+      font-size: 13.5px !important;
     }
 
     a-mdui .protoBox.accent li {
@@ -765,46 +706,13 @@
       opacity: 1;
       transform: translateY(0);
     }
-
-    /* RAW SOURCE PANEL */
-    #rawSourcePanel {
-      display: none;
-      background: #090d16;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      line-height: 1.6;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      overflow-x: auto;
-    }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation Bar -->
-  <div class="app-bar">
-    <div class="brand-title">
-      <span style="font-size: 18px;">⚡</span>
-      <span>AMarkdownUI Native Engine (<code style="color: #38bdf8;">&lt;a-mdui&gt;</code>)</span>
-      <span style="font-size: 11px; background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); padding: 2px 8px; border-radius: 4px; font-weight: 800;">100% PURE .AMDUI</span>
-    </div>
-
-    <div class="nav-actions">
-      <button class="nav-btn active" id="btnShowRender" onclick="setViewMode('render')">📱 Native Rendered View</button>
-      <button class="nav-btn" id="btnShowSource" onclick="setViewMode('source')">📄 Raw .amdui Source</button>
-      <a class="nav-btn" href="./amarkdownui_visual_poster.html" target="_blank">🔍 Compare with Hybrid HTML ➔</a>
-    </div>
-  </div>
-
   <div class="poster-container">
     <!-- 100% Pure AMarkdownUI Web Component -->
     <a-mdui id="posterMdui"></a-mdui>
-
-    <!-- Raw Source Inspector View -->
-    <pre id="rawSourcePanel"></pre>
   </div>
 
   <!-- Floating Action Toast -->
@@ -812,7 +720,6 @@
 
   <!-- Fallback Embedded Markup for Direct file:/// launch -->
   <script type="text/markdown" id="fallbackMarkup">
-<!-- Document State Declarations -->
 @isLoading(false)
 @orderStatus("in_progress")
 @customer("Alex Rivera")
@@ -823,7 +730,6 @@
 @syncTime("2m ago")
 @promoEnds("04:59")
 
-<!-- HERO HEADER -->
 ::: hero heroHeader
 ::: flow badgeBar
 [🌐 Open UI Specification](action:none){secondary}
@@ -834,7 +740,6 @@
 A technology-agnostic UI protocol. Write one plaintext Markdown document and stream it everywhere. Native renderers inflate it into 100% native widgets on Apple, Android, and Web.
 :::
 
-<!-- PROTOCOL ARCHITECTURE MAP -->
 ::: card protocolDiagram
 ### The AMarkdownUI (MDUI) Protocol Architecture
 
@@ -842,19 +747,26 @@ A technology-agnostic UI protocol. Write one plaintext Markdown document and str
 ::: card protoBox
 ### 1. Universal Feeds
 #### Who Writes It
-- **🤖 AI Agents & LLMs**: Streaming structured markdown tokens directly from model output.
-- **☁️ Cloud CMS & APIs**: Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
-- **✍️ Product & Growth Teams**: Shipping checkout flows, promos, and onboarding without app rebuilds.
+- **🤖 AI Agents & LLMs**  
+  Streaming structured markdown tokens directly from model output.
+- **☁️ Cloud CMS & APIs**  
+  Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
+- **✍️ Product & Growth Teams**  
+  Shipping checkout flows, promos, and onboarding without app rebuilds.
 :::
 
 ::: card protoBox style:accent
 ### 2. The Core Protocol
 #### The MDUI Specification
 Platform-agnostic syntax defining rich components, two-way bindings, and layouts:
-- **Compound Archetypes**: `::: card+skeleton if:!isLoading`
-- **Real-Time Filters**: `{{ expires | countdown }}` & `{{ sync | relativeTime }}`
-- **Interactive Form Bindings**: `??? email typeOf:email` & `@variable(val)`
-- **Adaptive Containers**: Flow chips, equal-height grids, carousels, and tables.
+- **📦 Compound Archetypes**  
+  `::: card+skeleton if:!isLoading`
+- **⏱️ Real-Time Filters**  
+  `{{ expires | countdown }}` & `{{ sync | relativeTime }}`
+- **📋 Interactive Form Bindings**  
+  `??? email typeOf:email` & `@variable(val)`
+- **📐 Adaptive Containers**  
+  Flow chips, equal-height grids, carousels, and tables.
 :::
 
 ::: card protoBox
@@ -871,7 +783,6 @@ Each client's native renderer enforces its local design tokens, font hierarchy, 
 :::
 :::
 
-<!-- AUDIENCE MATRIX (CROSS-PLATFORM VALUE) -->
 ::: card audienceSection
 ## Why Cross-Platform Teams Choose the MDUI Protocol
 
@@ -914,7 +825,6 @@ Stop having 3 separate teams write the same UI screen. Implement the renderer on
 :::
 :::
 
-<!-- INTERACTIVE DEMO (SYNTAX TO SCREEN) -->
 ::: card showcasePanel
 ## Interactive Demo: The Protocol in Action
 See how the universal markdown markup produces living, native components.
@@ -956,7 +866,6 @@ Shipped via FedEx Express Priority.
 :::
 :::
 
-<!-- CONSUMING APP STYLE OVERRIDES -->
 ::: card overrideSection
 [👑 The Killer Advantage](action:none){secondary}
 
@@ -1034,7 +943,6 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 :::
 :::
 
-<!-- IN-DOCUMENT REACTIVE STATE STUDIO -->
 ::: card databindingSection
 [⚡ Two-Way Reactivity](action:none){secondary}
 
@@ -1102,7 +1010,6 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 | currency }}/mo
 :::
 :::
 
-<!-- DATA INTERPOLATION POLICY & ANATOMY -->
 ::: card interpPolicyBox
 [Pipeline Architecture](action:none){secondary}
 
@@ -1136,7 +1043,6 @@ Applies font weight, color, or design tokens to the interpolated span.
 :::
 :::
 
-<!-- PROTOCOL CHEATSHEET -->
 ::: card cheatsheetSection
 ### Cheatsheet: AMarkdownUI Protocol Core Specs
 
@@ -1162,13 +1068,8 @@ Applies font weight, color, or design tokens to the interpolated span.
   <script>
     const posterEl = document.getElementById('posterMdui');
     const toast = document.getElementById('actionToast');
-    const rawSource = document.getElementById('rawSourcePanel');
     const fallbackScript = document.getElementById('fallbackMarkup');
     const markupText = fallbackScript ? fallbackScript.textContent.trim() : '';
-
-    if (rawSource) {
-      rawSource.textContent = markupText;
-    }
 
     // Intelligent loader: uses pure fetch() over http/https, fallback for file:///
     if (posterEl) {
@@ -1202,22 +1103,6 @@ Applies font weight, color, or design tokens to the interpolated span.
       toast.textContent = `🚀 ${msg}`;
       toast.classList.add('visible');
       setTimeout(() => toast.classList.remove('visible'), 2400);
-    }
-
-    function setViewMode(mode) {
-      const btnRender = document.getElementById('btnShowRender');
-      const btnSource = document.getElementById('btnShowSource');
-      if (mode === 'source') {
-        posterEl.style.display = 'none';
-        rawSource.style.display = 'block';
-        btnRender.classList.remove('active');
-        btnSource.classList.add('active');
-      } else {
-        posterEl.style.display = 'block';
-        rawSource.style.display = 'none';
-        btnRender.classList.add('active');
-        btnSource.classList.remove('active');
-      }
     }
   </script>
 </body>

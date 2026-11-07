@@ -1,4 +1,3 @@
-<!-- Document State Declarations -->
 @isLoading(false)
 @orderStatus("in_progress")
 @customer("Alex Rivera")
@@ -9,7 +8,6 @@
 @syncTime("2m ago")
 @promoEnds("04:59")
 
-<!-- HERO HEADER -->
 ::: hero heroHeader
 ::: flow badgeBar
 [🌐 Open UI Specification](action:none){secondary}
@@ -20,7 +18,6 @@
 A technology-agnostic UI protocol. Write one plaintext Markdown document and stream it everywhere. Native renderers inflate it into 100% native widgets on Apple, Android, and Web.
 :::
 
-<!-- PROTOCOL ARCHITECTURE MAP -->
 ::: card protocolDiagram
 ### The AMarkdownUI (MDUI) Protocol Architecture
 
@@ -28,19 +25,26 @@ A technology-agnostic UI protocol. Write one plaintext Markdown document and str
 ::: card protoBox
 ### 1. Universal Feeds
 #### Who Writes It
-- **🤖 AI Agents & LLMs**: Streaming structured markdown tokens directly from model output.
-- **☁️ Cloud CMS & APIs**: Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
-- **✍️ Product & Growth Teams**: Shipping checkout flows, promos, and onboarding without app rebuilds.
+- **🤖 AI Agents & LLMs**  
+  Streaming structured markdown tokens directly from model output.
+- **☁️ Cloud CMS & APIs**  
+  Server-Driven UI (SDUI) delivered via REST, SSE, or WebSockets.
+- **✍️ Product & Growth Teams**  
+  Shipping checkout flows, promos, and onboarding without app rebuilds.
 :::
 
 ::: card protoBox style:accent
 ### 2. The Core Protocol
 #### The MDUI Specification
 Platform-agnostic syntax defining rich components, two-way bindings, and layouts:
-- **Compound Archetypes**: `::: card+skeleton if:!isLoading`
-- **Real-Time Filters**: `{{ expires | countdown }}` & `{{ sync | relativeTime }}`
-- **Interactive Form Bindings**: `??? email typeOf:email` & `@variable(val)`
-- **Adaptive Containers**: Flow chips, equal-height grids, carousels, and tables.
+- **📦 Compound Archetypes**  
+  `::: card+skeleton if:!isLoading`
+- **⏱️ Real-Time Filters**  
+  `{{ expires | countdown }}` & `{{ sync | relativeTime }}`
+- **📋 Interactive Form Bindings**  
+  `??? email typeOf:email` & `@variable(val)`
+- **📐 Adaptive Containers**  
+  Flow chips, equal-height grids, carousels, and tables.
 :::
 
 ::: card protoBox
@@ -57,7 +61,6 @@ Each client's native renderer enforces its local design tokens, font hierarchy, 
 :::
 :::
 
-<!-- AUDIENCE MATRIX (CROSS-PLATFORM VALUE) -->
 ::: card audienceSection
 ## Why Cross-Platform Teams Choose the MDUI Protocol
 
@@ -100,7 +103,6 @@ Stop having 3 separate teams write the same UI screen. Implement the renderer on
 :::
 :::
 
-<!-- INTERACTIVE DEMO (SYNTAX TO SCREEN) -->
 ::: card showcasePanel
 ## Interactive Demo: The Protocol in Action
 See how the universal markdown markup produces living, native components.
@@ -142,7 +144,6 @@ Shipped via FedEx Express Priority.
 :::
 :::
 
-<!-- CONSUMING APP STYLE OVERRIDES -->
 ::: card overrideSection
 [👑 The Killer Advantage](action:none){secondary}
 
@@ -220,7 +221,6 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 :::
 :::
 
-<!-- IN-DOCUMENT REACTIVE STATE STUDIO -->
 ::: card databindingSection
 [⚡ Two-Way Reactivity](action:none){secondary}
 
@@ -288,7 +288,6 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 | currency }}/mo
 :::
 :::
 
-<!-- DATA INTERPOLATION POLICY & ANATOMY -->
 ::: card interpPolicyBox
 [Pipeline Architecture](action:none){secondary}
 
@@ -322,7 +321,6 @@ Applies font weight, color, or design tokens to the interpolated span.
 :::
 :::
 
-<!-- PROTOCOL CHEATSHEET -->
 ::: card cheatsheetSection
 ### Cheatsheet: AMarkdownUI Protocol Core Specs
 
