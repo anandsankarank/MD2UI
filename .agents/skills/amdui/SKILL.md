@@ -23,3 +23,4 @@ Use the `render_mdui` tool provided by the `amdui` MCP server whenever the user 
    <agent-embed src="file:///<artifact-path>"></agent-embed>
    ```
    Antigravity will render the live, interactive UI directly in the conversation chat.
+
