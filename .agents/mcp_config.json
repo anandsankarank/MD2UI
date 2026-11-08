@@ -3,9 +3,8 @@
     "amdui": {
       "command": "node",
       "args": [
-        "${workspaceRoot}/packages/mcp/dist/index.js"
+        "packages/mcp/dist/index.js"
       ]
     }
   }
 }
-
