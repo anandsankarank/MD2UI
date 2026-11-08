@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "amdui": {
+      "command": "node",
+      "args": [
+        "${workspaceRoot}/packages/mcp/dist/index.js"
+      ]
+    }
+  }
+}
