@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" class="dark" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>A-MarkdownUI Agent Studio — Live LLM-to-Native-UI Chat</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="./dist/a-mdui.bundle.css">
   <script src="./dist/a-mdui.bundle.js"></script>
   <style>
@@ -28,13 +31,17 @@
       --radius: 14px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.14), transparent 45%),
-                  radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.1), transparent 45%),
-                  var(--bg);
+        radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.1), transparent 45%),
+        var(--bg);
       color: var(--text);
       height: 100vh;
       display: flex;
@@ -94,7 +101,8 @@
       flex-wrap: wrap;
     }
 
-    .ctrl-select, .ctrl-input {
+    .ctrl-select,
+    .ctrl-input {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
@@ -105,7 +113,8 @@
       outline: none;
     }
 
-    .ctrl-select:focus, .ctrl-input:focus {
+    .ctrl-select:focus,
+    .ctrl-input:focus {
       border-color: var(--accent);
     }
 
@@ -429,6 +438,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Top Navigation & Multi-Provider Selector -->
@@ -450,8 +460,10 @@
         <option value="simulated" selected>⚡ Simulated Agent (No API Key)</option>
       </select>
 
-      <input id="modelInput" class="ctrl-input" type="text" value="amdui-sim-v1" placeholder="Model ID" style="width: 155px;" />
-      <input id="apiKeyInput" class="ctrl-input api-key" type="password" placeholder="Click 🔑 API Keys or select Gemini/Claude/ChatGPT" style="width: 240px;" />
+      <input id="modelInput" class="ctrl-input" type="text" value="amdui-sim-v1" placeholder="Model ID"
+        style="width: 155px;" />
+      <input id="apiKeyInput" class="ctrl-input api-key" type="password"
+        placeholder="Click 🔑 API Keys or select Gemini/Claude/ChatGPT" style="width: 240px;" />
 
       <button id="apiKeysModalBtn" class="btn-top" type="button">🔑 API Keys (Gemini / Claude / ChatGPT)</button>
       <button id="promptModalBtn" class="btn-top" type="button">📜 ~220-Token Prompt</button>
@@ -463,10 +475,16 @@
   <!-- Quick Starter Scenarios -->
   <div class="starter-bar">
     <span class="starter-label">Try Scenario:</span>
-    <button class="starter-chip" data-prompt="Book a flight to Tokyo for 2 passengers with cabin upgrades">✈️ Flight Booking + Seat Upgrade</button>
-    <button class="starter-chip" data-prompt="Show a tech store with filterable products and express checkout">🛍️ Tech Store + Express Checkout</button>
-    <button class="starter-chip" data-prompt="Create a multi-step account registration form with Personal and Business EIN validation">🔐 Account Signup + Live Validation</button>
-    <button class="starter-chip" data-prompt="Generate a SaaS executive revenue and P99 latency dashboard with charts">📊 SaaS Telemetry Dashboard + Charts</button>
+    <button class="starter-chip" data-prompt="Book a flight to Tokyo for 2 passengers with cabin upgrades">✈️ Flight
+      Booking + Seat Upgrade</button>
+    <button class="starter-chip" data-prompt="Show a tech store with filterable products and express checkout">🛍️ Tech
+      Store + Express Checkout</button>
+    <button class="starter-chip"
+      data-prompt="Create a multi-step account registration form with Personal and Business EIN validation">🔐 Account
+      Signup + Live Validation</button>
+    <button class="starter-chip"
+      data-prompt="Generate a SaaS executive revenue and P99 latency dashboard with charts">📊 SaaS Telemetry Dashboard
+      + Charts</button>
   </div>
 
   <!-- Main Chat Workspace -->
@@ -476,13 +494,9 @@
 
       <footer class="composer-bar">
         <form id="composerForm" class="composer-inner">
-          <input
-            id="composerInput"
-            class="composer-input"
-            type="text"
+          <input id="composerInput" class="composer-input" type="text"
             placeholder="Ask the agent to build any interactive screen (or interact with the rendered UI above to trigger the next turn)..."
-            autocomplete="off"
-          />
+            autocomplete="off" />
           <button id="composerSend" class="composer-send" type="submit">Send & Stream .mdui →</button>
         </form>
       </footer>
@@ -495,43 +509,58 @@
       <div class="modal-header">
         <div>
           <strong style="font-size: 15px;">🔑 Configure LLM API Keys (Gemini, Claude & ChatGPT)</strong>
-          <div style="font-size: 12px; color: var(--text-muted);">Keys are stored locally in your browser's <code>localStorage</code> and sent only to the official provider endpoint.</div>
+          <div style="font-size: 12px; color: var(--text-muted);">Keys are stored locally in your browser's
+            <code>localStorage</code> and sent only to the official provider endpoint.</div>
         </div>
         <button id="closeApiKeysModalBtn" class="btn-top" type="button">✕ Close</button>
       </div>
       <div class="modal-body" style="gap: 16px;">
         <!-- Google Gemini -->
-        <div style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+        <div
+          style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <strong style="font-size: 13.5px; color: #38bdf8;">✨ Google Gemini API Key</strong>
-            <button class="btn-top use-provider-btn" data-provider="gemini" type="button">Use Gemini (gemini-3.8-flash) →</button>
+            <button class="btn-top use-provider-btn" data-provider="gemini" type="button">Use Gemini (gemini-3.8-flash)
+              →</button>
           </div>
-          <input id="keyGeminiInput" class="ctrl-input" type="password" placeholder="AIzaSy... (from aistudio.google.com)" style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
+          <input id="keyGeminiInput" class="ctrl-input" type="password"
+            placeholder="AIzaSy... (from aistudio.google.com)"
+            style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
         </div>
 
         <!-- Anthropic Claude -->
-        <div style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+        <div
+          style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <strong style="font-size: 13.5px; color: #f59e0b;">🎭 Anthropic Claude API Key</strong>
-            <button class="btn-top use-provider-btn" data-provider="claude" type="button">Use Claude (claude-sonnet-4) →</button>
+            <button class="btn-top use-provider-btn" data-provider="claude" type="button">Use Claude (claude-sonnet-4)
+              →</button>
           </div>
-          <input id="keyClaudeInput" class="ctrl-input" type="password" placeholder="sk-ant-api03-... (from console.anthropic.com)" style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
+          <input id="keyClaudeInput" class="ctrl-input" type="password"
+            placeholder="sk-ant-api03-... (from console.anthropic.com)"
+            style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
         </div>
 
         <!-- OpenAI ChatGPT -->
-        <div style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+        <div
+          style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <strong style="font-size: 13.5px; color: #10b981;">🧠 ChatGPT (OpenAI) API Key</strong>
-            <button class="btn-top use-provider-btn" data-provider="openai" type="button">Use ChatGPT (gpt-4o-mini) →</button>
+            <button class="btn-top use-provider-btn" data-provider="openai" type="button">Use ChatGPT (gpt-4o-mini)
+              →</button>
           </div>
-          <input id="keyOpenaiInput" class="ctrl-input" type="password" placeholder="sk-proj-... (from platform.openai.com)" style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
+          <input id="keyOpenaiInput" class="ctrl-input" type="password"
+            placeholder="sk-proj-... (from platform.openai.com)"
+            style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
         </div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 4px;">
-          <label style="font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+          <label
+            style="font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
             <input id="toggleShowKeys" type="checkbox" /> Show API keys in plain text
           </label>
-          <button id="saveApiKeysBtn" class="composer-send" type="button" style="padding: 9px 18px;">💾 Save Keys</button>
+          <button id="saveApiKeysBtn" class="composer-send" type="button" style="padding: 9px 18px;">💾 Save
+            Keys</button>
         </div>
       </div>
     </div>
@@ -543,14 +572,16 @@
       <div class="modal-header">
         <div>
           <strong style="font-size: 15px;">A-MarkdownUI Ultra-Compact System Prompt (~220 Tokens)</strong>
-          <div style="font-size: 12px; color: var(--text-muted);">Injected as <code>system_instruction</code> / <code>system</code>. Teaches only the 20% A-MDUI delta on top of standard Markdown.</div>
+          <div style="font-size: 12px; color: var(--text-muted);">Injected as <code>system_instruction</code> /
+            <code>system</code>. Teaches only the 20% A-MDUI delta on top of standard Markdown.</div>
         </div>
         <button id="closeModalBtn" class="btn-top" type="button">✕ Close</button>
       </div>
       <div class="modal-body">
         <textarea id="systemPromptTextarea" class="modal-textarea"></textarea>
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <span id="promptTokenStats" style="font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;"></span>
+          <span id="promptTokenStats"
+            style="font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;"></span>
           <button id="copyPromptBtn" class="btn-top" type="button">📋 Copy System Prompt</button>
         </div>
       </div>
@@ -568,7 +599,7 @@ In addition to standard Markdown (# headings, **bold**, lists, | tables |), use 
    @cabin("economy")  @passengers(2)  @items([{"id":"1","name":"Pro Plan","price":49}])
 2. INTERPOLATION ({{ }}): Inline variables, math, fallbacks, filters, and styles:
    {{ passengers * 199 | 0 | currency }{.bold, #38bdf8}} (Filters: currency, percent, date, relativeTime, countdown, uppercase)
-3. CONTAINERS (:::): Wrap sections in ::: card, ::: grid columns:2, ::: row, ::: flow, ::: auto, ::: hero, or ::: barChart / ::: lineChart / ::: pieChart (with a pipe table inside). Close every container with :::. Add conditionals via ::: card if: @cabin == "business".
+3. CONTAINERS (:::): Wrap sections in ::: card, ::: grid, ::: row, ::: flow, ::: auto, ::: hero, or ::: barChart / ::: lineChart / ::: pieChart (with a pipe table inside). Close every container with :::. Add conditionals via ::: card if: @cabin == "business".
 4. INPUTS (???): Interactive form controls bound to @id:
    ??? cabin
    typeOf: segmented
@@ -636,7 +667,7 @@ options: ["NH-107", "JL-005", "UA-837"]
 label: Select Flight Number
 ???
 
-::: grid columns:3
+::: grid
 ::: card if: @selectedFlight == "NH-107"
 #### 🥇 ANA All Nippon · NH-107
 - **Route**: SFO → HND (Nonstop · 11h 15m)
@@ -659,7 +690,7 @@ label: Select Flight Number
 :::
 :::
 
-::: grid columns:2
+::: grid
 ??? seatPref
 typeOf: segmented
 options: ["Window", "Aisle", "Center Pair"]
@@ -697,7 +728,7 @@ label: Add High-Speed Starlink Wi-Fi (+$29)
 ### ✅ Confirmed: e-Ticket & Mobile Boarding Pass Issued!
 Your reservation on **${flight}** (${pax} Passenger(s) · **${seat}** Seat · **${meal}**) is confirmed.
 
-::: grid columns:3
+::: grid
 ::: card
 GATE CLOSES IN
 ### {{ gateCountdown || countdown }}
@@ -733,7 +764,7 @@ Tracked via RFID Tag
 ### 🛒 Express Checkout: ${item}
 Adjust quantity or shipping speed below—totals compute on-device in **0.13 µs**.
 
-::: grid columns:2
+::: grid
 ??? qty
 typeOf: slider
 min: 1
@@ -808,7 +839,7 @@ ${stateSummary || '- *(No mutable variables changed)*'}
 # ✈️ AI Flight Concierge
 Configure your trip below. Notice how cabin perks and fare totals update in **0.13 µs** with zero server round-trips.
 
-::: grid columns:2
+::: grid
 ??? destination
 typeOf: picker
 options: ["Tokyo (HND)", "London (LHR)", "Singapore (SIN)", "Zurich (ZRH)"]
@@ -822,7 +853,7 @@ label: Cabin Class
 ???
 :::
 
-::: grid columns:2
+::: grid
 ??? passengers
 typeOf: slider
 min: 1
@@ -876,7 +907,7 @@ options: ["Pro Wireless ANC Headphones", "Mechanical 75% Aluminum Keyboard", "4K
 label: Quick-Select Product for Express Checkout
 ???
 
-::: grid columns:3
+::: grid
 ~~~ products as item
 ::: card
 #### {{ item.name }}
@@ -912,7 +943,7 @@ options: ["personal", "business"]
 label: Account Tier (@accountType)
 ???
 
-::: grid columns:2
+::: grid
 ??? firstName
 typeOf: text
 label: First Name
@@ -937,7 +968,7 @@ required: true
 
 ::: card if: @accountType == "business"
 #### 🏢 Business Verification Details
-::: grid columns:2
+::: grid
 ??? companyName
 typeOf: text
 label: Legal Company Name
@@ -954,7 +985,7 @@ required: true
 :::
 :::
 
-::: grid columns:2
+::: grid
 ??? password
 typeOf: password
 label: Password (min 8 chars)
@@ -989,7 +1020,7 @@ options: ["Global", "US-East", "EU-Central", "AP-Tokyo"]
 label: Active Telemetry Region (@region)
 ???
 
-::: grid columns:3
+::: grid
 ::: card
 ACTIVE REGION
 ### {{ region }}
@@ -1009,7 +1040,7 @@ Zero P1 Incidents
 :::
 :::
 
-::: grid columns:2
+::: grid
 ::: barChart
 | Region | Requests (M) |
 |---|---|
@@ -1173,7 +1204,7 @@ Zero P1 Incidents
             })
           });
           if (!res.ok) throw new Error(`Claude API HTTP ${res.status}: ${await res.text()}`);
-          await readSseStream(res.body, (dataStr) => {
+          awai t readSseStream(res.body, (dataStr) => {
             const parsed = JSON.parse(dataStr);
             if (parsed.type === 'content_block_delta' && parsed.delta?.text) {
               accumulated += parsed.delta.text;
@@ -1488,7 +1519,7 @@ Zero P1 Incidents
     });
 
     // System Prompt Modal
-    const promptModal = document.getElementById('promptModal');
+    const promptMol =nt.getElementById('promptModal');
     const systemPromptTextarea = document.getElementById('systemPromptTextarea');
     const promptTokenStats = document.getElementById('promptTokenStats');
 
@@ -1518,5 +1549,5 @@ Zero P1 Incidents
     sendTurn('Book a flight to Tokyo for 2 passengers with cabin upgrades');
   </script>
 </body>
-</html>
 
+</html>
