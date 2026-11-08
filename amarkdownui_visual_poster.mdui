@@ -237,13 +237,13 @@ Unlock all 24 pro modules.
 ::: card tierCard
 STEP 1
 ### Add the Renderer
-Swift Package `AMarkdownUI`, Gradle `com.amdui:amarkdownui`, or npm `@a-mdui/web`.
+Swift Package `AMarkdownUI`, Gradle `com.amdui:amarkdownui`, npm `@a-mdui/web`, or MCP `@a-mdui/mcp-server`.
 :::
 
 ::: card tierCard
 STEP 2
 ### Drop In One View
-`MarkdownView` in SwiftUI and Jetpack Compose, or the `<a-mdui>` tag on the web.
+`MarkdownView` in SwiftUI/Compose, `<a-mdui>` on the web, or `<agent-embed>` in AI IDEs.
 :::
 
 ::: card tierCard style:accent
@@ -258,7 +258,7 @@ Serve the `.mdui` text from your API, CMS or LLM. Your app listens for button an
 
 ??? usagePlatform
 typeOf: segmented
-options: ["🍏 Swift", "🤖 Kotlin", "🌐 Web"]
+options: ["🍏 Swift", "🤖 Kotlin", "🌐 Web", "🧠 MCP Server"]
 label: Select Platform
 ???
 
@@ -297,6 +297,26 @@ view.content = await (await fetch('/ui/promo.mdui')).text();
 view.addEventListener('action', (e) => handle(e.detail));
 ```
 :::
+
+::: card if: @usagePlatform == "🧠 MCP Server"
+```json
+// .agents/mcp_config.json (Antigravity IDE, Claude Desktop, Cursor)
+{
+  "mcpServers": {
+    "amdui": {
+      "command": "node",
+      "args": ["packages/mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+```markdown
+<!-- Agent calls render_mdui(content) and outputs: -->
+<agent-embed src="file:///artifacts/widget.html"></agent-embed>
+<!-- Antigravity renders live interactive UI directly in chat! -->
+```
+:::
 :::
 :::
 
@@ -326,6 +346,8 @@ On Apple, it uses HIG design language; on Android, it uses Material 3. Authors c
 ### 🤖 AI & Agent Engineers
 *"Universal Output Schema"*
 LLMs don't need to know if the user is on mobile or desktop. Output A-MDUI markup and every client renders it.
+- Official MCP Server for Antigravity, Claude & Cursor
+- Instant `<agent-embed>` Generative UI in chat
 - No proprietary JSON UI schema bloat
 - Real-time streaming SAX tokenization
 - Native interactive forms & submit triggers
