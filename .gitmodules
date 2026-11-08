@@ -10,3 +10,6 @@
 [submodule "tools/editor"]
 	path = tools/editor
 	url = https://github.com/anandsankarank/md2ui-editor.git
+[submodule "packages/mcp"]
+	path = packages/mcp
+	url = https://github.com/anandsankarank/md2ui-mcp.git
