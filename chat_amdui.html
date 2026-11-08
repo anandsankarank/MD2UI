@@ -535,10 +535,129 @@
       line-height: 1.55;
       resize: vertical;
     }
+    /* High-contrast guarantees for Positive, Negative & Status Cards */
+    .mdui-card-positive,
+    a-mdui .mdui-card-positive,
+    markdown-view .mdui-card-positive {
+      background-color: rgba(16, 185, 129, 0.12) !important;
+      border: 1px solid rgba(16, 185, 129, 0.4) !important;
+      color: #6ee7b7 !important;
+    }
+
+    .mdui-card-positive h1,
+    .mdui-card-positive h2,
+    .mdui-card-positive h3,
+    .mdui-card-positive h4,
+    .mdui-card-positive h5,
+    .mdui-card-positive h6,
+    .mdui-card-positive .mdui-heading,
+    a-mdui .mdui-card-positive h1,
+    a-mdui .mdui-card-positive h2,
+    a-mdui .mdui-card-positive h3,
+    a-mdui .mdui-card-positive h4,
+    a-mdui .mdui-card-positive .mdui-heading {
+      color: #34d399 !important;
+    }
+
+    .mdui-card-positive p,
+    .mdui-card-positive li,
+    .mdui-card-positive span,
+    .mdui-card-positive strong,
+    .mdui-card-positive em,
+    .mdui-card-positive .mdui-paragraph,
+    .mdui-card-positive .mdui-list-item,
+    a-mdui .mdui-card-positive p,
+    a-mdui .mdui-card-positive li,
+    a-mdui .mdui-card-positive span,
+    a-mdui .mdui-card-positive strong,
+    a-mdui .mdui-card-positive em,
+    a-mdui .mdui-card-positive .mdui-paragraph,
+    a-mdui .mdui-card-positive .mdui-list-item {
+      color: #ecfdf5 !important;
+    }
+
+    .mdui-card-positive code,
+    a-mdui .mdui-card-positive code {
+      background: rgba(15, 23, 42, 0.85) !important;
+      color: #6ee7b7 !important;
+      border: 1px solid rgba(16, 185, 129, 0.4) !important;
+      padding: 2px 7px !important;
+      border-radius: 6px !important;
+      font-size: 0.9em !important;
+    }
+
+    .mdui-card-negative,
+    a-mdui .mdui-card-negative,
+    markdown-view .mdui-card-negative {
+      background-color: rgba(239, 68, 68, 0.12) !important;
+      border: 1px solid rgba(239, 68, 68, 0.4) !important;
+      color: #fca5a5 !important;
+    }
+
+    .mdui-card-negative h1,
+    .mdui-card-negative h2,
+    .mdui-card-negative h3,
+    .mdui-card-negative h4,
+    .mdui-card-negative h5,
+    .mdui-card-negative h6,
+    .mdui-card-negative .mdui-heading,
+    a-mdui .mdui-card-negative h1,
+    a-mdui .mdui-card-negative h2,
+    a-mdui .mdui-card-negative h3,
+    a-mdui .mdui-card-negative h4,
+    a-mdui .mdui-card-negative .mdui-heading {
+      color: #f87171 !important;
+    }
+
+    .mdui-card-negative p,
+    .mdui-card-negative li,
+    .mdui-card-negative span,
+    .mdui-card-negative strong,
+    .mdui-card-negative em,
+    .mdui-card-negative .mdui-paragraph,
+    .mdui-card-negative .mdui-list-item,
+    a-mdui .mdui-card-negative p,
+    a-mdui .mdui-card-negative li,
+    a-mdui .mdui-card-negative span,
+    a-mdui .mdui-card-negative strong,
+    a-mdui .mdui-card-negative em,
+    a-mdui .mdui-card-negative .mdui-paragraph,
+    a-mdui .mdui-card-negative .mdui-list-item {
+      color: #fef2f2 !important;
+    }
+
+    .mdui-card-negative code,
+    a-mdui .mdui-card-negative code {
+      background: rgba(15, 23, 42, 0.85) !important;
+      color: #fca5a5 !important;
+      border: 1px solid rgba(239, 68, 68, 0.4) !important;
+      padding: 2px 7px !important;
+      border-radius: 6px !important;
+      font-size: 0.9em !important;
+    }
+
+    .mdui-card-neutral,
+    a-mdui .mdui-card-neutral,
+    markdown-view .mdui-card-neutral {
+      background-color: rgba(30, 41, 59, 0.5) !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      color: #e2e8f0 !important;
+    }
+
+    .mdui-card-neutral p,
+    .mdui-card-neutral li,
+    .mdui-card-neutral span,
+    .mdui-card-neutral strong,
+    .mdui-card-neutral .mdui-paragraph,
+    a-mdui .mdui-card-neutral p,
+    a-mdui .mdui-card-neutral span,
+    a-mdui .mdui-card-neutral strong {
+      color: #e2e8f0 !important;
+    }
   </style>
 </head>
 
-<body>
+<body class="theme-dark dark" data-theme="dark" data-mdui-theme="dark">
 
   <!-- Top Navigation & Multi-Provider Selector -->
   <header class="top-bar">
@@ -1502,6 +1621,8 @@ Zero P1 Incidents
 
       const mduiEl = document.createElement('a-mdui');
       mduiEl.setAttribute('theme', 'dark');
+      mduiEl.setAttribute('data-mdui-theme', 'dark');
+      mduiEl.classList.add('mdui-theme-dark');
       previewWrapper.appendChild(mduiEl);
 
       surface.appendChild(editorWrapper);
