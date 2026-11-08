@@ -519,6 +519,7 @@ field           ::= identifier ("." identifier)* | loop-metadata-reference
 
 - A validation rule expression evaluates against the full current state, not just the owning input's own value — cross-field predicates and ad hoc boolean composition referencing multiple fields are both first-class, not special cases.
 - Scoped validation (naming a subset of fields against a submit action) MUST restrict which inputs' rules are evaluated to those named, but the event payload delivered to the host MUST include the full state regardless of scoping (§8.3).
+- **Conditional branch visibility**: Form inputs declared inside an inactive conditional branch — whether inside a binary `|||` conditional (`trueBranch` vs `falseBranch`), a multi-way `||| switch` arm, or a `:::` container with a false `if:` / true `unless:` condition — MUST be skipped during form validation so that hidden inputs never block submission.
 - A field name that is itself constructed from loop-iteration interpolation becomes, after loop expansion, an ordinary static identifier by the time the rule parser sees it — dynamic *field naming* is achieved entirely through loop-time text substitution, not through any runtime-dynamic field-name resolution in the rule grammar itself.
 
 ---

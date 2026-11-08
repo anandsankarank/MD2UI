@@ -1,0 +1,90 @@
+{
+  "version": "1.0.0",
+  "description": "Shared cross-platform conformance test fixtures for A-MarkdownUI (Swift, Android, Web)",
+  "interpolationCases": [
+    {
+      "id": "currency_default",
+      "template": "Total: {{ price | currency }}",
+      "state": { "price": 1234.5 },
+      "expected": "Total: $1,234.50"
+    },
+    {
+      "id": "currency_custom_symbol",
+      "template": "Total: {{ price | currency:€ }}",
+      "state": { "price": 99.5 },
+      "expected": "Total: €99.50"
+    },
+    {
+      "id": "percent_fraction",
+      "template": "Rate: {{ rate | percent }}",
+      "state": { "rate": 0.42 },
+      "expectedContains": "42"
+    },
+    {
+      "id": "phone_format",
+      "template": "Call: {{ phone | phone }}",
+      "state": { "phone": "5552345678" },
+      "expected": "Call: (555) 234-5678"
+    },
+    {
+      "id": "hash_mask",
+      "template": "SSN: {{ ssn | ###-##-#### }}",
+      "state": { "ssn": "123456789" },
+      "expected": "SSN: 123-45-6789"
+    },
+    {
+      "id": "fallback_when_missing",
+      "template": "Hello, {{ userName | Guest }}!",
+      "state": {},
+      "expected": "Hello, Guest!"
+    }
+  ],
+  "ruleCases": [
+    {
+      "id": "set_inclusion_shorthand",
+      "expr": "role=[admin, editor]",
+      "passState": { "role": "guest" },
+      "failState": { "role": "admin" }
+    },
+    {
+      "id": "set_exclusion_not_in",
+      "expr": "role not in [admin, editor]",
+      "passState": { "role": "admin" },
+      "failState": { "role": "guest" }
+    },
+    {
+      "id": "matches_function",
+      "expr": "!matches(code, ^[A-Z]{3}$)",
+      "passState": { "code": "ABC" },
+      "failState": { "code": "ab1" }
+    },
+    {
+      "id": "regex_not_match_empty_safe",
+      "expr": "slug~!=^[a-z0-9-]+$",
+      "passState": { "slug": "" },
+      "failState": { "slug": "Invalid Slug!" }
+    },
+    {
+      "id": "modulo_not_equals",
+      "expr": "qty%5!=0",
+      "passState": { "qty": 15 },
+      "failState": { "qty": 7 }
+    },
+    {
+      "id": "cross_field_comparison",
+      "expr": "startYear >= endYear",
+      "passState": { "startYear": 2024, "endYear": 2026 },
+      "failState": { "startYear": 2027, "endYear": 2026 }
+    }
+  ],
+  "activeBranchValidationCases": [
+    {
+      "id": "hidden_conditional_branch_skips_required",
+      "markdown": "@showExtra(false)\n??? visibleName\ntypeOf: text\nrequired: \"Visible name required\"\n???\n||| @showExtra\n??? hiddenSecret\ntypeOf: text\nrequired: \"Hidden secret required\"\n???\n|||\n::: card (if: @showExtra)\n??? hiddenCardField\ntypeOf: text\nrequired: \"Hidden card field required\"\n???\n:::",
+      "stateWhenHidden": { "showExtra": false, "visibleName": "Anand" },
+      "expectedErrorFieldsWhenHidden": [],
+      "stateWhenVisible": { "showExtra": true, "visibleName": "Anand" },
+      "expectedErrorFieldsWhenVisible": ["hiddenSecret", "hiddenCardField"]
+    }
+  ]
+}
