@@ -443,17 +443,18 @@
 
     <div class="provider-controls">
       <select id="providerSelect" class="ctrl-select" title="Select LLM Provider">
-        <option value="simulated">⚡ Simulated Agent (No API Key Needed)</option>
         <option value="gemini">✨ Google Gemini API</option>
-        <option value="openai">🧠 OpenAI API</option>
         <option value="claude">🎭 Anthropic Claude API (Prompt Cached)</option>
+        <option value="openai">🧠 ChatGPT (OpenAI API)</option>
         <option value="ollama">🦙 Local Ollama (localhost:11434)</option>
+        <option value="simulated" selected>⚡ Simulated Agent (No API Key)</option>
       </select>
 
       <input id="modelInput" class="ctrl-input" type="text" value="amdui-sim-v1" placeholder="Model ID" style="width: 155px;" />
-      <input id="apiKeyInput" class="ctrl-input api-key" type="password" placeholder="API Key (stored locally)" style="display: none;" />
+      <input id="apiKeyInput" class="ctrl-input api-key" type="password" placeholder="Click 🔑 API Keys or select Gemini/Claude/ChatGPT" style="width: 240px;" />
 
-      <button id="promptModalBtn" class="btn-top" type="button">📜 ~220-Token System Prompt</button>
+      <button id="apiKeysModalBtn" class="btn-top" type="button">🔑 API Keys (Gemini / Claude / ChatGPT)</button>
+      <button id="promptModalBtn" class="btn-top" type="button">📜 ~220-Token Prompt</button>
       <button id="clearChatBtn" class="btn-top" type="button">🗑️ Reset</button>
       <a href="./poster_amdui.html" class="btn-top">📊 Visual Poster</a>
     </div>
@@ -487,6 +488,54 @@
       </footer>
     </section>
   </main>
+
+  <!-- API Keys Configuration Modal (Gemini, Claude, ChatGPT) -->
+  <div id="apiKeysModal" class="modal-backdrop">
+    <div class="modal-card" style="max-width: 640px;">
+      <div class="modal-header">
+        <div>
+          <strong style="font-size: 15px;">🔑 Configure LLM API Keys (Gemini, Claude & ChatGPT)</strong>
+          <div style="font-size: 12px; color: var(--text-muted);">Keys are stored locally in your browser's <code>localStorage</code> and sent only to the official provider endpoint.</div>
+        </div>
+        <button id="closeApiKeysModalBtn" class="btn-top" type="button">✕ Close</button>
+      </div>
+      <div class="modal-body" style="gap: 16px;">
+        <!-- Google Gemini -->
+        <div style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 13.5px; color: #38bdf8;">✨ Google Gemini API Key</strong>
+            <button class="btn-top use-provider-btn" data-provider="gemini" type="button">Use Gemini (gemini-2.5-flash) →</button>
+          </div>
+          <input id="keyGeminiInput" class="ctrl-input" type="password" placeholder="AIzaSy... (from aistudio.google.com)" style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
+        </div>
+
+        <!-- Anthropic Claude -->
+        <div style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 13.5px; color: #f59e0b;">🎭 Anthropic Claude API Key</strong>
+            <button class="btn-top use-provider-btn" data-provider="claude" type="button">Use Claude (claude-sonnet-4) →</button>
+          </div>
+          <input id="keyClaudeInput" class="ctrl-input" type="password" placeholder="sk-ant-api03-... (from console.anthropic.com)" style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
+        </div>
+
+        <!-- OpenAI ChatGPT -->
+        <div style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 13.5px; color: #10b981;">🧠 ChatGPT (OpenAI) API Key</strong>
+            <button class="btn-top use-provider-btn" data-provider="openai" type="button">Use ChatGPT (gpt-4o-mini) →</button>
+          </div>
+          <input id="keyOpenaiInput" class="ctrl-input" type="password" placeholder="sk-proj-... (from platform.openai.com)" style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 4px;">
+          <label style="font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; cursor: pointer;">
+            <input id="toggleShowKeys" type="checkbox" /> Show API keys in plain text
+          </label>
+          <button id="saveApiKeysBtn" class="composer-send" type="button" style="padding: 9px 18px;">💾 Save Keys</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- System Prompt Inspector Modal -->
   <div id="promptModal" class="modal-backdrop">
@@ -1293,19 +1342,96 @@ Zero P1 Incidents
       });
     }
 
-    // Provider switcher & localStorage persistence
+    // Provider switcher & localStorage persistence for Gemini, Claude, and ChatGPT (OpenAI)
+    const API_KEY_PLACEHOLDERS = {
+      gemini: 'Enter Gemini API Key (AIzaSy...)',
+      claude: 'Enter Claude API Key (sk-ant-...)',
+      openai: 'Enter ChatGPT / OpenAI Key (sk-...)',
+      ollama: 'Local Ollama (No API Key Required)',
+      simulated: 'Click 🔑 API Keys or select Gemini/Claude/ChatGPT'
+    };
+
+    const apiKeysModal = document.getElementById('apiKeysModal');
+    const keyGeminiInput = document.getElementById('keyGeminiInput');
+    const keyClaudeInput = document.getElementById('keyClaudeInput');
+    const keyOpenaiInput = document.getElementById('keyOpenaiInput');
+    const toggleShowKeys = document.getElementById('toggleShowKeys');
+
+    function loadKeysIntoModal() {
+      keyGeminiInput.value = localStorage.getItem('amdui_key_gemini') || '';
+      keyClaudeInput.value = localStorage.getItem('amdui_key_claude') || '';
+      keyOpenaiInput.value = localStorage.getItem('amdui_key_openai') || '';
+    }
+
+    function saveModalKeys() {
+      localStorage.setItem('amdui_key_gemini', keyGeminiInput.value.trim());
+      localStorage.setItem('amdui_key_claude', keyClaudeInput.value.trim());
+      localStorage.setItem('amdui_key_openai', keyOpenaiInput.value.trim());
+      syncTopBarForProvider(providerSelect.value);
+    }
+
+    function syncTopBarForProvider(p) {
+      modelInput.value = PROVIDER_DEFAULT_MODELS[p] || '';
+      apiKeyInput.placeholder = API_KEY_PLACEHOLDERS[p] || 'API Key';
+      const needsKey = p === 'gemini' || p === 'openai' || p === 'claude';
+      apiKeyInput.disabled = !needsKey;
+      apiKeyInput.style.opacity = needsKey ? '1' : '0.65';
+      apiKeyInput.value = needsKey ? (localStorage.getItem(`amdui_key_${p}`) || '') : '';
+    }
+
     providerSelect.addEventListener('change', () => {
       const p = providerSelect.value;
-      modelInput.value = PROVIDER_DEFAULT_MODELS[p] || '';
-      const needsKey = p === 'gemini' || p === 'openai' || p === 'claude';
-      apiKeyInput.style.display = needsKey ? 'inline-block' : 'none';
-      apiKeyInput.value = localStorage.getItem(`amdui_key_${p}`) || '';
+      syncTopBarForProvider(p);
+      if ((p === 'gemini' || p === 'claude' || p === 'openai') && !apiKeyInput.value) {
+        apiKeyInput.focus();
+      }
     });
 
     apiKeyInput.addEventListener('input', () => {
       const p = providerSelect.value;
-      localStorage.setItem(`amdui_key_${p}`, apiKeyInput.value.trim());
+      if (p === 'gemini' || p === 'claude' || p === 'openai') {
+        localStorage.setItem(`amdui_key_${p}`, apiKeyInput.value.trim());
+        loadKeysIntoModal();
+      }
     });
+
+    document.getElementById('apiKeysModalBtn').addEventListener('click', () => {
+      loadKeysIntoModal();
+      apiKeysModal.classList.add('open');
+    });
+
+    document.getElementById('closeApiKeysModalBtn').addEventListener('click', () => {
+      saveModalKeys();
+      apiKeysModal.classList.remove('open');
+    });
+
+    document.getElementById('saveApiKeysBtn').addEventListener('click', () => {
+      saveModalKeys();
+      apiKeysModal.classList.remove('open');
+    });
+
+    toggleShowKeys.addEventListener('change', () => {
+      const t = toggleShowKeys.checked ? 'text' : 'password';
+      keyGeminiInput.type = t;
+      keyClaudeInput.type = t;
+      keyOpenaiInput.type = t;
+      apiKeyInput.type = t;
+    });
+
+    document.querySelectorAll('.use-provider-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        saveModalKeys();
+        const targetProvider = btn.getAttribute('data-provider');
+        if (targetProvider) {
+          providerSelect.value = targetProvider;
+          syncTopBarForProvider(targetProvider);
+        }
+        apiKeysModal.classList.remove('open');
+      });
+    });
+
+    loadKeysIntoModal();
+    syncTopBarForProvider(providerSelect.value);
 
     composerForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1360,3 +1486,4 @@ Zero P1 Incidents
   </script>
 </body>
 </html>
+

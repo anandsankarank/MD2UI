@@ -53,3 +53,4 @@ Respond with the next interactive .mdui screen reflecting their submitted state.
   ```
 - **OpenAI (`v1/chat/completions`)**: Place the Section 1 prompt as the first `{"role": "system", "content": "..."}` message (automatically cached by OpenAI Prefix Caching).
 - **Google Gemini (`v1beta/models/...:streamGenerateContent`)**: Pass the Section 1 prompt in `systemInstruction.parts[0].text`.
+
