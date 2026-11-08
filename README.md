@@ -10,8 +10,7 @@ Cross-platform specification, compiler tooling, and client component libraries f
 
 - [**Formal Specification (RFC.md)**](spec/RFC.md) &mdash; AST schema, parser conformance, expression evaluation, and reactive state model.
 - [**Syntax Guide & Cheatsheet (Syntax.md)**](spec/Syntax.md) &mdash; Authoring guide and normative grammar rules for `.amdui` / `.mdui` documents.
-- [**Visual Architecture Poster (HTML Runner)**](amarkdownui_visual_poster.html) &mdash; Interactive visual overview of the A-MarkdownUI protocol, syntax architecture, state reactivity, and style overrides.
-- [**Pure Protocol Specification Poster (.mdui)**](amarkdownui_visual_poster.mdui) &mdash; The entire visual poster written 100% in pure A-MarkdownUI markup ([Launch Web Renderer](poster_amdui.html) · [Live on GitHub Pages](https://anandsankarank.github.io/MD2UI/poster_amdui.html)).
+- [**Interactive Visual Architecture Poster (Live Runner)**](poster_amdui.html) &mdash; Interactive visual overview of the A-MarkdownUI protocol, syntax architecture, state reactivity, and style overrides rendered live from [`amarkdownui_visual_poster.mdui`](amarkdownui_visual_poster.mdui) ([Live on GitHub Pages](https://anandsankarank.github.io/MD2UI/poster_amdui.html)).
 
 ---
 
