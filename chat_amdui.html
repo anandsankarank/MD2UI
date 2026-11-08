@@ -304,23 +304,122 @@
       box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
     }
 
-    .raw-source-pre {
+    .assistant-mode-bar {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      margin-left: auto;
+    }
+
+    .mode-tab-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab-btn:hover {
+      color: #fff;
+    }
+
+    .mode-tab-btn.active {
+      background: #4f46e5;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .mdui-editor-wrapper {
       display: none;
-      margin-top: 12px;
+      flex-direction: column;
+      margin-top: 10px;
       background: #050811;
-      border: 1px solid rgba(99, 102, 241, 0.3);
+      border: 1px solid rgba(99, 102, 241, 0.35);
       border-radius: 10px;
-      padding: 14px;
+      overflow: hidden;
+    }
+
+    .mdui-editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #94a3b8;
+    }
+
+    .mdui-editor-header .editor-title {
+      color: #38bdf8;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mdui-editor-header .editor-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-editor-mini {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-editor-mini:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .mdui-editor-textarea {
+      width: 100%;
+      min-height: 200px;
+      max-height: 500px;
+      background: transparent;
+      color: #a5b4fc;
+      border: none;
+      outline: none;
+      resize: vertical;
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       line-height: 1.55;
-      color: #a5b4fc;
-      white-space: pre-wrap;
-      overflow-x: auto;
+      padding: 12px;
+      box-sizing: border-box;
+      tab-size: 2;
     }
 
-    .raw-source-pre.visible {
-      display: block;
+    .live-preview-divider {
+      display: none;
+      margin: 14px 0 10px 0;
+      border: 0;
+      border-top: 1px dashed rgba(99, 102, 241, 0.35);
+    }
+
+    .live-preview-header {
+      display: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: #818cf8;
+      margin-bottom: 8px;
+      align-items: center;
+      gap: 6px;
     }
 
     /* Composer Footer */
@@ -1321,40 +1420,164 @@ Zero P1 Incidents
       const copyMduiBtn = document.createElement('button');
       copyMduiBtn.className = 'toggle-source-btn';
       copyMduiBtn.type = 'button';
-      copyMduiBtn.textContent = '📋 Copy .mdui';
+      copyMduiBtn.textContent = '📋 Copy';
 
-      const toggleSourceBtn = document.createElement('button');
-      toggleSourceBtn.className = 'toggle-source-btn';
-      toggleSourceBtn.type = 'button';
-      toggleSourceBtn.textContent = '📄 View Raw .mdui';
+      // Mode Selector: [UI | Edit | Split]
+      const modeBar = document.createElement('div');
+      modeBar.className = 'assistant-mode-bar';
+
+      const uiBtn = document.createElement('button');
+      uiBtn.type = 'button';
+      uiBtn.className = 'mode-tab-btn active';
+      uiBtn.textContent = 'UI';
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'mode-tab-btn';
+      editBtn.textContent = 'Edit';
+
+      const splitBtn = document.createElement('button');
+      splitBtn.type = 'button';
+      splitBtn.className = 'mode-tab-btn';
+      splitBtn.textContent = 'Split';
+
+      modeBar.appendChild(uiBtn);
+      modeBar.appendChild(editBtn);
+      modeBar.appendChild(splitBtn);
 
       meta.appendChild(roleSpan);
       meta.appendChild(telemetrySpan);
       meta.appendChild(copyMduiBtn);
-      meta.appendChild(toggleSourceBtn);
+      meta.appendChild(modeBar);
 
       const surface = document.createElement('div');
       surface.className = 'assistant-surface';
 
+      // Editor Wrapper (for Edit & Split modes)
+      const editorWrapper = document.createElement('div');
+      editorWrapper.className = 'mdui-editor-wrapper';
+
+      const editorHeader = document.createElement('div');
+      editorHeader.className = 'mdui-editor-header';
+
+      const editorTitle = document.createElement('div');
+      editorTitle.className = 'editor-title';
+      editorTitle.textContent = '✎ Live .mdui Editor';
+
+      const editorActions = document.createElement('div');
+      editorActions.className = 'editor-actions';
+
+      const statsSpan = document.createElement('span');
+      statsSpan.textContent = '0 lines · 0 B';
+
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'btn-editor-mini';
+      resetBtn.textContent = 'Reset';
+
+      editorActions.appendChild(statsSpan);
+      editorActions.appendChild(resetBtn);
+      editorHeader.appendChild(editorTitle);
+      editorHeader.appendChild(editorActions);
+
+      const textarea = document.createElement('textarea');
+      textarea.className = 'mdui-editor-textarea';
+      textarea.spellcheck = false;
+      textarea.placeholder = 'Live editable .mdui content...';
+
+      editorWrapper.appendChild(editorHeader);
+      editorWrapper.appendChild(textarea);
+
+      // Split Divider & Live Preview Header (for Split mode)
+      const splitDivider = document.createElement('hr');
+      splitDivider.className = 'live-preview-divider';
+
+      const splitLabel = document.createElement('div');
+      splitLabel.className = 'live-preview-header';
+      splitLabel.innerHTML = '<span>✨</span> Live Rendered UI (Auto-Recomputing)';
+
+      // Preview Container
+      const previewWrapper = document.createElement('div');
+      previewWrapper.className = 'mdui-preview-wrapper';
+
       const mduiEl = document.createElement('a-mdui');
       mduiEl.setAttribute('theme', 'dark');
+      previewWrapper.appendChild(mduiEl);
 
-      const rawPre = document.createElement('pre');
-      rawPre.className = 'raw-source-pre';
+      surface.appendChild(editorWrapper);
+      surface.appendChild(splitDivider);
+      surface.appendChild(splitLabel);
+      surface.appendChild(previewWrapper);
+
+      row.appendChild(meta);
+      row.appendChild(surface);
+      chatStreamEl.appendChild(row);
+
+      let currentMode = 'ui';
+      let originalContent = '';
+
+      function updateEditorStats() {
+        const text = textarea.value || '';
+        const lines = text.split('\n').length;
+        const bytes = new Blob([text]).size;
+        statsSpan.textContent = `${lines} lines · ${bytes} B`;
+      }
+
+      function setMode(mode) {
+        currentMode = mode;
+        uiBtn.classList.toggle('active', mode === 'ui');
+        editBtn.classList.toggle('active', mode === 'edit');
+        splitBtn.classList.toggle('active', mode === 'split');
+
+        if (mode === 'ui') {
+          editorWrapper.style.display = 'none';
+          splitDivider.style.display = 'none';
+          splitLabel.style.display = 'none';
+          previewWrapper.style.display = 'block';
+        } else if (mode === 'edit') {
+          editorWrapper.style.display = 'flex';
+          splitDivider.style.display = 'none';
+          splitLabel.style.display = 'none';
+          previewWrapper.style.display = 'none';
+          updateEditorStats();
+        } else if (mode === 'split') {
+          editorWrapper.style.display = 'flex';
+          splitDivider.style.display = 'block';
+          splitLabel.style.display = 'flex';
+          previewWrapper.style.display = 'block';
+          updateEditorStats();
+        }
+      }
+
+      uiBtn.addEventListener('click', () => setMode('ui'));
+      editBtn.addEventListener('click', () => setMode('edit'));
+      splitBtn.addEventListener('click', () => setMode('split'));
+
+      // Live Editor Input: updates mduiEl in real time!
+      textarea.addEventListener('input', () => {
+        const text = textarea.value;
+        const t0 = performance.now();
+        mduiEl.content = text;
+        const parseMs = (performance.now() - t0).toFixed(2);
+        const lines = text.split('\n').length;
+        const bytes = new Blob([text]).size;
+        statsSpan.textContent = `${lines} lines · ${bytes} B · AST: ${parseMs}ms`;
+      });
+
+      resetBtn.addEventListener('click', () => {
+        textarea.value = originalContent;
+        mduiEl.content = originalContent;
+        updateEditorStats();
+      });
 
       copyMduiBtn.addEventListener('click', async () => {
-        const textToCopy = rawPre.textContent || mduiEl.content || '';
+        const textToCopy = textarea.value || mduiEl.content || '';
         try {
           await navigator.clipboard.writeText(textToCopy);
           const orig = copyMduiBtn.textContent;
-          copyMduiBtn.textContent = '✓ Copied .mdui!';
+          copyMduiBtn.textContent = '✓ Copied!';
           setTimeout(() => { copyMduiBtn.textContent = orig; }, 2000);
         } catch (_) {}
-      });
-
-      toggleSourceBtn.addEventListener('click', () => {
-        const isVisible = rawPre.classList.toggle('visible');
-        toggleSourceBtn.textContent = isVisible ? '🎨 Hide Raw .mdui' : '📄 View Raw .mdui';
       });
 
       // Listen for semantic / submit actions from <a-mdui> to close the Agent Loop!
@@ -1383,13 +1606,14 @@ Zero P1 Incidents
         });
       });
 
-      surface.appendChild(mduiEl);
-      surface.appendChild(rawPre);
-      row.appendChild(meta);
-      row.appendChild(surface);
-      chatStreamEl.appendChild(row);
-
-      return { row, mduiEl, rawPre, telemetrySpan };
+      return {
+        row,
+        mduiEl,
+        textarea,
+        telemetrySpan,
+        updateEditorStats,
+        setOriginal: (c) => { originalContent = c; }
+      };
     }
 
     async function sendTurn(userText, actionPayload = null) {
@@ -1407,7 +1631,8 @@ Zero P1 Incidents
           const t0 = performance.now();
           turn.mduiEl.content = partialMdui;
           const parseMs = (performance.now() - t0).toFixed(2);
-          turn.rawPre.textContent = partialMdui;
+          turn.textarea.value = partialMdui;
+          turn.updateEditorStats();
           const bytes = new Blob([partialMdui]).size;
           const tok = estimateTokens(partialMdui);
           turn.telemetrySpan.textContent = `${tok} tok · ${bytes} B · SAX + DOM: ${parseMs} ms`;
@@ -1418,7 +1643,9 @@ Zero P1 Incidents
           turn.mduiEl.content = finalMdui;
           const parseMs = (performance.now() - t0).toFixed(2);
           const totalMs = Math.round(performance.now() - startTime);
-          turn.rawPre.textContent = finalMdui;
+          turn.textarea.value = finalMdui;
+          turn.setOriginal(finalMdui);
+          turn.updateEditorStats();
           const bytes = new Blob([finalMdui]).size;
           const tok = estimateTokens(finalMdui);
           turn.telemetrySpan.textContent = `✓ ${tok} tok · ${bytes} B · Parse: ${parseMs} ms · Stream: ${totalMs} ms`;
@@ -1427,7 +1654,9 @@ Zero P1 Incidents
         onError: (err) => {
           const errMdui = `::: negativeCard\n### ⚠️ LLM Request Failed\n${err.message || String(err)}\n\nTip: Switch to **⚡ Simulated Agent (No API Key Needed)** in the top bar or verify your API key.\n:::`;
           turn.mduiEl.content = errMdui;
-          turn.rawPre.textContent = errMdui;
+          turn.textarea.value = errMdui;
+          turn.setOriginal(errMdui);
+          turn.updateEditorStats();
           turn.telemetrySpan.textContent = 'Error';
           composerSend.disabled = false;
         }
