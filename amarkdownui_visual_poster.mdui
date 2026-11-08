@@ -6,21 +6,62 @@
 @note("Standard rollout")
 @activeTheme("Default Apple HIG Card")
 @overridePlatform("📄 A-MDUI Markup")
-@syncTime("2m ago")
-@promoEnds("04:59")
+@beforePlatform("🍏 SwiftUI")
+@usagePlatform("🌐 Web")
+@syncTime(-120)
+@promoEnds(299)
+
 
 ::: hero heroHeader
 ::: flow badgeBar
-[🌐 Open UI Specification](open-url:https://github.com/anandsankarank/MD2UI/blob/main/spec/RFC.md){secondary}
+[📖 Read the Specification](open-url:https://github.com/anandsankarank/MD2UI/blob/main/spec/RFC.md){secondary}
 [🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web](action:viewPlatforms){primary}
 :::
 
-# A-MarkdownUI: The Universal UI Protocol
-A technology-agnostic UI protocol. Write one plaintext Markdown document and stream it everywhere. Native renderers inflate it into 100% native widgets on Apple, Android, and Web.
+# A-MarkdownUI: Ship Native UI by Sending Markdown
+Change a screen on iOS, Android and Web by sending one Markdown document. No app release, no WebView, and no rebuilding the same screen three times.
+:::
+
+::: card audienceSection
+## The Problem
+Teams that want to change app screens from the server, or let an AI show real UI, run into the same three walls.
+
+::: grid audienceGrid columns:3
+::: card audienceCard
+### 🔁 One screen, built three times
+*"Why are we writing this again?"*
+A promo card or signup form is built in SwiftUI, then in Jetpack Compose, then in React. Three codebases, three sets of bugs, three timelines.
+:::
+
+::: card audienceCard
+### ⏳ Every UI change needs a release
+*"Can we just change the banner?"*
+Changing the text, fields or layout of a native screen means a new build and days of App Store and Play Store review.
+:::
+
+::: card audienceCard
+### 🤖 AI can write text, not UI
+*"The model said 'tap Confirm', but there is no button."*
+LLMs already write Markdown, but plain Markdown has no inputs, buttons or state. The usual workaround is a custom JSON UI schema that every team reinvents.
+:::
+:::
+:::
+
+::: card cheatsheetSection
+### Why the Usual Fixes Fall Short
+
+| Approach | What goes wrong |
+|---|---|
+| **WebView** (HTML inside the app) | Doesn't feel native, weaker accessibility, slower to load |
+| **Custom JSON server-driven UI** | Verbose, hard for people and LLMs to write, and every company invents its own schema |
+| **Plain Markdown** | Great for text, but no forms, buttons, state or conditional content |
+| **Rebuild natively every time** | Correct, but slow and duplicated across three platforms |
+| **A-MarkdownUI** | The Markdown people and LLMs already write, plus forms, state and actions, rendered with real native widgets on every platform |
 :::
 
 ::: card protocolDiagram
-### The A-MarkdownUI (A-MDUI) Protocol Architecture
+### The Idea: One Markdown Document, Three Native Renderers
+Anyone (a server, a CMS, an AI model) writes a `.mdui` document. A small renderer library in each app turns it into real native widgets.
 
 ::: grid protoGrid columns:3
 ::: card protoBox
@@ -55,7 +96,7 @@ Platform-agnostic syntax defining rich components, two-way bindings, and layouts
 
 ::: card protoItem
 **⏱️ Real-Time Filters**
-`{{ expires | countdown }}` & `{{ sync | relativeTime }}`
+`{{ expires || countdown }}` & `{{ sync || relativeTime }}`
 :::
 
 ::: card protoItem
@@ -99,8 +140,167 @@ Each client's native renderer enforces its local design tokens, font hierarchy, 
 :::
 :::
 
+::: card showcasePanel
+## Before vs. After: The Same Promo Card
+Without A-MarkdownUI, every platform team writes and ships its own copy. With it, the card is one short document that every app renders natively.
+
+::: grid splitView columns:2
+::: card codeBox
+#### ❌ Before: One Copy per Platform
+
+??? beforePlatform
+typeOf: segmented
+options: ["🍏 SwiftUI", "🤖 Compose", "🌐 React"]
+label: Select Platform
+???
+
+::: card if: @beforePlatform == "🍏 SwiftUI"
+```swift
+struct PromoCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("🚀 Spring Launch Pass").font(.headline)
+            Text("Unlock all 24 pro modules.")
+            Text("Price: $49/year").bold()
+            Button("Claim Spring Pass") { claimPass() }
+                .buttonStyle(.borderedProminent)
+        }
+        .padding()
+        .background(.regularMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+// Changing it means an App Store release
+```
+:::
+
+::: card if: @beforePlatform == "🤖 Compose"
+```kotlin
+@Composable
+fun PromoCard(onClaim: () -> Unit) {
+    Card(shape = RoundedCornerShape(12.dp)) {
+        Column(Modifier.padding(16.dp)) {
+            Text("🚀 Spring Launch Pass",
+                style = MaterialTheme.typography.titleMedium)
+            Text("Unlock all 24 pro modules.")
+            Text("Price: $49/year", fontWeight = FontWeight.Bold)
+            Button(onClick = onClaim) { Text("Claim Spring Pass") }
+        }
+    }
+}
+// Changing it means a Play Store release
+```
+:::
+
+::: card if: @beforePlatform == "🌐 React"
+```tsx
+export function PromoCard({ onClaim }) {
+  return (
+    <div className="promo-card">
+      <h3>🚀 Spring Launch Pass</h3>
+      <p>Unlock all 24 pro modules.</p>
+      <p><strong>Price:</strong> $49/year</p>
+      <button className="btn-primary" onClick={onClaim}>
+        Claim Spring Pass
+      </button>
+    </div>
+  );
+}
+// Changing it means a web deploy
+```
+:::
+:::
+
+::: card codeBox
+#### ✅ After: One promo.mdui for All Three
+```mdui
+::: card
+### 🚀 Spring Launch Pass
+Unlock all 24 pro modules.
+**Price:** $49/year
+
+[Claim Spring Pass](action:claimPass){primary}
+:::
+// Edit this file on your server.
+// iOS, Android and Web show the change
+// on the next load. No release needed.
+```
+:::
+:::
+:::
+
 ::: card audienceSection
-## Why Cross-Platform Teams Choose the A-MarkdownUI Protocol
+## How to Use It in 3 Steps
+
+::: grid tierCards columns:3
+::: card tierCard
+STEP 1
+### Add the Renderer
+Swift Package `AMarkdownUI`, Gradle `com.amdui:amarkdownui`, or npm `@a-mdui/web`.
+:::
+
+::: card tierCard
+STEP 2
+### Drop In One View
+`MarkdownView` in SwiftUI and Jetpack Compose, or the `<a-mdui>` tag on the web.
+:::
+
+::: card tierCard style:accent
+STEP 3
+### Send Markdown, Handle Events
+Serve the `.mdui` text from your API, CMS or LLM. Your app listens for button and form events and runs its own logic.
+:::
+:::
+
+::: card codeBox
+#### 🧩 Integration Code
+
+??? usagePlatform
+typeOf: segmented
+options: ["🍏 Swift", "🤖 Kotlin", "🌐 Web"]
+label: Select Platform
+???
+
+::: card if: @usagePlatform == "🍏 Swift"
+```swift
+import AMarkdownUI
+
+// promoDoc: the .mdui text fetched from your API
+MarkdownView(markdown: promoDoc)
+    .onMarkdownActionEvent { event in
+        if case .submit(let id, let values) = event {
+            return await api.submit(form: id, payload: values)
+        }
+        return true
+    }
+```
+:::
+
+::: card if: @usagePlatform == "🤖 Kotlin"
+```kotlin
+import com.amdui.MarkdownView
+
+// promoDoc: the .mdui text fetched from your API
+MarkdownView(
+    markdown = promoDoc,
+    onAction = { action -> viewModel.handle(action) }
+)
+```
+:::
+
+::: card if: @usagePlatform == "🌐 Web"
+```js
+// In your page: <a-mdui id="promo"></a-mdui>
+const view = document.querySelector('#promo');
+view.content = await (await fetch('/ui/promo.mdui')).text();
+view.addEventListener('action', (e) => handle(e.detail));
+```
+:::
+:::
+:::
+
+::: card audienceSection
+## Who It Helps
 
 ::: grid audienceGrid columns:4
 ::: card audienceCard
@@ -159,8 +359,8 @@ label: Simulate Network Loading
 Shipped via FedEx Express Priority.
 
 - **Carrier**: FedEx Priority Overnight
-- **Status**: Out for Delivery · {{ syncTime | relativeTime }}
-- **Offer Ends**: {{ promoEnds | countdown }}
+- **Status**: Out for Delivery · {{ syncTime || relativeTime }}
+- **Offer Ends**: {{ promoEnds || countdown }}
 
 [Track Package](action:trackOrder){primary}
 :::
@@ -173,8 +373,8 @@ Shipped via FedEx Express Priority.
 Shipped via FedEx Express Priority.
 
 - **Carrier**: FedEx Priority Overnight
-- **Status**: Out for Delivery · {{ syncTime | relativeTime }}
-- **Offer Ends**: {{ promoEnds | countdown }}
+- **Status**: Out for Delivery · {{ syncTime || relativeTime }}
+- **Offer Ends**: {{ promoEnds || countdown }}
 
 [Track Package](action:trackOrder){primary}
 :::
@@ -230,7 +430,7 @@ label: Select View
 ::: card promoCard
 ### 🚀 Spring Launch Pass
 Unlock all 24 pro modules across iOS, Android, and Web.
-- **Includes**: Lifetime access to core specs & engines
+- **Includes**: All future modules and updates
 - **Price**: $49/year (Billed annually)
 
 [Claim Spring Pass](action:claimPass){primary}
@@ -287,7 +487,7 @@ MarkdownView(doc, blockStyles = mapOf(
 ::: card promoCard if: @activeTheme == "Default Apple HIG Card"
 ### 🚀 Spring Launch Pass
 Unlock all 24 pro modules across iOS, Android, and Web.
-- **Includes**: Lifetime access to core specs & engines
+- **Includes**: All future modules and updates
 - **Price**: $49/year (Billed annually)
 
 [Claim Spring Pass](action:claimPass){primary}
@@ -296,7 +496,7 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 ::: card glassCard if: @activeTheme == "Frosted Glassmorphism"
 ### 🚀 Spring Launch Pass
 Unlock all 24 pro modules across iOS, Android, and Web.
-- **Includes**: Lifetime access to core specs & engines
+- **Includes**: All future modules and updates
 - **Price**: $49/year (Billed annually)
 
 [Claim Spring Pass](action:claimPass){primary}
@@ -305,7 +505,7 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 ::: card neonCard if: @activeTheme == "Cyberpunk Brand"
 ### 🚀 Spring Launch Pass
 Unlock all 24 pro modules across iOS, Android, and Web.
-- **Includes**: Lifetime access to core specs & engines
+- **Includes**: All future modules and updates
 - **Price**: $49/year (Billed annually)
 
 [Claim Spring Pass](action:claimPass){primary}
@@ -381,11 +581,11 @@ Status: **{{ orderStatus }}** · Customer: **{{ customer }}** · Nodes: **{{ nod
 ::: card markdownRenderedPanel
 ::: flow headerRow
 ### 📄 Rendered A-MarkdownUI View (<a-mdui>)
-[{{ orderStatus | uppercase }}](action:inspectOrderStatus){primary}
+[{{ orderStatus || uppercase }}](action:inspectOrderStatus){primary}
 :::
 
-### Welcome back, {{ customer | "Guest" }}!
-Status: **{{ orderStatus | uppercase }}** · Provisioning edge nodes in real time.
+### Welcome back, {{ customer | Guest }}!
+Status: **{{ orderStatus || uppercase }}** · Provisioning edge nodes in real time.
 
 ::: grid(2)
 ::: card nodeCard
@@ -394,14 +594,14 @@ Active Nodes ({{ nodes }})
 @ \$99/mo per node
 :::
 ::: card nodeCard
-Subtotal ({{ nodes * 99 | currency }})
-## {{ nodes * 99 | currency }}
+Subtotal ({{ nodes * 99 || currency }})
+## {{ nodes * 99 || currency }}
 Billed monthly
 :::
 :::
 
 ::: card vipBanner if: @isVip
-👑 **20% Enterprise VIP Discount applied**: {{ nodes * 99 * 0.8 | currency }}/mo
+👑 **20% Enterprise VIP Discount applied**: {{ nodes * 99 * 0.8 || currency }}/mo
 :::
 
 ::: card successBanner if: @orderStatus == "completed"
@@ -425,7 +625,7 @@ Billed monthly
 @isVip(true)
 
 ### Welcome back, {{ customer }}!
-Status: {{ orderStatus || uppercase }{.bold, #38bdf8}
+Status: {{ orderStatus || uppercase }{.bold, #38bdf8}}
 Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
 
 ::: card if: @isVip
@@ -458,14 +658,14 @@ Variable key, dot path (`user.name`), or math (`+ - * / %`).
 
 ::: card interpSeg
 #### 2. Defensive Fallback
-`| "Valued Guest"`  
-Defensive fallback text rendered if the variable is absent or nil.
+`| Valued Guest`  
+Text shown if the variable is missing or empty.
 :::
 
 ::: card interpSeg
 #### 3. Format Filter
-`| currency`  
-Transforms value: `currency`, `percent`, `date`, `phone`, `mask`.
+`|| currency`  
+Use `||` to skip the fallback. Transforms the value: `currency`, `percent`, `date`, `phone`, `mask`.
 :::
 
 ::: card interpSeg
@@ -482,12 +682,12 @@ Applies font weight, color, or design tokens to the interpolated span.
 | Protocol Feature | Markup Syntax | Universal Behavior Across Renderers |
 |---|---|---|
 | **In-Document State & Binding** | `@key(val)` (e.g. `@orderStatus("pending")`) | Declares reactive state directly in markdown; consumes silently and binds to interpolations, conditionals, and forms with zero host code. |
-| **Data Interpolation** | `{{ customer \| default:"Guest" }}` | Inline variable evaluation with format filters (`currency`, `plural`, `relativeTime`, arithmetic). |
+| **Data Interpolation** | `{{ customer \| Guest }}` | Inline variable evaluation with format filters (`currency`, `percent`, `relativeTime`, arithmetic). |
 | **Reactive Conditionals** | `::: card if: @isVip` | Mounts, transitions, and unmounts views dynamically as the bound boolean/expression updates. |
 | **State Action Trigger** | `[+ Node](action:set:nodes=5)` | Directly mutates the host state dictionary on user click without network roundtrips. |
 | **Compound Skeletons** | `::: card+skeleton if:!isLoading` | Renders real content when ready, or a 120 FPS shimmering placeholder skeleton while loading. |
-| **Live Countdowns** | `{{ promoEnds \| countdown }}` | Live decrementing timer (`04:59` → `04:58`) ticked every second by client timeline schedules. |
-| **Relative Timestamps** | `{{ lastSync \| relativeTime }}` | Calculates human elapsed intervals (`just now`, `2m ago`) against the client's local system clock. |
+| **Live Countdowns** | `{{ promoEnds \|\| countdown }}` | Live decrementing timer (`04:59` → `04:58`) ticked every second by client timeline schedules. |
+| **Relative Timestamps** | `{{ lastSync \|\| relativeTime }}` | Calculates human elapsed intervals (`just now`, `2m ago`) against the client's local system clock. |
 | **Interactive Inputs** | `??? plan typeOf:picker` | Inflates native segmented pickers (iOS), radio chips (Android), or select menus (Web). |
 | **Semantic Action Triggers** | `[Submit](action:checkout){primary}` | Dispatches platform-native event payloads to the host app or LLM agent. |
 | **Adaptive Flex Layout** | `::: auto` | Elements >70% width claim full rows, while compact elements share rows dynamically. |
