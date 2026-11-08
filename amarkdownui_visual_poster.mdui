@@ -384,8 +384,6 @@ Shipped via FedEx Express Priority.
 :::
 
 ::: card overrideSection
-[👑 The Killer Advantage](action:viewCustomDecorators){secondary}
-
 ## 100% Consuming App Style Overrides
 A-MarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown, while the consuming application holds 100% control over visual presentation, branding, and design tokens.
 
@@ -516,8 +514,6 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 :::
 
 ::: card databindingSection
-[⚡ Autonomous In-Document Reactivity](action:viewReactivityPillars){secondary}
-
 ## In-Document Reactive State & Binding (`@key(val)`)
 No host code or framework-specific boilerplate needed. A-MarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using `@orderStatus("in_progress")`, `@customer("Alex")`, and `@nodes(4)`. The document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
 
@@ -645,8 +641,6 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
 :::
 
 ::: card interpPolicyBox
-[Pipeline Architecture](action:viewPipelineArchitecture){secondary}
-
 ### Data Interpolation Policy (`{{ key | fallback | format }{ style }}`)
 A-MarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
 
@@ -678,8 +672,6 @@ Applies font weight, color, or design tokens to the interpolated span.
 :::
 
 ::: card cheatsheetSection
-[⚡ Sub-Frame Native Speed](action:viewBenchmarks){secondary}
-
 ## Native Performance & Engineering ROI: Real-World Screen Benchmarks
 Because A-MarkdownUI uses a single-pass `O(N)` streaming SAX parser (`MarkdownSAXParser` → `MarkdownUIAccumulator`), pre-compiled rule/regex caches, and renders directly into **native platform widgets** (SwiftUI on iOS, Jetpack Compose on Android, and Web Components on Web — **never** a WebView wrapper), the rendering overhead compared to hand-written native code is **0.2 ms to 1.6 ms** (`< 1/10th` of a single `16.67 ms` 60Hz display frame).
 
