@@ -1305,7 +1305,7 @@ Zero P1 Incidents
             })
           });
           if (!res.ok) throw new Error(`Claude API HTTP ${res.status}: ${await res.text()}`);
-          awai t readSseStream(res.body, (dataStr) => {
+          await readSseStream(res.body, (dataStr) => {
             const parsed = JSON.parse(dataStr);
             if (parsed.type === 'content_block_delta' && parsed.delta?.text) {
               accumulated += parsed.delta.text;
@@ -1776,7 +1776,7 @@ Zero P1 Incidents
     });
 
     // System Prompt Modal
-    const promptMol = nt.getElementById('promptModal');
+    const promptModal = document.getElementById('promptModal');
     const systemPromptTextarea = document.getElementById('systemPromptTextarea');
     const promptTokenStats = document.getElementById('promptTokenStats');
 
