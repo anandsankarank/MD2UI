@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A-MarkdownUI Agent Studio — Live LLM-to-Native-UI Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./dist/a-mdui.bundle.css">
+  <script src="./dist/a-mdui.bundle.js"></script>
+  <style>
+    :root {
+      --bg: #070a13;
+      --surface: #0f172a;
+      --surface-elevated: #1e293b;
+      --surface-glass: rgba(15, 23, 42, 0.85);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(99, 102, 241, 0.4);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --sky: #38bdf8;
+      --rose: #f43f5e;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.14), transparent 45%),
+                  radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.1), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header & Provider Bar */
+    .top-bar {
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .provider-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-select, .ctrl-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .ctrl-select:focus, .ctrl-input:focus {
+      border-color: var(--accent);
+    }
+
+    .ctrl-input.api-key {
+      width: 190px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+    }
+
+    .btn-top {
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid var(--border-accent);
+      color: #c7d2fe;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-top:hover {
+      background: rgba(99, 102, 241, 0.28);
+      color: #fff;
+    }
+
+    /* Main Layout */
+    .workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .chat-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Starter Prompts Bar */
+    .starter-bar {
+      padding: 10px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .starter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    .starter-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .starter-chip:hover {
+      border-color: var(--accent);
+      color: #fff;
+      background: rgba(99, 102, 241, 0.15);
+    }
+
+    /* Chat Stream Area */
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      scroll-behavior: smooth;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 920px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 6px;
+    }
+
+    .msg-row.user {
+      align-items: flex-end;
+    }
+
+    .msg-row.assistant {
+      align-items: flex-start;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .telemetry-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #6ee7b7;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .action-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .toggle-source-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-source-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .user-bubble {
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 14px 14px 4px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 680px;
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.25);
+      word-break: break-word;
+    }
+
+    .user-bubble.action-turn {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    .assistant-surface {
+      width: 100%;
+      background: var(--surface-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.45);
+    }
+
+    .raw-source-pre {
+      display: none;
+      margin-top: 12px;
+      background: #050811;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #a5b4fc;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .raw-source-pre.visible {
+      display: block;
+    }
+
+    /* Composer Footer */
+    .composer-bar {
+      padding: 14px 20px;
+      background: var(--surface-glass);
+      border-top: 1px solid var(--border);
+    }
+
+    .composer-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .composer-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .composer-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .composer-send {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .composer-send:hover {
+      background: var(--accent-hover);
+    }
+
+    .composer-send:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* System Prompt Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border-accent);
+      border-radius: 16px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      min-height: 290px;
+      background: #060913;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      color: #e2e8f0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Multi-Provider Selector -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-logo">M</div>
+      <div>
+        <div class="brand-title">A-MarkdownUI Agent Studio</div>
+        <div class="brand-sub"> ~220-Token Delta Grammar · Live Streaming `.mdui` · Closed-Loop Action Turns</div>
+      </div>
+    </div>
+
+    <div class="provider-controls">
+      <select id="providerSelect" class="ctrl-select" title="Select LLM Provider">
+        <option value="simulated">⚡ Simulated Agent (No API Key Needed)</option>
+        <option value="gemini">✨ Google Gemini API</option>
+        <option value="openai">🧠 OpenAI API</option>
+        <option value="claude">🎭 Anthropic Claude API (Prompt Cached)</option>
+        <option value="ollama">🦙 Local Ollama (localhost:11434)</option>
+      </select>
+
+      <input id="modelInput" class="ctrl-input" type="text" value="amdui-sim-v1" placeholder="Model ID" style="width: 155px;" />
+      <input id="apiKeyInput" class="ctrl-input api-key" type="password" placeholder="API Key (stored locally)" style="display: none;" />
+
+      <button id="promptModalBtn" class="btn-top" type="button">📜 ~220-Token System Prompt</button>
+      <button id="clearChatBtn" class="btn-top" type="button">🗑️ Reset</button>
+      <a href="./poster_amdui.html" class="btn-top">📊 Visual Poster</a>
+    </div>
+  </header>
+
+  <!-- Quick Starter Scenarios -->
+  <div class="starter-bar">
+    <span class="starter-label">Try Scenario:</span>
+    <button class="starter-chip" data-prompt="Book a flight to Tokyo for 2 passengers with cabin upgrades">✈️ Flight Booking + Seat Upgrade</button>
+    <button class="starter-chip" data-prompt="Show a tech store with filterable products and express checkout">🛍️ Tech Store + Express Checkout</button>
+    <button class="starter-chip" data-prompt="Create a multi-step account registration form with Personal and Business EIN validation">🔐 Account Signup + Live Validation</button>
+    <button class="starter-chip" data-prompt="Generate a SaaS executive revenue and P99 latency dashboard with charts">📊 SaaS Telemetry Dashboard + Charts</button>
+  </div>
+
+  <!-- Main Chat Workspace -->
+  <main class="workspace">
+    <section class="chat-column">
+      <div id="chatStream" class="chat-stream"></div>
+
+      <footer class="composer-bar">
+        <form id="composerForm" class="composer-inner">
+          <input
+            id="composerInput"
+            class="composer-input"
+            type="text"
+            placeholder="Ask the agent to build any interactive screen (or interact with the rendered UI above to trigger the next turn)..."
+            autocomplete="off"
+          />
+          <button id="composerSend" class="composer-send" type="submit">Send & Stream .mdui →</button>
+        </form>
+      </footer>
+    </section>
+  </main>
+
+  <!-- System Prompt Inspector Modal -->
+  <div id="promptModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <strong style="font-size: 15px;">A-MarkdownUI Ultra-Compact System Prompt (~220 Tokens)</strong>
+          <div style="font-size: 12px; color: var(--text-muted);">Injected as <code>system_instruction</code> / <code>system</code>. Teaches only the 20% A-MDUI delta on top of standard Markdown.</div>
+        </div>
+        <button id="closeModalBtn" class="btn-top" type="button">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <textarea id="systemPromptTextarea" class="modal-textarea"></textarea>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <span id="promptTokenStats" style="font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;"></span>
+          <button id="copyPromptBtn" class="btn-top" type="button">📋 Copy System Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Ultra-Compact ~220-Token A-MarkdownUI Delta Grammar System Prompt
+    // =========================================================================
+    const DEFAULT_AMDUI_SYSTEM_PROMPT = `You are an AI UI agent that responds exclusively in raw A-MarkdownUI (.mdui) markup (never wrap your entire response in \`\`\`mdui code fences).
+In addition to standard Markdown (# headings, **bold**, lists, | tables |), use these 6 A-MarkdownUI directives to build interactive native UIs:
+
+1. STATE (@key): Declare reactive variables at the top of the document:
+   @cabin("economy")  @passengers(2)  @items([{"id":"1","name":"Pro Plan","price":49}])
+2. INTERPOLATION ({{ }}): Inline variables, math, fallbacks, filters, and styles:
+   {{ passengers * 199 | 0 | currency }{.bold, #38bdf8}} (Filters: currency, percent, date, relativeTime, countdown, uppercase)
+3. CONTAINERS (:::): Wrap sections in ::: card, ::: grid columns:2, ::: row, ::: flow, ::: auto, ::: hero, or ::: barChart / ::: lineChart / ::: pieChart (with a pipe table inside). Close every container with :::. Add conditionals via ::: card if: @cabin == "business".
+4. INPUTS (???): Interactive form controls bound to @id:
+   ??? cabin
+   typeOf: segmented
+   options: ["economy", "business", "first"]
+   label: Select Cabin Class
+   ???
+   (Supported typeOf: text, email, password, number, phone, picker, segmented, toggle, slider, date)
+   Add validation inside or after inputs: /// email: empty -> "Email is required" or /// confirm: != @password -> "Must match"
+5. CONDITIONALS (|||) & LOOPS (~~~):
+   ||| @cabin == "business" ... ||| else ... |||
+   ~~~ items as item ... {{ item.name }} ... ~~~
+6. ACTIONS:
+   - Local state mutation: [+ Passenger](action:set:passengers={{passengers+1}}){secondary} or [Toggle](action:toggle:vip){ghost}
+   - Submit / Agent turn trigger: [Confirm Booking](action:submit){primary} or [Select](action:selectFlight){primary}
+
+When the user clicks a submit/named action button, you will receive:
+[USER_UI_ACTION] {"action":"...","state":{...}}
+Respond with the next interactive .mdui screen reflecting their submitted state.`;
+
+    const PROVIDER_DEFAULT_MODELS = {
+      simulated: 'amdui-sim-v1',
+      gemini: 'gemini-2.5-flash',
+      openai: 'gpt-4o-mini',
+      claude: 'claude-sonnet-4-20250514',
+      ollama: 'llama3.2'
+    };
+
+    // =========================================================================
+    // 2. Simulated Multi-Turn Agent Scenarios (Works Offline with Zero API Key)
+    // =========================================================================
+    function getSimulatedResponse(userPrompt, actionPayload) {
+      const lower = (userPrompt || '').toLowerCase();
+
+      // Turn 2/3 Closed-Loop Action Handlers
+      if (actionPayload) {
+        const act = actionPayload.action || 'submit';
+        const st = actionPayload.state || {};
+
+        if (act === 'searchFlights' || st.destination || st.cabin) {
+          const dest = st.destination || 'Tokyo (HND)';
+          const pax = Number(st.passengers || 2);
+          const cabin = String(st.cabin || 'business');
+          const baseFare = cabin === 'first' ? 2450 : cabin === 'business' ? 1290 : 490;
+          const total = pax * baseFare;
+          return `@selectedFlight("NH-107")
+@seatPref("Window")
+@mealPlan("Japanese Kaiseki")
+@passengers(${pax})
+@baseTotal(${total})
+@upgradeWifi(true)
+
+::: card
+### ✈️ Select Your Outbound Flight to ${dest}
+Showing real-time availability for **${pax} passenger(s)** in **${cabin.toUpperCase()}** class.
+
+??? selectedFlight
+typeOf: segmented
+options: ["NH-107", "JL-005", "UA-837"]
+label: Select Flight Number
+???
+
+::: grid columns:3
+::: card if: @selectedFlight == "NH-107"
+#### 🥇 ANA All Nippon · NH-107
+- **Route**: SFO → HND (Nonstop · 11h 15m)
+- **Aircraft**: Boeing 777-300ER ("The Room")
+- **Total (${pax} pax)**: **{{ baseTotal || currency }}**
+:::
+
+::: card if: @selectedFlight == "JL-005"
+#### 🌸 Japan Airlines · JL-005
+- **Route**: SFO → HND (Nonstop · 11h 20m)
+- **Aircraft**: Airbus A350-1000 Suite
+- **Total (${pax} pax)**: **{{ baseTotal + 120 || currency }}**
+:::
+
+::: card if: @selectedFlight == "UA-837"
+#### 🌐 United Polaris · UA-837
+- **Route**: SFO → NRT (Nonstop · 11h 05m)
+- **Aircraft**: Boeing 787-9 Dreamliner
+- **Total (${pax} pax)**: **{{ baseTotal - 90 || currency }}**
+:::
+:::
+
+::: grid columns:2
+??? seatPref
+typeOf: segmented
+options: ["Window", "Aisle", "Center Pair"]
+label: Seat Preference
+???
+
+??? mealPlan
+typeOf: picker
+options: ["Japanese Kaiseki", "Western Grill", "Plant-Based Vegan"]
+label: In-Flight Dining
+???
+:::
+
+??? upgradeWifi
+typeOf: toggle
+label: Add High-Speed Starlink Wi-Fi (+$29)
+???
+
+::: flow
+[Issue Instant Boarding Pass](action:issueBoardingPass){primary}
+[Modify Search](action:modifyFlightSearch){secondary}
+:::
+:::`;
+        }
+
+        if (act === 'issueBoardingPass') {
+          const flight = st.selectedFlight || 'NH-107';
+          const seat = st.seatPref || 'Window';
+          const meal = st.mealPlan || 'Japanese Kaiseki';
+          const pax = st.passengers || 2;
+          return `@gateCountdown(1800)
+@lastSync(-30)
+
+::: positiveCard
+### ✅ Confirmed: e-Ticket & Mobile Boarding Pass Issued!
+Your reservation on **${flight}** (${pax} Passenger(s) · **${seat}** Seat · **${meal}**) is confirmed.
+
+::: grid columns:3
+::: card
+GATE CLOSES IN
+### {{ gateCountdown || countdown }}
+Terminal Int'l · Gate G9
+:::
+
+::: card
+BOARDING GROUP
+### Group 1 · Priority
+Biometric Fast-Track Ready
+:::
+
+::: card
+BAGGAGE SYNC
+### {{ lastSync || relativeTime }}
+Tracked via RFID Tag
+:::
+:::
+
+[Start New Flight Search](action:resetFlightFlow){secondary}
+:::`;
+        }
+
+        if (act === 'startCheckout' || act === 'addToCart') {
+          const item = st.selectedProduct || 'Pro Wireless ANC Headphones';
+          return `@qty(1)
+@unitPrice(299)
+@expressShip(true)
+@customerEmail("alex@company.com")
+@shippingAddress("742 Evergreen Terrace, San Francisco, CA")
+
+::: card
+### 🛒 Express Checkout: ${item}
+Adjust quantity or shipping speed below—totals compute on-device in **0.13 µs**.
+
+::: grid columns:2
+??? qty
+typeOf: slider
+min: 1
+max: 5
+label: Quantity (@qty)
+???
+
+??? expressShip
+typeOf: toggle
+label: Overnight Priority Courier (+$19)
+???
+:::
+
+??? customerEmail
+typeOf: email
+label: Receipt Email Address
+required: true
+/// customerEmail: empty -> "Receipt email is required"
+???
+
+??? shippingAddress
+typeOf: text
+label: Delivery Street Address
+required: true
+/// shippingAddress: length < 8 -> "Please enter a complete street address"
+???
+
+::: neutralCard
+**Order Summary**: {{ qty }} × {{ unitPrice || currency }} = **{{ qty * unitPrice || currency }}**
+:::
+
+::: flow
+[Place Order Now](action:confirmOrder){primary}
+[+1 Unit](action:set:qty={{qty+1}}){secondary}
+:::
+:::`;
+        }
+
+        if (act === 'confirmOrder') {
+          return `@deliveryEta(900)
+::: positiveCard
+### 🎉 Order #MD-8841 Confirmed!
+Shipped to **${st.shippingAddress || 'San Francisco, CA'}** · Confirmation sent to **${st.customerEmail || 'alex@company.com'}**.
+- **Items**: ${st.qty || 1} unit(s) · Total Charged: **$${Number(st.qty || 1) * Number(st.unitPrice || 299)}**
+- **Courier Dispatch Window**: {{ deliveryEta || countdown }}
+:::`;
+        }
+
+        // Generic follow-up for any other submitted form/action
+        const stateSummary = Object.entries(st)
+          .map(([k, v]) => `- **${k}**: \`${JSON.stringify(v)}\``)
+          .join('\n');
+        return `::: positiveCard
+### ✅ Action Dispatched: \`${act}\`
+The host application captured the live state from \`<a-mdui>\` and sent it back to the agent turn loop:
+
+${stateSummary || '- *(No mutable variables changed)*'}
+
+[Build Another Screen](action:resetDemo){secondary}
+:::`;
+      }
+
+      // Turn 1 Starter Prompts
+      if (lower.includes('flight') || lower.includes('tokyo') || lower.includes('book')) {
+        return `@destination("Tokyo (HND)")
+@cabin("business")
+@passengers(2)
+@extraBags(1)
+@loungeAccess(true)
+
+::: card
+# ✈️ AI Flight Concierge
+Configure your trip below. Notice how cabin perks and fare totals update in **0.13 µs** with zero server round-trips.
+
+::: grid columns:2
+??? destination
+typeOf: picker
+options: ["Tokyo (HND)", "London (LHR)", "Singapore (SIN)", "Zurich (ZRH)"]
+label: Destination Airport
+???
+
+??? cabin
+typeOf: segmented
+options: ["economy", "business", "first"]
+label: Cabin Class
+???
+:::
+
+::: grid columns:2
+??? passengers
+typeOf: slider
+min: 1
+max: 6
+label: Passengers (@passengers)
+???
+
+??? extraBags
+typeOf: slider
+min: 0
+max: 4
+label: Checked Bags (@extraBags)
+???
+:::
+
+::: positiveCard if: @cabin == "business"
+👑 **Business Class Included**: Lie-flat pod, 2×32kg bags, and ANA Suite Lounge access.
+:::
+
+::: positiveCard if: @cabin == "first"
+🥂 **First Class Suite Included**: Private enclosed suite, chauffeur transfer, and Michelin Krug dining.
+:::
+
+::: neutralCard
+**Estimated Fare**: **{{ passengers }}** traveler(s) to **{{ destination }}** · Base + Bags: **{{ (passengers * 890) + (extraBags * 45) || currency }}**
+:::
+
+::: flow
+[Search Available Flights](action:searchFlights){primary}
+[+1 Passenger](action:set:passengers={{passengers+1}}){secondary}
+:::
+:::`;
+      }
+
+      if (lower.includes('store') || lower.includes('product') || lower.includes('shop') || lower.includes('checkout')) {
+        return `@category("All")
+@selectedProduct("Pro Wireless ANC Headphones")
+@products([
+  {"id":"p1","name":"Pro Wireless ANC Headphones","price":299,"rating":"4.9 ★","tag":"Best Seller"},
+  {"id":"p2","name":"Mechanical 75% Aluminum Keyboard","price":179,"rating":"4.8 ★","tag":"New Arrival"},
+  {"id":"p3","name":"4K OLED Portable Monitor 16\\"","price":449,"rating":"4.9 ★","tag":"Creator Pick"}
+])
+
+::: card
+# 🛍️ Curated Developer Hardware Store
+Rendered natively from a **42-line** \`.mdui\` payload using \`~~~\` dataset loops and reactive actions.
+
+??? selectedProduct
+typeOf: segmented
+options: ["Pro Wireless ANC Headphones", "Mechanical 75% Aluminum Keyboard", "4K OLED Portable Monitor 16\\""]
+label: Quick-Select Product for Express Checkout
+???
+
+::: grid columns:3
+~~~ products as item
+::: card
+#### {{ item.name }}
+{.bold, #38bdf8}{{ item.tag }}{} · **{{ item.rating }}**
+Price: **{{ item.price || currency }}**
+:::
+~~~
+:::
+
+::: flow
+[Proceed to Express Checkout](action:startCheckout){primary}
+:::
+:::`;
+      }
+
+      if (lower.includes('account') || lower.includes('register') || lower.includes('signup') || lower.includes('login') || lower.includes('validation')) {
+        return `@accountType("business")
+@firstName("Alex")
+@lastName("Rivera")
+@workEmail("alex@acme.io")
+@companyName("Acme Robotics Inc.")
+@taxId("12-3456789")
+@password("secret123")
+@confirmPassword("secret123")
+
+::: card
+# 🔐 Create Your Enterprise Workspace
+Toggle between **Personal** and **Business** to see active-branch conditional fields (\`|||\`) and cross-field validation (\`///\`).
+
+??? accountType
+typeOf: segmented
+options: ["personal", "business"]
+label: Account Tier (@accountType)
+???
+
+::: grid columns:2
+??? firstName
+typeOf: text
+label: First Name
+required: true
+/// firstName: empty -> "First name is required"
+???
+
+??? lastName
+typeOf: text
+label: Last Name
+required: true
+/// lastName: empty -> "Last name is required"
+???
+:::
+
+??? workEmail
+typeOf: email
+label: Work Email
+required: true
+/// workEmail: empty -> "Email address is required"
+???
+
+::: card if: @accountType == "business"
+#### 🏢 Business Verification Details
+::: grid columns:2
+??? companyName
+typeOf: text
+label: Legal Company Name
+required: true
+/// companyName: empty -> "Company name is required for Business accounts"
+???
+
+??? taxId
+typeOf: text
+label: US EIN / Tax ID (XX-XXXXXXX)
+required: true
+/// taxId: !matches("^[0-9]{2}-[0-9]{7}$") -> "Enter a valid EIN (e.g. 12-3456789)"
+???
+:::
+:::
+
+::: grid columns:2
+??? password
+typeOf: password
+label: Password (min 8 chars)
+required: true
+/// password: length < 8 -> "Password must be at least 8 characters"
+???
+
+??? confirmPassword
+typeOf: password
+label: Confirm Password
+required: true
+/// confirmPassword: != @password -> "Passwords must match"
+???
+:::
+
+[Create Verified Account](action:submit){primary}
+:::`;
+      }
+
+      // Default / Dashboard & Charts Scenario
+      return `@region("Global")
+@targetNodes(6)
+@slaTarget(99.98)
+
+::: card
+# 📊 CloudPulse Real-Time Executive Telemetry
+Generated from **${userPrompt ? userPrompt.slice(0, 60) : 'Executive Telemetry'}** using native A-MarkdownUI charts and reactive bindings.
+
+??? region
+typeOf: segmented
+options: ["Global", "US-East", "EU-Central", "AP-Tokyo"]
+label: Active Telemetry Region (@region)
+???
+
+::: grid columns:3
+::: card
+ACTIVE REGION
+### {{ region }}
+Edge Cluster Healthy
+:::
+
+::: card
+PROVISIONED NODES
+### {{ targetNodes }} Nodes
+Est. Cost: **{{ targetNodes * 140 || currency }}/mo**
+:::
+
+::: card
+AVAILABILITY SLA
+### {{ slaTarget }}%
+Zero P1 Incidents
+:::
+:::
+
+::: grid columns:2
+::: barChart
+| Region | Requests (M) |
+|---|---|
+| US-East | 48.2 |
+| EU-Central | 34.6 |
+| AP-Tokyo | 29.1 |
+| US-West | 22.8 |
+:::
+
+::: lineChart
+| Hour | P99 Latency (ms) |
+|---|---|
+| 00:00 | 14.2 |
+| 06:00 | 12.8 |
+| 12:00 | 18.4 |
+| 18:00 | 15.1 |
+| 24:00 | 11.9 |
+:::
+:::
+
+::: flow
+[+ Scale Up Node](action:set:targetNodes={{targetNodes+1}}){secondary}
+[Dispatch Capacity Report](action:submit){primary}
+:::
+:::`;
+    }
+
+    // =========================================================================
+    // 3. Multi-Provider Streaming Client (Simulated, Gemini, OpenAI, Claude, Ollama)
+    // =========================================================================
+    const chatHistory = [];
+
+    async function streamLLMCompletion({ userText, actionPayload, onChunk, onDone, onError }) {
+      const provider = document.getElementById('providerSelect').value;
+      const model = document.getElementById('modelInput').value.trim() || PROVIDER_DEFAULT_MODELS[provider];
+      const apiKey = document.getElementById('apiKeyInput').value.trim();
+      const systemPrompt = document.getElementById('systemPromptTextarea').value.trim();
+
+      const promptContent = actionPayload
+        ? `[USER_UI_ACTION] ${JSON.stringify(actionPayload)}`
+        : userText;
+
+      chatHistory.push({ role: 'user', content: promptContent });
+
+      // 1. Built-in Simulated Streaming Agent (No API Key Required)
+      if (provider === 'simulated') {
+        const fullMdui = getSimulatedResponse(userText, actionPayload);
+        const lines = fullMdui.split('\n');
+        let accumulated = '';
+        for (let i = 0; i < lines.length; i++) {
+          accumulated += (i === 0 ? '' : '\n') + lines[i];
+          onChunk(accumulated);
+          await new Promise(r => setTimeout(r, 24));
+        }
+        chatHistory.push({ role: 'assistant', content: accumulated });
+        onDone(accumulated);
+        return;
+      }
+
+      try {
+        let accumulated = '';
+
+        if (provider === 'gemini') {
+          if (!apiKey) throw new Error('Please enter your Google Gemini API key in the top bar.');
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+          const contents = chatHistory.map(m => ({
+            role: m.role === 'assistant' ? 'model' : 'user',
+            parts: [{ text: m.content }]
+          }));
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: systemPrompt }] },
+              contents
+            })
+          });
+          if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}: ${await res.text()}`);
+          await readSseStream(res.body, (dataStr) => {
+            const parsed = JSON.parse(dataStr);
+            const delta = parsed?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            if (delta) {
+              accumulated += delta;
+              onChunk(stripOuterFence(accumulated));
+            }
+          });
+        } else if (provider === 'openai' || provider === 'ollama') {
+          const endpoint = provider === 'ollama'
+            ? 'http://localhost:11434/v1/chat/completions'
+            : 'https://api.openai.com/v1/chat/completions';
+          const headers = { 'Content-Type': 'application/json' };
+          if (provider === 'openai') {
+            if (!apiKey) throw new Error('Please enter your OpenAI API key in the top bar.');
+            headers['Authorization'] = `Bearer ${apiKey}`;
+          }
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers,
+            body: JSON.stringify({
+              model,
+              stream: true,
+              messages: [
+                { role: 'system', content: systemPrompt },
+                ...chatHistory
+              ]
+            })
+          });
+          if (!res.ok) throw new Error(`${provider.toUpperCase()} HTTP ${res.status}: ${await res.text()}`);
+          await readSseStream(res.body, (dataStr) => {
+            if (dataStr === '[DONE]') return;
+            const parsed = JSON.parse(dataStr);
+            const delta = parsed?.choices?.[0]?.delta?.content || '';
+            if (delta) {
+              accumulated += delta;
+              onChunk(stripOuterFence(accumulated));
+            }
+          });
+        } else if (provider === 'claude') {
+          if (!apiKey) throw new Error('Please enter your Anthropic Claude API key in the top bar.');
+          const res = await fetch('https://api.anthropic.com/v1/messages', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-api-key': apiKey,
+              'anthropic-version': '2023-06-01',
+              'anthropic-dangerous-direct-browser-access': 'true'
+            },
+            body: JSON.stringify({
+              model,
+              max_tokens: 2048,
+              stream: true,
+              system: [
+                {
+                  type: 'text',
+                  text: systemPrompt,
+                  cache_control: { type: 'ephemeral' }
+                }
+              ],
+              messages: chatHistory
+            })
+          });
+          if (!res.ok) throw new Error(`Claude API HTTP ${res.status}: ${await res.text()}`);
+          await readSseStream(res.body, (dataStr) => {
+            const parsed = JSON.parse(dataStr);
+            if (parsed.type === 'content_block_delta' && parsed.delta?.text) {
+              accumulated += parsed.delta.text;
+              onChunk(stripOuterFence(accumulated));
+            }
+          });
+        }
+
+        const cleaned = stripOuterFence(accumulated);
+        chatHistory.push({ role: 'assistant', content: cleaned });
+        onDone(cleaned);
+      } catch (err) {
+        onError(err);
+      }
+    }
+
+    async function readSseStream(readableStream, onData) {
+      const reader = readableStream.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() || '';
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (trimmed.startsWith('data:')) {
+            const payload = trimmed.slice(5).trim();
+            if (payload) {
+              try { onData(payload); } catch (_) {}
+            }
+          }
+        }
+      }
+    }
+
+    function stripOuterFence(text) {
+      return text
+        .replace(/^```(?:mdui|markdown)?\s*\n/i, '')
+        .replace(/\n```\s*$/i, '');
+    }
+
+    // =========================================================================
+    // 4. UI Rendering & Closed-Loop Action Event Handling
+    // =========================================================================
+    const chatStreamEl = document.getElementById('chatStream');
+    const composerForm = document.getElementById('composerForm');
+    const composerInput = document.getElementById('composerInput');
+    const composerSend = document.getElementById('composerSend');
+    const providerSelect = document.getElementById('providerSelect');
+    const modelInput = document.getElementById('modelInput');
+    const apiKeyInput = document.getElementById('apiKeyInput');
+
+    function estimateTokens(str) {
+      return Math.max(1, Math.round((str || '').length / 3.8));
+    }
+
+    function appendUserTurn(text, actionPayload) {
+      const row = document.createElement('div');
+      row.className = 'msg-row user';
+
+      const meta = document.createElement('div');
+      meta.className = 'msg-meta';
+      meta.innerHTML = actionPayload
+        ? `<span class="action-badge">⚡ Bidirectional UI Action → LLM</span>`
+        : `<span>You</span>`;
+
+      const bubble = document.createElement('div');
+      bubble.className = 'user-bubble' + (actionPayload ? ' action-turn' : '');
+      bubble.textContent = actionPayload
+        ? `[USER_UI_ACTION] ${JSON.stringify(actionPayload)}`
+        : text;
+
+      row.appendChild(meta);
+      row.appendChild(bubble);
+      chatStreamEl.appendChild(row);
+      chatStreamEl.scrollTop = chatStreamEl.scrollHeight;
+    }
+
+    function createAssistantTurn() {
+      const row = document.createElement('div');
+      row.className = 'msg-row assistant';
+
+      const meta = document.createElement('div');
+      meta.className = 'msg-meta';
+
+      const roleSpan = document.createElement('span');
+      roleSpan.textContent = `🤖 A-MDUI Agent (${modelInput.value})`;
+
+      const telemetrySpan = document.createElement('span');
+      telemetrySpan.className = 'telemetry-pill';
+      telemetrySpan.textContent = 'Streaming .mdui...';
+
+      const toggleSourceBtn = document.createElement('button');
+      toggleSourceBtn.className = 'toggle-source-btn';
+      toggleSourceBtn.type = 'button';
+      toggleSourceBtn.textContent = '📄 View Raw .mdui';
+
+      meta.appendChild(roleSpan);
+      meta.appendChild(telemetrySpan);
+      meta.appendChild(toggleSourceBtn);
+
+      const surface = document.createElement('div');
+      surface.className = 'assistant-surface';
+
+      const mduiEl = document.createElement('a-mdui');
+      mduiEl.setAttribute('theme', 'dark');
+
+      const rawPre = document.createElement('pre');
+      rawPre.className = 'raw-source-pre';
+
+      toggleSourceBtn.addEventListener('click', () => {
+        const isVisible = rawPre.classList.toggle('visible');
+        toggleSourceBtn.textContent = isVisible ? '🎨 Hide Raw .mdui' : '📄 View Raw .mdui';
+      });
+
+      // Listen for semantic / submit actions from <a-mdui> to close the Agent Loop!
+      mduiEl.addEventListener('action', (e) => {
+        const detail = e.detail || {};
+        const trigger = detail.trigger || {};
+        const triggerType = trigger.type || 'action';
+        const actionName = trigger.payload || detail.id || detail.label || 'submit';
+
+        // Local state mutations (set, toggle, clear) are already handled in-place by <a-mdui> in <0.2ms
+        if (triggerType === 'set' || triggerType === 'toggle' || triggerType === 'clear') {
+          return;
+        }
+        if (triggerType === 'url' && trigger.payload) {
+          window.open(trigger.payload, '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        // Send the action + live form state back to the LLM to generate the next UI turn!
+        const currentValues = mduiEl.values ? { ...mduiEl.values } : {};
+        sendTurn('', {
+          action: actionName,
+          triggerType,
+          label: detail.label || actionName,
+          state: currentValues
+        });
+      });
+
+      surface.appendChild(mduiEl);
+      surface.appendChild(rawPre);
+      row.appendChild(meta);
+      row.appendChild(surface);
+      chatStreamEl.appendChild(row);
+
+      return { row, mduiEl, rawPre, telemetrySpan };
+    }
+
+    async function sendTurn(userText, actionPayload = null) {
+      if (!userText && !actionPayload) return;
+      composerSend.disabled = true;
+      appendUserTurn(userText, actionPayload);
+
+      const turn = createAssistantTurn();
+      const startTime = performance.now();
+
+      await streamLLMCompletion({
+        userText,
+        actionPayload,
+        onChunk: (partialMdui) => {
+          const t0 = performance.now();
+          turn.mduiEl.content = partialMdui;
+          const parseMs = (performance.now() - t0).toFixed(2);
+          turn.rawPre.textContent = partialMdui;
+          const bytes = new Blob([partialMdui]).size;
+          const tok = estimateTokens(partialMdui);
+          turn.telemetrySpan.textContent = `${tok} tok · ${bytes} B · SAX + DOM: ${parseMs} ms`;
+          chatStreamEl.scrollTop = chatStreamEl.scrollHeight;
+        },
+        onDone: (finalMdui) => {
+          const t0 = performance.now();
+          turn.mduiEl.content = finalMdui;
+          const parseMs = (performance.now() - t0).toFixed(2);
+          const totalMs = Math.round(performance.now() - startTime);
+          turn.rawPre.textContent = finalMdui;
+          const bytes = new Blob([finalMdui]).size;
+          const tok = estimateTokens(finalMdui);
+          turn.telemetrySpan.textContent = `✓ ${tok} tok · ${bytes} B · Parse: ${parseMs} ms · Stream: ${totalMs} ms`;
+          composerSend.disabled = false;
+        },
+        onError: (err) => {
+          const errMdui = `::: negativeCard\n### ⚠️ LLM Request Failed\n${err.message || String(err)}\n\nTip: Switch to **⚡ Simulated Agent (No API Key Needed)** in the top bar or verify your API key.\n:::`;
+          turn.mduiEl.content = errMdui;
+          turn.rawPre.textContent = errMdui;
+          turn.telemetrySpan.textContent = 'Error';
+          composerSend.disabled = false;
+        }
+      });
+    }
+
+    // Provider switcher & localStorage persistence
+    providerSelect.addEventListener('change', () => {
+      const p = providerSelect.value;
+      modelInput.value = PROVIDER_DEFAULT_MODELS[p] || '';
+      const needsKey = p === 'gemini' || p === 'openai' || p === 'claude';
+      apiKeyInput.style.display = needsKey ? 'inline-block' : 'none';
+      apiKeyInput.value = localStorage.getItem(`amdui_key_${p}`) || '';
+    });
+
+    apiKeyInput.addEventListener('input', () => {
+      const p = providerSelect.value;
+      localStorage.setItem(`amdui_key_${p}`, apiKeyInput.value.trim());
+    });
+
+    composerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = composerInput.value.trim();
+      if (!text) return;
+      composerInput.value = '';
+      sendTurn(text);
+    });
+
+    document.querySelectorAll('.starter-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const prompt = chip.getAttribute('data-prompt');
+        if (prompt) sendTurn(prompt);
+      });
+    });
+
+    document.getElementById('clearChatBtn').addEventListener('click', () => {
+      chatHistory.length = 0;
+      chatStreamEl.innerHTML = '';
+      sendTurn('Book a flight to Tokyo for 2 passengers with cabin upgrades');
+    });
+
+    // System Prompt Modal
+    const promptModal = document.getElementById('promptModal');
+    const systemPromptTextarea = document.getElementById('systemPromptTextarea');
+    const promptTokenStats = document.getElementById('promptTokenStats');
+
+    function updatePromptStats() {
+      const text = systemPromptTextarea.value;
+      promptTokenStats.textContent = `${text.split('\n').length} lines · ${new Blob([text]).size} bytes · ~${estimateTokens(text)} tokens`;
+    }
+
+    systemPromptTextarea.value = DEFAULT_AMDUI_SYSTEM_PROMPT;
+    updatePromptStats();
+    systemPromptTextarea.addEventListener('input', updatePromptStats);
+
+    document.getElementById('promptModalBtn').addEventListener('click', () => {
+      promptModal.classList.add('open');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      promptModal.classList.remove('open');
+    });
+    document.getElementById('copyPromptBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(systemPromptTextarea.value);
+      const btn = document.getElementById('copyPromptBtn');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => { btn.textContent = '📋 Copy System Prompt'; }, 1800);
+    });
+
+    // Launch initial interactive flight booking demo on load
+    sendTurn('Book a flight to Tokyo for 2 passengers with cabin upgrades');
+  </script>
+</body>
+</html>

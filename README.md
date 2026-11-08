@@ -3,6 +3,7 @@
 Cross-platform specification, compiler tooling, and client component libraries for **A-MarkdownUI** (short form: **a-mdui**), a reactive server-driven Markdown UI dialect.
 
 [![Live A-MarkdownUI Interactive Poster](https://img.shields.io/badge/A--MarkdownUI-Live_Interactive_Runner-6366f1?style=for-the-badge&logo=markdown)](https://anandsankarank.github.io/MD2UI/poster_amdui.html)
+[![Live AI Agent Studio](https://img.shields.io/badge/AI_Agent_Studio-Live_LLM_Chat-10b981?style=for-the-badge&logo=sparkles)](https://anandsankarank.github.io/MD2UI/chat_amdui.html)
 
 ---
 
@@ -10,6 +11,8 @@ Cross-platform specification, compiler tooling, and client component libraries f
 
 - [**Formal Specification (RFC.md)**](spec/RFC.md) &mdash; AST schema, parser conformance, expression evaluation, and reactive state model.
 - [**Syntax Guide & Cheatsheet (Syntax.md)**](spec/Syntax.md) &mdash; Authoring guide and normative grammar rules for `.amdui` / `.mdui` documents.
+- [**LLM Delta Grammar System Prompt (LLM_SYSTEM_PROMPT.md)**](spec/LLM_SYSTEM_PROMPT.md) &mdash; Ultra-compact `~220-token` system prompt teaching any LLM (Gemini, OpenAI, Claude, Ollama) to stream `.mdui` UIs and handle `[USER_UI_ACTION]` turns, plus [`spec/amdui-tool-schema.json`](spec/amdui-tool-schema.json) for MCP / Function Calling.
+- [**AI Agent Chat Studio (chat_amdui.html)**](chat_amdui.html) &mdash; Multi-provider LLM chat app (Simulated, Gemini, OpenAI, Claude, Ollama) that streams `.mdui` responses into native widgets and closes the bidirectional action loop ([Live on GitHub Pages](https://anandsankarank.github.io/MD2UI/chat_amdui.html)).
 - [**Interactive Visual Architecture Poster (Live Runner)**](poster_amdui.html) &mdash; Interactive visual overview of the A-MarkdownUI protocol, syntax architecture, state reactivity, and style overrides rendered live from [`amarkdownui_visual_poster.mdui`](amarkdownui_visual_poster.mdui) ([Live on GitHub Pages](https://anandsankarank.github.io/MD2UI/poster_amdui.html)).
 
 ---

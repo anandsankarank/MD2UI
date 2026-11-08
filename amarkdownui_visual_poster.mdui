@@ -16,7 +16,7 @@
 ::: hero heroHeader
 ::: flow badgeBar
 [📖 Read the Specification](open-url:https://github.com/anandsankarank/MD2UI/blob/main/spec/RFC.md){secondary}
-[🍏 Swift (iOS/macOS) · 🤖 Kotlin (Android) · 🌐 Web](action:viewPlatforms){primary}
+[🤖 Launch AI Agent Chat Studio](open-url:./chat_amdui.html){primary}
 :::
 
 # A-MarkdownUI: Ship Native UI by Sending Markdown
