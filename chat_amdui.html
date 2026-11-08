@@ -1068,30 +1068,60 @@ Zero P1 Incidents
 
         if (provider === 'gemini') {
           if (!apiKey) throw new Error('Please enter your Google Gemini API key in the top bar.');
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
-          const contents = chatHistory.map(m => ({
-            role: m.role === 'assistant' ? 'model' : 'user',
-            parts: [{ text: m.content }]
-          }));
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemPrompt }] },
-              contents
-            })
-          });
-          if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}: ${await res.text()}`);
-          await readSseStream(res.body, (dataStr) => {
-            const parsed = JSON.parse(dataStr);
-            const parts = parsed?.candidates?.[0]?.content?.parts || [];
-            const nonThought = parts.filter(p => !p.thought).map(p => p.text || '').join('');
-            const delta = nonThought || parts.map(p => p.text || '').join('');
-            if (delta) {
-              accumulated += delta;
-              onChunk(stripOuterFence(accumulated));
+          const isVertexKey = apiKey.startsWith('AQ.');
+          const candidateModels = model === 'gemini-2.5-flash' ? [model] : [model, 'gemini-2.5-flash'];
+          let succeeded = false;
+          let lastErr = null;
+          for (const m of candidateModels) {
+            const endpoints = isVertexKey
+              ? [
+                  `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`,
+                  `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`
+                ]
+              : [
+                  `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`,
+                  `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(m)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`
+                ];
+            const contents = chatHistory.map(msg => ({
+              role: msg.role === 'assistant' ? 'model' : 'user',
+              parts: [{ text: msg.content }]
+            }));
+            for (const url of endpoints) {
+              try {
+                const res = await fetch(url, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                    contents
+                  })
+                });
+                if (!res.ok) {
+                  lastErr = new Error(`Gemini API HTTP ${res.status} (${m}): ${await res.text()}`);
+                  continue;
+                }
+                await readSseStream(res.body, (dataStr) => {
+                  const parsed = JSON.parse(dataStr);
+                  const parts = parsed?.candidates?.[0]?.content?.parts || [];
+                  const nonThought = parts.filter(p => !p.thought).map(p => p.text || '').join('');
+                  const delta = nonThought || parts.map(p => p.text || '').join('');
+                  if (delta) {
+                    accumulated += delta;
+                    onChunk(stripOuterFence(accumulated));
+                  }
+                });
+                if (accumulated) {
+                  if (m !== model) document.getElementById('modelInput').value = m;
+                  succeeded = true;
+                  break;
+                }
+              } catch (e) {
+                lastErr = e;
+              }
             }
-          });
+            if (succeeded) break;
+          }
+          if (!succeeded && lastErr) throw lastErr;
         } else if (provider === 'openai' || provider === 'ollama') {
           const endpoint = provider === 'ollama'
             ? 'http://localhost:11434/v1/chat/completions'
