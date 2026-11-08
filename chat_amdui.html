@@ -504,7 +504,7 @@
         <div style="background: #060913; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px;">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <strong style="font-size: 13.5px; color: #38bdf8;">✨ Google Gemini API Key</strong>
-            <button class="btn-top use-provider-btn" data-provider="gemini" type="button">Use Gemini (gemini-2.5-flash) →</button>
+            <button class="btn-top use-provider-btn" data-provider="gemini" type="button">Use Gemini (gemini-3.8-flash) →</button>
           </div>
           <input id="keyGeminiInput" class="ctrl-input" type="password" placeholder="AIzaSy... (from aistudio.google.com)" style="width: 100%; font-family: 'JetBrains Mono', monospace;" />
         </div>
@@ -596,7 +596,7 @@ Respond with the next interactive .mdui screen reflecting their submitted state.
 
     const PROVIDER_DEFAULT_MODELS = {
       simulated: 'amdui-sim-v1',
-      gemini: 'gemini-2.5-flash',
+      gemini: 'gemini-3.8-flash',
       openai: 'gpt-4o-mini',
       claude: 'claude-sonnet-4-20250514',
       ollama: 'llama3.2'
@@ -1074,7 +1074,7 @@ Zero P1 Incidents
 
         if (provider === 'gemini') {
           if (!apiKey) throw new Error('Please enter your Google Gemini API key in the top bar.');
-          const candidateModels = model === 'gemini-2.5-flash' ? [model] : [model, 'gemini-2.5-flash'];
+          const candidateModels = model === 'gemini-3.8-flash' ? [model] : [model, 'gemini-3.8-flash'];
           let succeeded = false;
           let lastErr = null;
           const contents = chatHistory.map(msg => ({
