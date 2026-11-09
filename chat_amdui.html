@@ -10,8 +10,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="./dist/a-mdui.bundle.css">
-  <script src="./dist/a-mdui.bundle.js"></script>
+  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=2">
+  <script src="./dist/a-mdui.bundle.js?v=2"></script>
   <style>
     :root {
       --bg: #070a13;
@@ -1701,17 +1701,50 @@ Zero P1 Incidents
         } catch (_) {}
       });
 
-      // Listen for semantic / submit actions from <a-mdui> to close the Agent Loop!
+      // Helper to dispatch user action turns to the LLM agent
+      let lastTurnTimestamp = 0;
+      function dispatchActionTurn(actionName, triggerType, label, values) {
+        const now = Date.now();
+        if (now - lastTurnTimestamp < 600) {
+          console.warn('[chat_amdui] Debouncing rapid duplicate turn');
+          return;
+        }
+        lastTurnTimestamp = now;
+
+        console.log('[chat_amdui] Dispatching action turn to LLM agent:', { actionName, triggerType, label, values });
+        sendTurn('', {
+          action: actionName,
+          triggerType: triggerType || 'submit',
+          label: label || actionName,
+          state: values || {}
+        });
+      }
+
+      // 1. Listen for explicit form submit events from <a-mdui>
+      mduiEl.addEventListener('submit', (e) => {
+        const detail = e.detail || {};
+        const currentValues = mduiEl.values ? { ...mduiEl.values } : (detail.values || {});
+        const formId = detail.formId || detail.id || 'submit';
+        dispatchActionTurn(formId, 'submit', detail.action?.label || 'Submit', currentValues);
+      });
+
+      // 2. Listen for button action events from <a-mdui> (Continue, Next, Submit, named actions)
       mduiEl.addEventListener('action', (e) => {
         const detail = e.detail || {};
         const trigger = detail.trigger || {};
         const triggerType = trigger.type || 'action';
         const actionName = trigger.payload || detail.id || detail.label || 'submit';
+        const labelLower = (detail.label || '').toLowerCase();
 
-        // Local state mutations (set, toggle, clear) are already handled in-place by <a-mdui> in <0.2ms
-        if (triggerType === 'set' || triggerType === 'toggle' || triggerType === 'clear') {
+        // Check if this action represents an interactive continuation (e.g. "Continue", "Next", "Submit")
+        const isCta = ['continue', 'submit', 'next', 'proceed', 'done', 'confirm', 'book'].some(w => labelLower.includes(w)) ||
+          detail.style === 'primary' || triggerType === 'submit';
+
+        // Local state mutations (set, toggle, clear) are handled in-place UNLESS it's a primary CTA
+        if (!isCta && (triggerType === 'set' || triggerType === 'toggle' || triggerType === 'clear')) {
           return;
         }
+
         if (triggerType === 'url' && trigger.payload) {
           window.open(trigger.payload, '_blank', 'noopener,noreferrer');
           return;
@@ -1719,12 +1752,7 @@ Zero P1 Incidents
 
         // Send the action + live form state back to the LLM to generate the next UI turn!
         const currentValues = mduiEl.values ? { ...mduiEl.values } : {};
-        sendTurn('', {
-          action: actionName,
-          triggerType,
-          label: detail.label || actionName,
-          state: currentValues
-        });
+        dispatchActionTurn(actionName, triggerType, detail.label || actionName, currentValues);
       });
 
       return {

@@ -67,5 +67,13 @@ Use single-screen layout only for read-only telemetry, historical reports, elect
    ```html
    <agent-embed src="file:///<artifact-path>"></agent-embed>
    ```
-   Antigravity will render the live, interactive UI directly in the conversation chat.
+   Antigravity renders the live, interactive UI directly in the conversation chat.
+
+## Form Submission Bridge (UI to AI Agent)
+
+When a form contains a `[Submit](action:submit)` button:
+1. The user fills out options (single-selection cards, menus, segmented buttons, checkboxes, text fields, dates).
+2. Clicking `[Submit](action:submit)` triggers the widget to automatically dispatch an HTTP `POST` to the local MCP callback bridge (`http://localhost:3928/api/submit`) and store the submission.
+3. The AI agent retrieves the submitted form data using `get_form_submission` (or reading the persisted payload at `/tmp/amdui-latest-submission.json`) and continues the conversation with personalized results.
+
 
