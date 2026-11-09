@@ -17,10 +17,11 @@ When the user requests an action or transaction without providing all parameters
 - **ALWAYS** implement a 3-step reactive wizard using `@step("intake")`:
   1. **Step 1: Intake & Criteria Gathering (`::: card if: @step == "intake"`)**
      - Ask the essential questions interactively: specialty/reason, visit type, urgency, or preferred time window using form controls (`segmented`, `picker`, `text`, `date`).
-     - Provide a clear navigation action: `[Find Available Providers](action:set:step="selection"){primary}`.
+     - Disable navigation until required fields are filled: `[Find Available Providers](action:set:step="selection"){primary, disabled: empty(patientName)}`.
   2. **Step 2: Tailored Option Selection (`::: card if: @step == "selection"`)**
-     - Present matching options (e.g., available doctors, time slots, cabin classes) filtered by the intake answers.
-     - Include navigation: `[← Back](action:set:step="intake"){secondary} [Confirm Appointment](action:set:step="confirmed"){primary}`.
+     - Present matching options (doctors, time slots, pricing).
+     - **For long option labels (e.g. Doctor names, email addresses), ALWAYS use `style: menu` (select dropdown) or `style: chip` rather than plain horizontal segmented buttons** to prevent text truncation/squashing.
+     - Include equal-split navigation: `[← Back](action:set:step="intake"){secondary} = [Confirm Appointment](action:set:step="confirmed"){primary}`.
   3. **Step 3: Confirmation & Next Steps (`::: card if: @step == "confirmed"`)**
      - Display a clean summary card with confirmation code, calendar action (`[Add to Calendar](action:calendar){primary}`), and an option to modify (`[Modify](action:set:step="intake"){secondary}`).
 
