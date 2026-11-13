@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="./dist/a-mdui.bundle.css">
-  <script src="./dist/a-mdui.bundle.js"></script>
+  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=20261113_02">
+  <script src="./dist/a-mdui.bundle.js?v=20261113_02"></script>
 
   <style>
     :root {
@@ -1390,7 +1390,7 @@ Change a screen on iOS, Android and Web by sending one Markdown document. No app
 ## The Problem
 Teams that want to change app screens from the server, or let an AI show real UI, run into the same three walls.
 
-::: grid audienceGrid columns:3
+::: grid audienceGrid
 ::: card audienceCard
 ### 🔁 One screen, built three times
 *"Why are we writing this again?"*
@@ -1427,7 +1427,7 @@ LLMs already write Markdown, but plain Markdown has no inputs, buttons or state.
 ### The Idea: One Markdown Document, Three Native Renderers
 Anyone (a server, a CMS, an AI model) writes a `.mdui` document. A small renderer library in each app turns it into real native widgets.
 
-::: grid protoGrid columns:3
+::: grid protoGrid
 ::: card protoBox
 ### 1. Universal Feeds
 #### Who Writes It
@@ -1508,7 +1508,7 @@ Each client's native renderer enforces its local design tokens, font hierarchy, 
 ## Before vs. After: The Same Promo Card
 Without A-MarkdownUI, every platform team writes and ships its own copy. With it, the card is one short document that every app renders natively.
 
-::: grid splitView columns:2
+::: grid splitView
 ::: card codeBox
 #### ❌ Before: One Copy per Platform
 
@@ -1596,17 +1596,17 @@ Unlock all 24 pro modules.
 ::: card audienceSection
 ## How to Use It in 3 Steps
 
-::: grid tierCards columns:3
+::: grid tierCards
 ::: card tierCard
 STEP 1
 ### Add the Renderer
-Swift Package `AMarkdownUI`, Gradle `com.amdui:amarkdownui`, or npm `@a-mdui/web`.
+Swift Package `AMarkdownUI`, Gradle `com.amdui:amarkdownui`, npm `@a-mdui/web`, or MCP `@a-mdui/mcp-server`.
 :::
 
 ::: card tierCard
 STEP 2
 ### Drop In One View
-`MarkdownView` in SwiftUI and Jetpack Compose, or the `<a-mdui>` tag on the web.
+`MarkdownView` in SwiftUI/Compose, `<a-mdui>` on the web, or `<agent-embed>` in AI IDEs.
 :::
 
 ::: card tierCard style:accent
@@ -1621,7 +1621,7 @@ Serve the `.mdui` text from your API, CMS or LLM. Your app listens for button an
 
 ??? usagePlatform
 typeOf: segmented
-options: ["🍏 Swift", "🤖 Kotlin", "🌐 Web"]
+options: ["🍏 Swift", "🤖 Kotlin", "🌐 Web", "🧠 MCP Server"]
 label: Select Platform
 ???
 
@@ -1660,13 +1660,33 @@ view.content = await (await fetch('/ui/promo.mdui')).text();
 view.addEventListener('action', (e) => handle(e.detail));
 ```
 :::
+
+::: card if: @usagePlatform == "🧠 MCP Server"
+```json
+// .agents/mcp_config.json (Antigravity IDE, Claude Desktop, Cursor)
+{
+  "mcpServers": {
+    "amdui": {
+      "command": "node",
+      "args": ["packages/mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+```markdown
+<!-- Agent calls render_mdui(content) and outputs: -->
+<agent-embed src="file:///artifacts/widget.html"></agent-embed>
+<!-- Antigravity renders live interactive UI directly in chat! -->
+```
+:::
 :::
 :::
 
 ::: card audienceSection
 ## Who It Helps
 
-::: grid audienceGrid columns:4
+::: grid audienceGrid
 ::: card audienceCard
 ### ✍️ Product Managers
 *"Write Once, Ship Everywhere"*
@@ -1689,6 +1709,8 @@ On Apple, it uses HIG design language; on Android, it uses Material 3. Authors c
 ### 🤖 AI & Agent Engineers
 *"Universal Output Schema"*
 LLMs don't need to know if the user is on mobile or desktop. Output A-MDUI markup and every client renders it.
+- Official MCP Server for Antigravity, Claude & Cursor
+- Instant `<agent-embed>` Generative UI in chat
 - No proprietary JSON UI schema bloat
 - Real-time streaming SAX tokenization
 - Native interactive forms & submit triggers
@@ -1714,7 +1736,7 @@ typeOf: toggle
 label: Simulate Network Loading
 ???
 
-::: grid splitView columns:2
+::: grid splitView
 ::: card codeBox
 #### 📄 order_tracking.mdui (Universal Markup)
 ```mdui
@@ -1750,7 +1772,7 @@ Shipped via FedEx Express Priority.
 ## 100% Consuming App Style Overrides
 A-MarkdownUI cleanly separates content semantics from visual presentation. Authors write clean, platform-agnostic markdown, while the consuming application holds 100% control over visual presentation, branding, and design tokens.
 
-::: grid tierCards columns:3
+::: grid tierCards
 ::: card tierCard
 #### Level 1: Semantic Theme
 `.markdownGroupTheme`  
@@ -1776,7 +1798,7 @@ options: ["Default Apple HIG Card", "Frosted Glassmorphism", "Cyberpunk Brand"]
 label: Live Interactive Preview: Toggle Consuming Application Styles
 ???
 
-::: grid splitView columns:2
+::: grid splitView
 ::: card codeBox
 #### 📄 Universal Markup & Host Overrides
 
@@ -1880,7 +1902,7 @@ Unlock all 24 pro modules across iOS, Android, and Web.
 ## In-Document Reactive State & Binding (`@key(val)`)
 No host code or framework-specific boilerplate needed. A-MarkdownUI documents can declare, bind, compute, and mutate their own reactive state directly inside Markdown using `@orderStatus("in_progress")`, `@customer("Alex")`, and `@nodes(4)`. The document is 100% self-contained and universally portable across Apple (Swift), Android (Kotlin), and Web.
 
-::: grid tierCards columns:3
+::: grid tierCards
 ::: card tierCard style:tierPillar1
 PILLAR 1: SELF-CONTAINED DECLARATIONS
 ### In-Document State (@key)
@@ -1900,7 +1922,7 @@ Blocks like `::: card if: @orderStatus == "completed"` or `::: card if: @isVip` 
 :::
 :::
 
-::: grid bindingStudio columns:2
+::: grid bindingStudio
 ::: card hostStatePanel
 ::: flow headerRow
 ### ⚡ In-Document State Controller (@key)
@@ -1947,7 +1969,7 @@ Status: **{{ orderStatus }}** · Customer: **{{ customer }}** · Nodes: **{{ nod
 ### Welcome back, {{ customer | Guest }}!
 Status: **{{ orderStatus || uppercase }}** · Provisioning edge nodes in real time.
 
-::: grid(2)
+::: grid
 ::: card nodeCard
 Active Nodes ({{ nodes }})
 ## {{ nodes }}
@@ -2007,7 +2029,7 @@ Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
 ### Data Interpolation Policy (`{{ key | fallback | format }{ style }}`)
 A-MarkdownUI provides a high-performance arithmetic and format pipeline. Interpolations resolve dot-notation paths, arithmetic expressions, defensive fallbacks, built-in filters, and inline styling tokens without DOM thrashing.
 
-::: grid interpAnatomyGrid columns:4
+::: grid interpAnatomyGrid
 ::: card interpSeg
 #### 1. Key / Expression
 `nodes * 99`  
@@ -2038,7 +2060,7 @@ Applies font weight, color, or design tokens to the interpolated span.
 ## Native Performance & Engineering ROI: Real-World Screen Benchmarks
 Because A-MarkdownUI uses a single-pass `O(N)` streaming SAX parser (`MarkdownSAXParser` → `MarkdownUIAccumulator`), pre-compiled rule/regex caches, and renders directly into **native platform widgets** (SwiftUI on iOS, Jetpack Compose on Android, and Web Components on Web — **never** a WebView wrapper), the rendering overhead compared to hand-written native code is **0.2 ms to 1.6 ms** (`< 1/10th` of a single `16.67 ms` 60Hz display frame).
 
-::: grid tierCards columns:3
+::: grid tierCards
 ::: card tierCard
 SUB-FRAME SAX PARSER
 ### 0.03 ms – 0.07 ms
@@ -2064,7 +2086,7 @@ options: ["🔐 1. Login Screen", "📝 2. Create Account", "🛍️ 3. Product 
 label: Select Real-World Screen Benchmark
 ???
 
-::: grid splitView columns:2 if: @benchScreen == "🔐 1. Login Screen"
+::: grid splitView if: @benchScreen == "🔐 1. Login Screen"
 ::: card codeBox
 #### 🔐 1. Login Screen (`25 lines` · `410 bytes` · Parse: `0.038 ms`)
 ```mdui
@@ -2109,7 +2131,7 @@ Sign In
 :::
 :::
 
-::: grid splitView columns:2 if: @benchScreen == "📝 2. Create Account"
+::: grid splitView if: @benchScreen == "📝 2. Create Account"
 ::: card codeBox
 #### 📝 2. Create Account (`65 lines` · `1.25 KB` · Parse: `0.070 ms`)
 ```mdui
@@ -2119,7 +2141,7 @@ Sign In
 ??? accountType: segmented
 options: Personal=personal, Business=business
 ???
-::: grid (columns: 2)
+::: grid
 ??? firstName text "First Name"
 ??? lastName text "Last Name"
 :::
@@ -2159,7 +2181,7 @@ Create Account
 :::
 :::
 
-::: grid splitView columns:2 if: @benchScreen == "🛍️ 3. Product List (12 Items)"
+::: grid splitView if: @benchScreen == "🛍️ 3. Product List (12 Items)"
 ::: card codeBox
 #### 🛍️ 3. Product List (`45 lines` · `1.4 KB` · Parse: `0.030 ms`)
 ```mdui
@@ -2171,7 +2193,7 @@ Create Account
 
 # Featured Products ({{ products.count }} items)
 
-::: grid (columns: 3)
+::: grid
 ~~~ products as item
 ::: card
 ### {{ item.name }} {.bold, #38bdf8}{{ item.badge }}{}
@@ -2200,6 +2222,58 @@ Price: **{{ item.price | currency }}** · ⭐ {{ item.rating }}
 
 ### Bottom-Line Executive Summary Across All Three Screens
 
+::: grid
+::: barchart series
+### Codebase Volume (Lines of Code)
+Hand-written (SwiftUI + Compose + React) vs. Single .mdui
+
+| Screen | 3x Native Code | Shared .mdui |
+| :--- | :--- | :--- |
+| Login Screen | 360 | 25 |
+| Create Account | 950 | 65 |
+| Product List | 750 | 45 |
+:::
+
+::: barchart series
+### LLM Streaming Latency (Seconds @ 80 tok/s)
+Time waiting for LLM token generation before UI renders
+
+| Screen | A-MDUI (.mdui) | JSONL Schema |
+| :--- | :--- | :--- |
+| Login Screen | 1.18 | 5.25 |
+| Create Account | 3.25 | 14.37 |
+| Product List | 3.87 | 13.50 |
+:::
+
+::: horizontalbarchart
+### Overhead as % of 60Hz Display Frame (16.67ms)
+Any delay below 100% of 1 frame is imperceptible to users
+
+| Screen / Platform | Frame % |
+| :--- | :--- |
+| Login (iOS) | 1.2% |
+| Login (Web) | 1.8% |
+| Login (Android) | 2.4% |
+| Create Account (iOS) | 3.0% |
+| Create Account (Android) | 5.4% |
+| Product List (Android) | 9.6% |
+:::
+
+::: horizontalbarchart
+### Wire Payload Size (KB)
+Smaller payloads stream faster and save mobile cellular bandwidth
+
+| Payload | Size (KB) |
+| :--- | :--- |
+| Create Account (JSONL) | 5.80 |
+| Product List (JSONL) | 5.20 |
+| Login Screen (JSONL) | 2.84 |
+| Product List (A-MDUI) | 1.40 |
+| Create Account (A-MDUI) | 1.25 |
+| Login Screen (A-MDUI) | 0.36 |
+:::
+:::
+
 | Screen | Native Code (iOS + Android + Web) | Shared `.mdui` Code | Parse + AST Time | Extra Render Delay (`Web / iOS / Android`) | User-Perceived Difference |
 |---|---|---|---|---|---|
 | **🔐 1. Login Screen** | `~360 lines` *(3 codebases)* | **`25 lines`** *(1 file)* | `0.038 ms` | **`+0.2 ms` to `+0.4 ms`** | **Zero** (Instantaneous) |
@@ -2211,7 +2285,7 @@ Price: **{{ item.price | currency }}** · ⭐ {{ item.rating }}
 ## Protocol Showdown: A-MarkdownUI (`.mdui`) vs. JSONL Agent-UI Schemas
 Conventional Agent-to-UI and Server-Driven UI protocols represent screens as **flat JSONL component adjacency lists** (`surfaceUpdate` + `dataModelUpdate` + `beginRendering`), where every widget—even a button's text label—requires a synthetic ID, nested JSON wrapper keys, and JSON Pointer data paths. A-MarkdownUI replaces that verbose machine graph with streaming Markdown directives.
 
-::: grid tierCards columns:3
+::: grid tierCards
 ::: card tierCard
 LLM STREAMING SPEED
 ### 4.4× Fewer Tokens
@@ -2231,7 +2305,7 @@ Machine-only JSON ID graphs are painful for humans to read or edit. `.mdui` is n
 :::
 :::
 
-::: grid splitView columns:2
+::: grid splitView
 ::: card codeBox
 #### ✅ A-MarkdownUI (`.mdui`) — `23 lines` · `359 bytes` · `~95 LLM tokens`
 ```mdui
@@ -2292,6 +2366,33 @@ Sign In
 
 ### End-to-End Performance & Capability Matrix (`A-MarkdownUI` vs. `JSONL Agent-UI`)
 
+::: grid
+::: barchart series
+### LLM Streaming Latency (Seconds @ 80 tok/s)
+Time waiting for LLM token generation before UI renders
+
+| Screen | A-MDUI (.mdui) | JSONL Schema |
+| :--- | :--- | :--- |
+| Login Screen | 1.18 | 5.25 |
+| Create Account | 3.25 | 14.37 |
+| Product List | 3.87 | 13.50 |
+:::
+
+::: horizontalbarchart
+### Wire Payload Size (KB)
+Smaller payloads stream faster and save mobile cellular bandwidth
+
+| Payload | Size (KB) |
+| :--- | :--- |
+| Create Account (JSONL) | 5.80 |
+| Product List (JSONL) | 5.20 |
+| Login Screen (JSONL) | 2.84 |
+| Product List (A-MDUI) | 1.40 |
+| Create Account (A-MDUI) | 1.25 |
+| Login Screen (A-MDUI) | 0.36 |
+:::
+:::
+
 | Benchmark / Capability | **A-MarkdownUI (`.mdui`)** | **JSONL Component-Graph Schema** | Advantage |
 |---|---|---|---|
 | **🔐 Login Screen Payload & LLM Stream (`@ 80 tok/s`)** | **`359 B`** · `~95 tok` · **`1.18 s`** | `2,844 B` (`1,508 B` min) · `~420 tok` · `5.25 s` | **A-MDUI saves `4.07 s` (`4.4×` faster)** |
@@ -2350,7 +2451,7 @@ Sign In
       if (window.location.protocol === 'file:' || !window.location.protocol) {
         loadPoster(markupText);
       } else {
-        fetch('./amarkdownui_visual_poster.mdui')
+        fetch('./amarkdownui_visual_poster.mdui?v=20261113_02')
           .then(res => {
             if (!res.ok) throw new Error(res.statusText);
             return res.text();
