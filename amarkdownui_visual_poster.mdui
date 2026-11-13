@@ -875,11 +875,11 @@ Hand-written (SwiftUI + Compose + React) vs. Single .mdui
 ### LLM Streaming Latency (Seconds @ 80 tok/s)
 Time waiting for LLM token generation before UI renders
 
-| Screen | A-MDUI (.mdui) | JSONL Schema |
+| Screen | JSONL Schema | A-MDUI (.mdui) |
 | :--- | :--- | :--- |
-| Login Screen | 1.18 | 5.25 |
-| Create Account | 3.25 | 14.37 |
-| Product List | 3.87 | 13.50 |
+| Login Screen | 5.25 | 1.18 |
+| Create Account | 14.37 | 3.25 |
+| Product List | 13.50 | 3.87 |
 :::
 
 ::: horizontalbarchart
@@ -896,18 +896,15 @@ Any delay below 100% of 1 frame is imperceptible to users
 | Product List (Android) | 9.6% |
 :::
 
-::: horizontalbarchart
+::: barchart series
 ### Wire Payload Size (KB)
-Smaller payloads stream faster and save mobile cellular bandwidth
+JSONL Schema vs. A-MDUI (.mdui)
 
-| Payload | Size (KB) |
-| :--- | :--- |
-| Create Account (JSONL) | 5.80 |
-| Product List (JSONL) | 5.20 |
-| Login Screen (JSONL) | 2.84 |
-| Product List (A-MDUI) | 1.40 |
-| Create Account (A-MDUI) | 1.25 |
-| Login Screen (A-MDUI) | 0.36 |
+| Screen | JSONL Schema | A-MDUI (.mdui) |
+| :--- | :--- | :--- |
+| Login Screen | 2.84 | 0.36 |
+| Create Account | 5.80 | 1.25 |
+| Product List | 5.20 | 1.40 |
 :::
 :::
 

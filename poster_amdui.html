@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=20261113_02">
-  <script src="./dist/a-mdui.bundle.js?v=20261113_02"></script>
+  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=20261113_03">
+  <script src="./dist/a-mdui.bundle.js?v=20261113_03"></script>
 
   <style>
     :root {
@@ -545,6 +545,69 @@
       padding: 0 !important;
       margin: 0 !important;
       box-shadow: none !important;
+    }
+
+    a-mdui .codeBox > p {
+      padding: 16px 20px 6px 20px !important;
+      margin: 0 !important;
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+      color: var(--text-muted) !important;
+    }
+
+    a-mdui .codeBox > ul,
+    a-mdui .codeBox > ol {
+      padding: 10px 20px 20px 42px !important;
+      margin: 0 !important;
+      font-size: 13px !important;
+      line-height: 1.65 !important;
+    }
+
+    a-mdui .codeBox > ul li,
+    a-mdui .codeBox > ol li {
+      margin-bottom: 8px !important;
+    }
+
+    a-mdui .codeBox .mdui-table-wrapper {
+      margin: 10px 16px 16px 16px !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      border-radius: 8px !important;
+      overflow-x: auto !important;
+      background: rgba(255, 255, 255, 0.015) !important;
+    }
+
+    a-mdui .codeBox .mdui-table {
+      width: 100% !important;
+      min-width: 520px !important;
+      border-collapse: collapse !important;
+      font-size: 12.5px !important;
+    }
+
+    a-mdui .codeBox .mdui-table th {
+      padding: 10px 14px !important;
+      white-space: nowrap !important;
+      background: rgba(255, 255, 255, 0.04) !important;
+      font-size: 11.5px !important;
+      color: #94a3b8 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.03em !important;
+      font-weight: 600 !important;
+    }
+
+    a-mdui .codeBox .mdui-table td {
+      padding: 10px 14px !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+      vertical-align: middle !important;
+    }
+
+    a-mdui .codeBox .mdui-table tr:hover td {
+      background: rgba(255, 255, 255, 0.03) !important;
+    }
+
+    a-mdui .codeBox .mdui-table code,
+    a-mdui .codeBox code {
+      white-space: nowrap !important;
+      display: inline-block !important;
     }
 
     a-mdui .codeBox .mdui-input-wrapper {
@@ -2238,11 +2301,11 @@ Hand-written (SwiftUI + Compose + React) vs. Single .mdui
 ### LLM Streaming Latency (Seconds @ 80 tok/s)
 Time waiting for LLM token generation before UI renders
 
-| Screen | A-MDUI (.mdui) | JSONL Schema |
+| Screen | JSONL Schema | A-MDUI (.mdui) |
 | :--- | :--- | :--- |
-| Login Screen | 1.18 | 5.25 |
-| Create Account | 3.25 | 14.37 |
-| Product List | 3.87 | 13.50 |
+| Login Screen | 5.25 | 1.18 |
+| Create Account | 14.37 | 3.25 |
+| Product List | 13.50 | 3.87 |
 :::
 
 ::: horizontalbarchart
@@ -2259,18 +2322,15 @@ Any delay below 100% of 1 frame is imperceptible to users
 | Product List (Android) | 9.6% |
 :::
 
-::: horizontalbarchart
+::: barchart series
 ### Wire Payload Size (KB)
-Smaller payloads stream faster and save mobile cellular bandwidth
+JSONL Schema vs. A-MDUI (.mdui)
 
-| Payload | Size (KB) |
-| :--- | :--- |
-| Create Account (JSONL) | 5.80 |
-| Product List (JSONL) | 5.20 |
-| Login Screen (JSONL) | 2.84 |
-| Product List (A-MDUI) | 1.40 |
-| Create Account (A-MDUI) | 1.25 |
-| Login Screen (A-MDUI) | 0.36 |
+| Screen | JSONL Schema | A-MDUI (.mdui) |
+| :--- | :--- | :--- |
+| Login Screen | 2.84 | 0.36 |
+| Create Account | 5.80 | 1.25 |
+| Product List | 5.20 | 1.40 |
 :::
 :::
 
@@ -2371,25 +2431,22 @@ Sign In
 ### LLM Streaming Latency (Seconds @ 80 tok/s)
 Time waiting for LLM token generation before UI renders
 
-| Screen | A-MDUI (.mdui) | JSONL Schema |
+| Screen | JSONL Schema | A-MDUI (.mdui) |
 | :--- | :--- | :--- |
-| Login Screen | 1.18 | 5.25 |
-| Create Account | 3.25 | 14.37 |
-| Product List | 3.87 | 13.50 |
+| Login Screen | 5.25 | 1.18 |
+| Create Account | 14.37 | 3.25 |
+| Product List | 13.50 | 3.87 |
 :::
 
-::: horizontalbarchart
+::: barchart series
 ### Wire Payload Size (KB)
-Smaller payloads stream faster and save mobile cellular bandwidth
+JSONL Schema vs. A-MDUI (.mdui)
 
-| Payload | Size (KB) |
-| :--- | :--- |
-| Create Account (JSONL) | 5.80 |
-| Product List (JSONL) | 5.20 |
-| Login Screen (JSONL) | 2.84 |
-| Product List (A-MDUI) | 1.40 |
-| Create Account (A-MDUI) | 1.25 |
-| Login Screen (A-MDUI) | 0.36 |
+| Screen | JSONL Schema | A-MDUI (.mdui) |
+| :--- | :--- | :--- |
+| Login Screen | 2.84 | 0.36 |
+| Create Account | 5.80 | 1.25 |
+| Product List | 5.20 | 1.40 |
 :::
 :::
 
@@ -2451,7 +2508,7 @@ Smaller payloads stream faster and save mobile cellular bandwidth
       if (window.location.protocol === 'file:' || !window.location.protocol) {
         loadPoster(markupText);
       } else {
-        fetch('./amarkdownui_visual_poster.mdui?v=20261113_02')
+        fetch('./amarkdownui_visual_poster.mdui?v=20261113_03')
           .then(res => {
             if (!res.ok) throw new Error(res.statusText);
             return res.text();
