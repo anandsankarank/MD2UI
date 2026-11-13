@@ -13,3 +13,6 @@
 [submodule "packages/mcp"]
 	path = packages/mcp
 	url = https://github.com/anandsankarank/md2ui-mcp.git
+[submodule "packages/antigravity-plugin"]
+	path = packages/antigravity-plugin
+	url = https://github.com/anandsankarank/antigravity-plugin.git
