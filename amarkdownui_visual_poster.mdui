@@ -757,7 +757,7 @@ Sign In
 #### 📊 Login Screen: Native vs. A-MarkdownUI Delay
 *1 display frame at 60Hz = `16.67 ms`. Anything under `16 ms` is perceived as instantaneous.*
 
-| Platform | Hand-Coded Native | A-MarkdownUI (`.mdui`) | Extra Delay (`% of 1 Frame`) | Submit Validation |
+| Platform | Native Code | A-MDUI (`.mdui`) | Extra Delay (`% Frame`) | Submit Action |
 |---|---|---|---|---|
 | **🌐 Web** (DOM / React) | `~1.8 ms` | `~2.1 ms` | **`+0.30 ms`** *(1.8%)* | `+0.04 ms` |
 | **🍏 iOS** (SwiftUI) | `~1.5 ms` | `~1.7 ms` | **`+0.20 ms`** *(1.2%)* | `+0.03 ms` |
@@ -807,7 +807,7 @@ Create Account
 #### 📊 Create Account: Native vs. A-MarkdownUI Delay
 *Includes 9 inputs, segmented toggle, conditional `|||` business branch, regex EIN check, and cross-field `@password` rule.*
 
-| Platform | Hand-Coded Native | A-MarkdownUI (`.mdui`) | Extra Delay (`% of 1 Frame`) | Branch Toggle (`Personal ↔ Business`) |
+| Platform | Native Code | A-MDUI (`.mdui`) | Extra Delay (`% Frame`) | Branch Toggle (`Personal ↔ Business`) |
 |---|---|---|---|---|
 | **🌐 Web** (DOM / React) | `~4.2 ms` | `~5.0 ms` | **`+0.80 ms`** *(4.8%)* | `+0.15 ms` |
 | **🍏 iOS** (SwiftUI) | `~3.5 ms` | `~4.0 ms` | **`+0.50 ms`** *(3.0%)* | `+0.10 ms` |
@@ -846,7 +846,7 @@ Price: **{{ item.price | currency }}** · ⭐ {{ item.rating }}
 #### 📊 Product List (12 Cards): Native vs. A-MarkdownUI Delay
 *Includes `~~~` dataset loop expansion, 3-column responsive grid, `currency` filter, inline hex badges, and composite action triggers.*
 
-| Platform | Hand-Coded Native | A-MarkdownUI (`.mdui`) | Extra Delay (`% of 1 Frame`) | Tap "Add to Cart" (`set` + `open-panel`) |
+| Platform | Native Code | A-MDUI (`.mdui`) | Extra Delay (`% Frame`) | Tap "Add to Cart" (`set + open`) |
 |---|---|---|---|---|
 | **🌐 Web** (DOM / React) | `~6.0 ms` | `~7.4 ms` | **`+1.40 ms`** *(8.4%)* | `+0.25 ms` |
 | **🍏 iOS** (SwiftUI) | `~4.8 ms` | `~5.7 ms` | **`+0.90 ms`** *(5.4%)* | `+0.15 ms` |

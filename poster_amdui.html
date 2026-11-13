@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=20261113_03">
-  <script src="./dist/a-mdui.bundle.js?v=20261113_03"></script>
+  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=20261113_04">
+  <script src="./dist/a-mdui.bundle.js?v=20261113_04"></script>
 
   <style>
     :root {
@@ -526,7 +526,9 @@
       flex-shrink: 0;
     }
 
-    a-mdui .codeBox pre {
+    a-mdui .codeBox pre,
+    a-mdui .codeBox .mdui-code-block,
+    a-mdui .codeBox .mdui-code-wrapper pre {
       padding: 16px !important;
       margin: 0 !important;
       background: transparent !important;
@@ -536,6 +538,21 @@
       color: #e6edf3 !important;
       line-height: 1.65 !important;
       overflow-x: auto !important;
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+      display: block !important;
+    }
+
+    a-mdui .codeBox pre code,
+    a-mdui .codeBox .mdui-code-block code {
+      white-space: pre-wrap !important;
+      word-break: break-word !important;
+      display: block !important;
+      font-family: inherit !important;
+      font-size: inherit !important;
+      padding: 0 !important;
+      background: transparent !important;
+      border: none !important;
     }
 
     a-mdui .codeBox .mdui-card,
@@ -569,45 +586,56 @@
     }
 
     a-mdui .codeBox .mdui-table-wrapper {
-      margin: 10px 16px 16px 16px !important;
+      margin: 10px 12px 16px 12px !important;
       border: 1px solid rgba(255, 255, 255, 0.08) !important;
       border-radius: 8px !important;
       overflow-x: auto !important;
       background: rgba(255, 255, 255, 0.015) !important;
+      width: calc(100% - 24px) !important;
+      box-sizing: border-box !important;
     }
 
     a-mdui .codeBox .mdui-table {
       width: 100% !important;
-      min-width: 520px !important;
+      min-width: unset !important;
+      max-width: 100% !important;
       border-collapse: collapse !important;
-      font-size: 12.5px !important;
+      table-layout: auto !important;
+      font-size: 11.5px !important;
     }
 
     a-mdui .codeBox .mdui-table th {
-      padding: 10px 14px !important;
-      white-space: nowrap !important;
+      padding: 8px 6px !important;
+      white-space: normal !important;
+      word-break: break-word !important;
       background: rgba(255, 255, 255, 0.04) !important;
-      font-size: 11.5px !important;
+      font-size: 10px !important;
       color: #94a3b8 !important;
       text-transform: uppercase !important;
-      letter-spacing: 0.03em !important;
+      letter-spacing: 0.02em !important;
       font-weight: 600 !important;
+      line-height: 1.25 !important;
     }
 
     a-mdui .codeBox .mdui-table td {
-      padding: 10px 14px !important;
+      padding: 8px 6px !important;
       border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
       vertical-align: middle !important;
+      font-size: 11px !important;
+      line-height: 1.3 !important;
+      white-space: normal !important;
+      word-break: break-word !important;
     }
 
     a-mdui .codeBox .mdui-table tr:hover td {
       background: rgba(255, 255, 255, 0.03) !important;
     }
 
-    a-mdui .codeBox .mdui-table code,
-    a-mdui .codeBox code {
+    a-mdui .codeBox .mdui-table td code {
       white-space: nowrap !important;
       display: inline-block !important;
+      font-size: 10px !important;
+      padding: 2px 4px !important;
     }
 
     a-mdui .codeBox .mdui-input-wrapper {
@@ -2183,7 +2211,7 @@ Sign In
 #### 📊 Login Screen: Native vs. A-MarkdownUI Delay
 *1 display frame at 60Hz = `16.67 ms`. Anything under `16 ms` is perceived as instantaneous.*
 
-| Platform | Hand-Coded Native | A-MarkdownUI (`.mdui`) | Extra Delay (`% of 1 Frame`) | Submit Validation |
+| Platform | Native Code | A-MDUI (`.mdui`) | Extra Delay (`% Frame`) | Submit Action |
 |---|---|---|---|---|
 | **🌐 Web** (DOM / React) | `~1.8 ms` | `~2.1 ms` | **`+0.30 ms`** *(1.8%)* | `+0.04 ms` |
 | **🍏 iOS** (SwiftUI) | `~1.5 ms` | `~1.7 ms` | **`+0.20 ms`** *(1.2%)* | `+0.03 ms` |
@@ -2233,7 +2261,7 @@ Create Account
 #### 📊 Create Account: Native vs. A-MarkdownUI Delay
 *Includes 9 inputs, segmented toggle, conditional `|||` business branch, regex EIN check, and cross-field `@password` rule.*
 
-| Platform | Hand-Coded Native | A-MarkdownUI (`.mdui`) | Extra Delay (`% of 1 Frame`) | Branch Toggle (`Personal ↔ Business`) |
+| Platform | Native Code | A-MDUI (`.mdui`) | Extra Delay (`% Frame`) | Branch Toggle (`Personal ↔ Business`) |
 |---|---|---|---|---|
 | **🌐 Web** (DOM / React) | `~4.2 ms` | `~5.0 ms` | **`+0.80 ms`** *(4.8%)* | `+0.15 ms` |
 | **🍏 iOS** (SwiftUI) | `~3.5 ms` | `~4.0 ms` | **`+0.50 ms`** *(3.0%)* | `+0.10 ms` |
@@ -2272,7 +2300,7 @@ Price: **{{ item.price | currency }}** · ⭐ {{ item.rating }}
 #### 📊 Product List (12 Cards): Native vs. A-MarkdownUI Delay
 *Includes `~~~` dataset loop expansion, 3-column responsive grid, `currency` filter, inline hex badges, and composite action triggers.*
 
-| Platform | Hand-Coded Native | A-MarkdownUI (`.mdui`) | Extra Delay (`% of 1 Frame`) | Tap "Add to Cart" (`set` + `open-panel`) |
+| Platform | Native Code | A-MDUI (`.mdui`) | Extra Delay (`% Frame`) | Tap "Add to Cart" (`set + open`) |
 |---|---|---|---|---|
 | **🌐 Web** (DOM / React) | `~6.0 ms` | `~7.4 ms` | **`+1.40 ms`** *(8.4%)* | `+0.25 ms` |
 | **🍏 iOS** (SwiftUI) | `~4.8 ms` | `~5.7 ms` | **`+0.90 ms`** *(5.4%)* | `+0.15 ms` |
@@ -2508,7 +2536,7 @@ JSONL Schema vs. A-MDUI (.mdui)
       if (window.location.protocol === 'file:' || !window.location.protocol) {
         loadPoster(markupText);
       } else {
-        fetch('./amarkdownui_visual_poster.mdui?v=20261113_03')
+        fetch('./amarkdownui_visual_poster.mdui?v=20261113_04')
           .then(res => {
             if (!res.ok) throw new Error(res.statusText);
             return res.text();
