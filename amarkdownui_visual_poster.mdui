@@ -1000,33 +1000,6 @@ Sign In
 
 ### End-to-End Performance & Capability Matrix (`A-MarkdownUI` vs. `JSONL Agent-UI`)
 
-::: grid
-::: barchart series
-### LLM Streaming Latency (Seconds @ 80 tok/s)
-Time waiting for LLM token generation before UI renders
-
-| Screen | A-MDUI (.mdui) | JSONL Schema |
-| :--- | :--- | :--- |
-| Login Screen | 1.18 | 5.25 |
-| Create Account | 3.25 | 14.37 |
-| Product List | 3.87 | 13.50 |
-:::
-
-::: horizontalbarchart
-### Wire Payload Size (KB)
-Smaller payloads stream faster and save mobile cellular bandwidth
-
-| Payload | Size (KB) |
-| :--- | :--- |
-| Create Account (JSONL) | 5.80 |
-| Product List (JSONL) | 5.20 |
-| Login Screen (JSONL) | 2.84 |
-| Product List (A-MDUI) | 1.40 |
-| Create Account (A-MDUI) | 1.25 |
-| Login Screen (A-MDUI) | 0.36 |
-:::
-:::
-
 | Benchmark / Capability | **A-MarkdownUI (`.mdui`)** | **JSONL Component-Graph Schema** | Advantage |
 |---|---|---|---|
 | **🔐 Login Screen Payload & LLM Stream (`@ 80 tok/s`)** | **`359 B`** · `~95 tok` · **`1.18 s`** | `2,844 B` (`1,508 B` min) · `~420 tok` · `5.25 s` | **A-MDUI saves `4.07 s` (`4.4×` faster)** |

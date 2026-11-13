@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=20261113_04">
-  <script src="./dist/a-mdui.bundle.js?v=20261113_04"></script>
+  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=20261113_05">
+  <script src="./dist/a-mdui.bundle.js?v=20261113_05"></script>
 
   <style>
     :root {
@@ -2454,30 +2454,6 @@ Sign In
 
 ### End-to-End Performance & Capability Matrix (`A-MarkdownUI` vs. `JSONL Agent-UI`)
 
-::: grid
-::: barchart series
-### LLM Streaming Latency (Seconds @ 80 tok/s)
-Time waiting for LLM token generation before UI renders
-
-| Screen | JSONL Schema | A-MDUI (.mdui) |
-| :--- | :--- | :--- |
-| Login Screen | 5.25 | 1.18 |
-| Create Account | 14.37 | 3.25 |
-| Product List | 13.50 | 3.87 |
-:::
-
-::: barchart series
-### Wire Payload Size (KB)
-JSONL Schema vs. A-MDUI (.mdui)
-
-| Screen | JSONL Schema | A-MDUI (.mdui) |
-| :--- | :--- | :--- |
-| Login Screen | 2.84 | 0.36 |
-| Create Account | 5.80 | 1.25 |
-| Product List | 5.20 | 1.40 |
-:::
-:::
-
 | Benchmark / Capability | **A-MarkdownUI (`.mdui`)** | **JSONL Component-Graph Schema** | Advantage |
 |---|---|---|---|
 | **🔐 Login Screen Payload & LLM Stream (`@ 80 tok/s`)** | **`359 B`** · `~95 tok` · **`1.18 s`** | `2,844 B` (`1,508 B` min) · `~420 tok` · `5.25 s` | **A-MDUI saves `4.07 s` (`4.4×` faster)** |
@@ -2536,7 +2512,7 @@ JSONL Schema vs. A-MDUI (.mdui)
       if (window.location.protocol === 'file:' || !window.location.protocol) {
         loadPoster(markupText);
       } else {
-        fetch('./amarkdownui_visual_poster.mdui?v=20261113_04')
+        fetch('./amarkdownui_visual_poster.mdui?v=20261113_05')
           .then(res => {
             if (!res.ok) throw new Error(res.statusText);
             return res.text();
