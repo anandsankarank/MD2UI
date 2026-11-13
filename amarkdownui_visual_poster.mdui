@@ -859,7 +859,7 @@ Price: **{{ item.price | currency }}** · ⭐ {{ item.rating }}
 
 ### Bottom-Line Executive Summary Across All Three Screens
 
-::: grid (columns: 2)
+::: grid columns:2
 ::: barchart series
 ### Codebase Volume (Lines of Code)
 Hand-written (SwiftUI + Compose + React) vs. Single .mdui
@@ -978,7 +978,7 @@ Sign In
 
 ### End-to-End Performance & Capability Matrix (`A-MarkdownUI` vs. `JSONL Agent-UI`)
 
-::: grid (columns: 2)
+::: grid columns:2
 ::: barchart series
 ### LLM Streaming Latency (Seconds @ 80 tok/s)
 Time waiting for LLM token generation before UI renders
