@@ -130,11 +130,15 @@
 
   <script>
     const markdownData = `
-| Screen | Native Code (iOS + Android + Web) | Shared \`.mdui\` Code | Parse + AST Time | Extra Render Delay (Web / iOS / Android) | User-Perceived Difference |
-|---|---|---|---|---|---|
-| **🔐 1. Login Screen** | \`~360 lines\` *(3 codebases)* | **\`25 lines\`** *(1 file)* | \`0.038 ms\` | **\`+0.2 ms\` to \`+0.4 ms\`** | **Zero** (Instantaneous) |
-| **📝 2. Create Account** | \`~950 lines\` *(3 codebases)* | **\`65 lines\`** *(1 file)* | \`0.070 ms\` | **\`+0.5 ms\` to \`+0.9 ms\`** | **Zero** (Instantaneous) |
-| **🛍️ 3. Product List (12 items)** | \`~750 lines\` *(3 codebases)* | **\`45 lines\`** *(1 file)* | \`0.030 ms\` | **\`+0.9 ms\` to \`+1.6 ms\`** | **Zero** (Instantaneous) |
+### Cheatsheet: A-MarkdownUI Protocol Core Specs
+
+| Protocol Feature | Markup Syntax | Universal Behavior Across Renderers |
+|---|---|---|
+| **In-Document State & Binding** | \`@key(val)\` (e.g. \`@orderStatus("pending")\`) | Declares reactive state directly in markdown; consumes silently and binds to interpolations, conditionals, and forms with zero host code. |
+| **Data Interpolation** | \`{{ customer \\| Guest }}\` | Inline variable evaluation with format filters (\`currency\`, \`percent\`, \`relativeTime\`, arithmetic). |
+| **Reactive Conditionals** | \`::: card if: @isVip\` | Mounts, transitions, and unmounts views dynamically as the bound boolean/expression updates. |
+| **State Action Trigger** | \`[+ Node](action:set:nodes=5)\` | Directly mutates the host state dictionary on user click without network roundtrips. |
+| **Compound Skeletons** | \`::: card+skeleton if:!isLoading\` | Renders real content when ready, or a 120 FPS shimmering placeholder skeleton while loading. |
 `;
 
     window.addEventListener('DOMContentLoaded', () => {
