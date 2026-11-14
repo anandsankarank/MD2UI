@@ -130,11 +130,11 @@
 
   <script>
     const markdownData = `
-| Platform | Native Code | A-MDUI (\`.mdui\`) | Extra Delay (\`% Frame\`) | Submit Action |
-|---|---|---|---|---|
-| **🌐 Web** (DOM / React) | \`~1.8 ms\` | \`~2.1 ms\` | **\`+0.30 ms\`** *(1.8%)* | \`+0.04 ms\` |
-| **🍏 iOS** (SwiftUI) | \`~1.5 ms\` | \`~1.7 ms\` | **\`+0.20 ms\`** *(1.2%)* | \`+0.03 ms\` |
-| **🤖 Android** (Compose) | \`~2.4 ms\` | \`~2.8 ms\` | **\`+0.40 ms\`** *(2.4%)* | \`+0.05 ms\` |
+| Screen | Native Code (iOS + Android + Web) | Shared \`.mdui\` Code | Parse + AST Time | Extra Render Delay (Web / iOS / Android) | User-Perceived Difference |
+|---|---|---|---|---|---|
+| **🔐 1. Login Screen** | \`~360 lines\` *(3 codebases)* | **\`25 lines\`** *(1 file)* | \`0.038 ms\` | **\`+0.2 ms\` to \`+0.4 ms\`** | **Zero** (Instantaneous) |
+| **📝 2. Create Account** | \`~950 lines\` *(3 codebases)* | **\`65 lines\`** *(1 file)* | \`0.070 ms\` | **\`+0.5 ms\` to \`+0.9 ms\`** | **Zero** (Instantaneous) |
+| **🛍️ 3. Product List (12 items)** | \`~750 lines\` *(3 codebases)* | **\`45 lines\`** *(1 file)* | \`0.030 ms\` | **\`+0.9 ms\` to \`+1.6 ms\`** | **Zero** (Instantaneous) |
 `;
 
     window.addEventListener('DOMContentLoaded', () => {
