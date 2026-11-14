@@ -644,7 +644,7 @@ Billed monthly
 @isVip(true)
 
 ### Welcome back, {{ customer }}!
-Status: {{ orderStatus || uppercase }{.bold, #38bdf8}}
+Status: {{ orderStatus || uppercase }{.bold, primary}}
 Configured **{{ nodes }}** edge nodes. Subtotal: {{ nodes * 99 || currency }}/mo
 
 ::: card if: @isVip
@@ -687,8 +687,8 @@ Use `||` to skip the fallback. Transforms the value: `currency`, `percent`, `dat
 
 ::: card interpSeg
 #### 4. Inline Style
-`{.bold, #38bdf8}`  
-Applies font weight, color, or design tokens to the interpolated span.
+`{.bold, primary}`  
+Applies font weight, semantic color reference (e.g. `primary`, `accent`), or design tokens.
 :::
 :::
 :::
@@ -833,7 +833,7 @@ Create Account
 ::: grid
 ~~~ products as item
 ::: card
-### {{ item.name }} {.bold, #38bdf8}{{ item.badge }}{}
+### {{ item.name }} {.bold, primary}{{ item.badge }}{}
 Price: **{{ item.price | currency }}** · ⭐ {{ item.rating }}
 [Add to Cart](action:set:selectedId={{item.id}};action:open-panel:cartSheet){primary}
 :::
