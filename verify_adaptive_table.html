@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Data Rendering Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./dist/a-mdui.bundle.css">
+  <script src="./dist/a-mdui.bundle.js"></script>
+  <style>
+    body {
+      background: #070a13;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      margin: 0;
+      padding: 40px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+    .preview-header {
+      text-align: center;
+      max-width: 820px;
+    }
+    .preview-header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .preview-header p {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+    .viewport-section {
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+    .badge {
+      font-size: 0.75rem;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .desktop-container {
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px;
+      box-sizing: border-box;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+    }
+    .mobile-frame-wrapper {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      padding: 10px 0;
+    }
+    .mobile-frame {
+      width: 375px;
+      background: #0f172a;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 36px;
+      padding: 24px 16px;
+      box-sizing: border-box;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+    .mobile-notch {
+      width: 130px;
+      height: 20px;
+      background: #020617;
+      border-radius: 0 0 14px 14px;
+      margin: -24px auto 16px auto;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-header">
+    <h1>Adaptive Data Rendering: Multi-Platform Layout Verification</h1>
+    <p>Runtime inspection dynamically reflows structured data: rendering a standard multi-column <code>TableView</code> on wide viewports, and reflowing into structured <code>Card</code> tiles with inline header mappings on compact mobile viewports.</p>
+  </div>
+
+  <!-- 1. WIDE VIEWPORT (DESKTOP) -->
+  <div class="viewport-section">
+    <div class="section-title">
+      <span>🖥️ Desktop / Tablet Layout</span>
+      <span class="badge">Wide Viewport (&gt; 600px)</span>
+    </div>
+    <div class="desktop-container">
+      <a-mdui id="desktopView" theme="dark" class="mdui-theme-dark"></a-mdui>
+    </div>
+  </div>
+
+  <!-- 2. COMPACT VIEWPORT (MOBILE) -->
+  <div class="viewport-section">
+    <div class="section-title">
+      <span>📱 Mobile Phone Layout</span>
+      <span class="badge">Compact Viewport (375px Screen)</span>
+    </div>
+    <div class="mobile-frame-wrapper">
+      <div class="mobile-frame">
+        <div class="mobile-notch"></div>
+        <a-mdui id="mobileView" theme="dark" class="mdui-theme-dark"></a-mdui>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const markdownData = `
+| Platform | Native Code | A-MDUI (\`.mdui\`) | Extra Delay (\`% Frame\`) | Submit Action |
+|---|---|---|---|---|
+| **🌐 Web** (DOM / React) | \`~1.8 ms\` | \`~2.1 ms\` | **\`+0.30 ms\`** *(1.8%)* | \`+0.04 ms\` |
+| **🍏 iOS** (SwiftUI) | \`~1.5 ms\` | \`~1.7 ms\` | **\`+0.20 ms\`** *(1.2%)* | \`+0.03 ms\` |
+| **🤖 Android** (Compose) | \`~2.4 ms\` | \`~2.8 ms\` | **\`+0.40 ms\`** *(2.4%)* | \`+0.05 ms\` |
+`;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('desktopView').content = markdownData.trim();
+      document.getElementById('mobileView').content = markdownData.trim();
+    });
+  </script>
+
+</body>
+</html>
