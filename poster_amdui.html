@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=20261114_07">
-  <script src="./dist/a-mdui.bundle.js?v=20261114_07"></script>
+  <link rel="stylesheet" href="./dist/a-mdui.bundle.css?v=20261114_08">
+  <script src="./dist/a-mdui.bundle.js?v=20261114_08"></script>
 
   <style>
     :root {
@@ -591,14 +591,16 @@
       margin-bottom: 8px !important;
     }
 
-    /* GLOBAL RESPONSIVE TABLES (CONTAINED IN LAYOUT, NO HORIZONTAL SCROLL) */
+    /* GLOBAL RESPONSIVE TABLES (CONTAINED IN LAYOUT, RESILIENT DESKTOP & MOBILE CARDS) */
     a-mdui .mdui-table-wrapper,
     a-mdui .codeBox .mdui-table-wrapper,
     a-mdui .cheatsheetSection .mdui-table-wrapper {
       margin: 12px 0 16px 0 !important;
       border: 1px solid rgba(255, 255, 255, 0.08) !important;
       border-radius: 10px !important;
-      overflow: hidden !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch !important;
       background: rgba(15, 23, 42, 0.6) !important;
       width: 100% !important;
       max-width: 100% !important;
@@ -624,6 +626,25 @@
       margin: 0 !important;
       border: none !important;
       background: transparent !important;
+    }
+
+    a-mdui .cheatsheetSection table {
+      table-layout: fixed !important;
+    }
+
+    a-mdui .cheatsheetSection th:nth-child(1),
+    a-mdui .cheatsheetSection td:nth-child(1) {
+      width: 28% !important;
+    }
+
+    a-mdui .cheatsheetSection th:nth-child(2),
+    a-mdui .cheatsheetSection td:nth-child(2) {
+      width: 32% !important;
+    }
+
+    a-mdui .cheatsheetSection th:nth-child(3),
+    a-mdui .cheatsheetSection td:nth-child(3) {
+      width: 40% !important;
     }
 
     a-mdui .codeBox table.mdui-table {
