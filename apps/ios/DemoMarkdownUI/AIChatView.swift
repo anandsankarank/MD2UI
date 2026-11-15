@@ -214,6 +214,7 @@ struct AIChatTab: View {
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.visible, for: .navigationBar)
+            .toolbarBackground(Color(uiColor: .systemBackground), for: .navigationBar)
             #endif
             .toolbar {
                 ToolbarItem(placement: .automatic) {

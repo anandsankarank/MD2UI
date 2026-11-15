@@ -51,10 +51,9 @@ public final class AIChatMocksRepository: @unchecked Sendable {
         data.starters
     }
 
-    /// Evaluates and sets @sendMessage data-binding based on form details.
-    /// When @sendMessage is already set, uses it.
-    /// When the action is performed, sets sendMessage based on form details (e.g. "Order 2 units of Pro Wireless Headphones").
-    /// If sendMessage is empty, shows the button action name.
+    /// Resolves action display message based on @sendMessage data-binding.
+    /// When @sendMessage is set inside the A-MDUI content, displays it in the chat bubble.
+    /// When sendMessage is empty, falls back to displaying the button action name.
     public func resolveActionMessageAndState(
         for action: String,
         state: [String: String],
@@ -62,48 +61,24 @@ public final class AIChatMocksRepository: @unchecked Sendable {
     ) -> (displayMessage: String, updatedState: [String: String]) {
         var mutableState = state
 
-        // 1. If @sendMessage was already explicitly set to a non-empty string, use it
+        // 1. If @sendMessage was set inside the A-MDUI content (e.g. action:set:sendMessage="..."), use it!
         if let existing = mutableState["sendMessage"]?.trimmingCharacters(in: .whitespacesAndNewlines),
            !existing.isEmpty {
             return (existing, mutableState)
         }
 
-        // 2. When action is performed, set sendMessage based on form details
-        var derivedMessage = ""
-
-        // Check scenarios for matching action template (e.g. "Order {{qty|1}} units of {{selectedProduct}}")
+        // 2. Fallback to scenario action displayMessage template if available
         for scenario in data.scenarios {
             for actDef in scenario.actions {
                 if actDef.action.lowercased() == action.lowercased() {
                     let interpolated = Self.interpolate(template: actDef.displayMessage, with: mutableState)
-                    if !interpolated.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                        derivedMessage = interpolated
-                        break
+                    let clean = interpolated.trimmingCharacters(in: .whitespacesAndNewlines)
+                    if !clean.isEmpty {
+                        mutableState["sendMessage"] = clean
+                        return (clean, mutableState)
                     }
                 }
             }
-            if !derivedMessage.isEmpty { break }
-        }
-
-        // Form detail heuristics fallback
-        if derivedMessage.isEmpty {
-            if let prod = mutableState["selectedProduct"], !prod.isEmpty {
-                let qty = mutableState["qty"] ?? "1"
-                derivedMessage = "Order \(qty) units of \(prod)"
-            } else if let dest = mutableState["destination"], !dest.isEmpty {
-                let pax = mutableState["passengers"] ?? "2"
-                let cabin = (mutableState["cabin"] ?? "business").capitalized
-                derivedMessage = "Search available flights to \(dest) for \(pax) passenger(s) in \(cabin) class"
-            } else if let flight = mutableState["selectedFlight"], !flight.isEmpty {
-                let seat = mutableState["seatPref"] ?? "Window"
-                derivedMessage = "Issue instant boarding pass for flight \(flight) with \(seat) seat preference"
-            }
-        }
-
-        // If derivedMessage was created from form details, bind it to @sendMessage
-        if !derivedMessage.isEmpty {
-            mutableState["sendMessage"] = derivedMessage
-            return (derivedMessage, mutableState)
         }
 
         // 3. When sendMessage is empty, show the button action name

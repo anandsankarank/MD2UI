@@ -889,67 +889,33 @@ object AndroidMocksRepository {
     fun getActionDisplayMessage(context: Context, action: String, state: MutableMap<String, String>, label: String? = null): String {
         ensureLoaded(context)
 
-        // 1. If @sendMessage was already set to a non-empty string in the document, use it
+        // 1. If @sendMessage was set inside the A-MDUI content (e.g. action:set:sendMessage="..."), use it!
         val existing = state["sendMessage"]?.trim()
         if (!existing.isNullOrEmpty()) {
             return existing
         }
 
-        // 2. When the action is performed, set sendMessage based on form details
-        var derivedMessage = ""
-
+        // 2. Fallback to scenario action displayMessage template if available
         val actLower = action.lowercase()
         scenariosCache?.forEach { sc ->
             sc.actions.forEach { a ->
                 if (a.action.lowercase() == actLower) {
                     val interpolated = interpolate(a.displayMessage, state).trim()
                     if (interpolated.isNotEmpty()) {
-                        derivedMessage = interpolated
-                        return@forEach
+                        state["sendMessage"] = interpolated
+                        return interpolated
                     }
                 }
             }
-        }
-
-        // Form detail heuristics fallback
-        if (derivedMessage.isEmpty()) {
-            val prod = state["selectedProduct"]
-            if (!prod.isNullOrEmpty()) {
-                val qty = state["qty"] ?: "1"
-                derivedMessage = "Order $qty units of $prod"
-            } else {
-                val dest = state["destination"]
-                if (!dest.isNullOrEmpty()) {
-                    val pax = state["passengers"] ?: "2"
-                    val cabin = (state["cabin"] ?: "business").replaceFirstChar { it.uppercase() }
-                    derivedMessage = "Search available flights to $dest for $pax passenger(s) in $cabin class"
-                } else {
-                    val flight = state["selectedFlight"]
-                    if (!flight.isNullOrEmpty()) {
-                        val seat = state["seatPref"] ?: "Window"
-                        derivedMessage = "Issue instant boarding pass for flight $flight with $seat seat preference"
-                    }
-                }
-            }
-        }
-
-        // If derived, bind to @sendMessage
-        if (derivedMessage.isNotEmpty()) {
-            state["sendMessage"] = derivedMessage
-            return derivedMessage
         }
 
         // 3. When sendMessage is empty, show the button action name
         if (!label.isNullOrBlank() && !label.contains("→")) {
             return label.replace("[", "").replace("]", "").trim()
         }
-        val clean = action.replace(Regex("([a-z])([A-Z])"), "$1 $2")
-            .replace("_", " ")
-            .replace("-", " ")
-            .trim()
-            .split(" ")
-            .joinToString(" ") { it.replaceFirstChar { c -> c.uppercase() } }
-        return clean.ifEmpty { "Continue" }
+
+        val clean = action.replace(Regex("([a-z])([A-Z])"), "$1 $2").replace(Regex("[_-]"), " ").trim()
+        return if (clean.isNotEmpty()) clean.replaceFirstChar { it.uppercase() } else "Continue"
     }
 
     fun resolveResponse(context: Context, userText: String, actionName: String?, actionState: Map<String, String>?): String {

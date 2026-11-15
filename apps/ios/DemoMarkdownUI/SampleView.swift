@@ -13,6 +13,21 @@ struct SampleView: View {
     @State private var toastTimer: DispatchWorkItem?
     @State private var selectedTab: Int = 1
 
+    init() {
+        #if os(iOS)
+        let navBarAppearance = UINavigationBarAppearance()
+        navBarAppearance.configureWithDefaultBackground()
+        UINavigationBar.appearance().standardAppearance = navBarAppearance
+        UINavigationBar.appearance().scrollEdgeAppearance = navBarAppearance
+        UINavigationBar.appearance().compactAppearance = navBarAppearance
+
+        let tabBarAppearance = UITabBarAppearance()
+        tabBarAppearance.configureWithDefaultBackground()
+        UITabBar.appearance().standardAppearance = tabBarAppearance
+        UITabBar.appearance().scrollEdgeAppearance = tabBarAppearance
+        #endif
+    }
+
     var body: some View {
         ZStack(alignment: .top) {
             TabView(selection: $selectedTab) {
@@ -60,6 +75,7 @@ struct SampleView: View {
             }
             #if os(iOS)
             .toolbarBackground(.visible, for: .tabBar)
+            .toolbarBackground(Color(uiColor: .systemBackground), for: .tabBar)
             #endif
 
             // Action feedback banner HUD
@@ -240,7 +256,7 @@ struct DemoDocumentContentView: View {
                 ScrollView {
                     MarkdownView(markdown: content, values: $mdData)
                         .markdownPadding()
-                        .padding(.bottom, 32)
+                        .padding(.bottom, 80)
                         // Safe here: this MarkdownView is always embedded directly inside the
                         // ScrollView above, so LazyVStack has a real scrolling viewport to be
                         // lazy against. Defers off-screen block layout (e.g. Showcase.mdui's
@@ -333,7 +349,7 @@ struct DemoDocumentContentView: View {
                                 MarkdownView(markdown: content, values: $mdData)
                                     .id(content.hashValue)
                                     .markdownPadding()
-                                    .padding(.bottom, 24)
+                                    .padding(.bottom, 60)
                             }
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -345,6 +361,7 @@ struct DemoDocumentContentView: View {
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.visible, for: .navigationBar)
+        .toolbarBackground(Color(uiColor: .systemBackground), for: .navigationBar)
         #endif
         .toolbar {
             ToolbarItem(placement: .principal) {

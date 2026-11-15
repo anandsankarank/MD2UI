@@ -701,48 +701,23 @@ ${errMsg}
     state: Record<string, string>,
     label?: string
   ): string {
-    // 1. If @sendMessage was already explicitly set to non-empty in the data binding, use it
+    // 1. If @sendMessage was set inside the A-MDUI content (e.g. action:set:sendMessage="..."), use it!
     if (state.sendMessage && state.sendMessage.trim() !== '') {
       return state.sendMessage.trim();
     }
 
-    // 2. When the action is performed, set sendMessage based on form details
-    let derivedMessage = '';
-
-    // Check shared mocks.json scenarios for action display template
+    // 2. Fallback to scenario action displayMessage template if available
     const actLower = (action || '').toLowerCase();
     for (const sc of (mocksData.scenarios as any) || []) {
       for (const a of sc.actions || []) {
         if (a.action.toLowerCase() === actLower) {
           const interpolated = AIChatStudio.interpolateTemplate(a.displayMessage, state);
           if (interpolated && interpolated.trim() !== '') {
-            derivedMessage = interpolated.trim();
-            break;
+            state.sendMessage = interpolated.trim();
+            return interpolated.trim();
           }
         }
       }
-      if (derivedMessage) break;
-    }
-
-    // Heuristics fallback from form fields
-    if (!derivedMessage) {
-      if (state.selectedProduct) {
-        const qty = state.qty || '1';
-        derivedMessage = `Order ${qty} units of ${state.selectedProduct}`;
-      } else if (state.destination) {
-        const pax = state.passengers || '2';
-        const cabin = (state.cabin || 'business').charAt(0).toUpperCase() + (state.cabin || 'business').slice(1);
-        derivedMessage = `Search available flights to ${state.destination} for ${pax} passenger(s) in ${cabin} class`;
-      } else if (state.selectedFlight) {
-        const seat = state.seatPref || 'Window';
-        derivedMessage = `Issue instant boarding pass for flight ${state.selectedFlight} with ${seat} seat preference`;
-      }
-    }
-
-    // If derived, bind it to @sendMessage in state
-    if (derivedMessage) {
-      state.sendMessage = derivedMessage;
-      return derivedMessage;
     }
 
     // 3. When sendMessage is empty, show the button action name
