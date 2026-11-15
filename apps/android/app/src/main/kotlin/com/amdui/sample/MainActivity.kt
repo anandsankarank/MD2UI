@@ -139,7 +139,7 @@ enum class DemoDocument(
     val isPrimaryTab: Boolean = false
 ) {
     // Primary Tabs (matching iOS TabView)
-    Guide("Syntax Guide", "Reference Documentation", "Guide", "md", true),
+    Guide("Syntax Guide", "Reference Documentation", "Guide", "mdui", true),
     Showcase("Showcase", "Full Feature Tour", "Showcase", "mdui", true),
     Examples("Examples Index", "Case Studies & Workflows", "Examples", "mdui", true),
     AIChat("AI Chat", "Live LLM Agent Studio", "Showcase", "mdui", true),

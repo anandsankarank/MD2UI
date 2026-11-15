@@ -18,7 +18,8 @@ import '../../packages/web/packages/web/src/styles/components.css';
 // Import AI Chat Studio
 import { AIChatStudio } from './aichat.js';
 
-// Import all 8 .mdui showcase files from common samples directory via Vite ?raw
+// Import all 9 .mdui showcase files from common samples directory via Vite ?raw
+import guideMdui from '../../samples/mdui/Guide.mdui?raw';
 import albumSampleMdui from '../../samples/mdui/AlbumSample.mdui?raw';
 import chartsMdui from '../../samples/mdui/Charts.mdui?raw';
 import checkoutMdui from '../../samples/mdui/Checkout.mdui?raw';
@@ -39,6 +40,22 @@ export interface DocShowcase {
 }
 
 const SHOWCASES: Record<string, DocShowcase> = {
+  guide: {
+    key: 'guide',
+    filename: 'Guide.mdui',
+    title: '📖 A-MDUI Specification & Syntax Reference',
+    description: 'Comprehensive syntax reference: layout containers, form inputs, reactive bindings, and action triggers.',
+    source: guideMdui,
+    getInitialState: () => ({
+      sampleName: 'Jane Appleseed',
+      sampleEmail: 'jane@company.com',
+      samplePhone: '(555) 019-2834',
+      sampleTier: 'Professional',
+      sampleQuota: 50,
+      sampleAlerts: true
+    })
+  },
+
   checkout: {
     key: 'checkout',
     filename: 'Checkout.mdui',

@@ -21,7 +21,7 @@ struct SampleView: View {
                     subtitle: "Reference Documentation",
                     systemImage: "book.pages",
                     filename: "Guide",
-                    ext: "md",
+                    ext: "mdui",
                     onAction: showActionToast
                 )
                 .tabItem {
