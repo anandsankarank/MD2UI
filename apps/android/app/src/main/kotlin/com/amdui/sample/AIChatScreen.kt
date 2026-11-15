@@ -42,6 +42,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
@@ -175,16 +177,18 @@ fun AIChatScreen(onToast: (String) -> Unit) {
         }
     }
 
-    val starterPrompts = remember {
-        listOf(
-            "✈️ Flight Booking" to "Book a flight to Tokyo for 2 passengers with cabin upgrades",
-            "🛍️ Tech Store" to "Show a tech store with filterable products and express checkout",
-            "🔐 Account Signup" to "Create a multi-step account registration form with Personal and Business EIN validation",
-            "📊 SaaS Telemetry" to "Generate a SaaS executive revenue and P99 latency dashboard with charts"
-        )
+    val focusRequester = remember { FocusRequester() }
+
+    val starterPrompts = remember(context) {
+        AndroidMocksRepository.getStarters(context).map { it.label to it.prompt }
     }
 
-    fun sendTurn(userText: String, actionName: String? = null, actionState: Map<String, String>? = null) {
+    fun sendTurn(
+        userText: String,
+        actionName: String? = null,
+        actionState: Map<String, String>? = null,
+        actionLabel: String? = null
+    ) {
         if (isStreaming) return
         scope.launch {
             isStreaming = true
@@ -196,8 +200,9 @@ fun AIChatScreen(onToast: (String) -> Unit) {
                 val stateObj = JSONObject()
                 actionState.forEach { (k, v) -> stateObj.put(k, v) }
                 json.put("state", stateObj)
-                promptContent = "[USER_UI_ACTION] $json"
-                turns.add(ChatTurn(id = userTurnId, isUser = true, content = promptContent, isActionTurn = true))
+                val displayMsg = AndroidMocksRepository.getActionDisplayMessage(context, actionName, actionState, actionLabel)
+                promptContent = "User Action: $displayMsg\n[USER_UI_ACTION] $json"
+                turns.add(ChatTurn(id = userTurnId, isUser = true, content = displayMsg, isActionTurn = true))
             } else {
                 promptContent = userText
                 turns.add(ChatTurn(id = userTurnId, isUser = true, content = userText, isActionTurn = false))
@@ -209,7 +214,11 @@ fun AIChatScreen(onToast: (String) -> Unit) {
             val assistantIdx = turns.lastIndex
 
             if (provider == AndroidLlmProvider.Simulated) {
-                val fullMdui = simulatedMduiResponse(userText, actionName, actionState)
+                val delaySeconds = (10..100).random() / 10f
+                turns[assistantIdx] = turns[assistantIdx].copy(telemetry = "Thinking (${delaySeconds}s)...")
+                delay((delaySeconds * 1000).toLong())
+
+                val fullMdui = AndroidMocksRepository.resolveResponse(context, userText, actionName, actionState)
                 val lines = fullMdui.split("\n")
                 val builder = StringBuilder()
                 for ((i, line) in lines.withIndex()) {
@@ -236,7 +245,7 @@ fun AIChatScreen(onToast: (String) -> Unit) {
                         throw IllegalArgumentException("Missing API Key for ${provider.label}. Tap '🔑 API Keys' at the top to enter your Gemini, Claude, or ChatGPT API key.")
                     }
                     val reply = withContext(Dispatchers.IO) {
-                        requestCloudLlm(provider, modelName, key, systemPrompt, promptContent)
+                        requestCloudLlm(context, provider, modelName, key, systemPrompt, promptContent)
                     }
                     val tok = (reply.length / 4).coerceAtLeast(1)
                     turns[assistantIdx] = turns[assistantIdx].copy(
@@ -598,7 +607,9 @@ fun AIChatScreen(onToast: (String) -> Unit) {
                 value = inputText,
                 onValueChange = { inputText = it },
                 placeholder = { Text("Ask agent to generate any .mdui screen...", fontSize = 12.sp) },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(focusRequester),
                 singleLine = true
             )
             Spacer(modifier = Modifier.width(8.dp))
@@ -607,7 +618,9 @@ fun AIChatScreen(onToast: (String) -> Unit) {
                     val t = inputText.trim()
                     if (t.isNotEmpty()) {
                         inputText = ""
+                        focusRequester.requestFocus()
                         sendTurn(t)
+                        focusRequester.requestFocus()
                     }
                 },
                 enabled = !isStreaming && inputText.isNotBlank()
@@ -712,6 +725,7 @@ private fun stripOuterFence(text: String): String {
 }
 
 private fun requestCloudLlm(
+    context: Context,
     provider: AndroidLlmProvider,
     model: String,
     apiKey: String,
@@ -721,7 +735,7 @@ private fun requestCloudLlm(
     val cleanModel = model.trim()
     val cleanKey = apiKey.trim()
     return when (provider) {
-        AndroidLlmProvider.Simulated -> simulatedMduiResponse(userPrompt, null, null)
+        AndroidLlmProvider.Simulated -> AndroidMocksRepository.resolveResponse(context, userPrompt, null, null)
         AndroidLlmProvider.Gemini -> {
             val isVertexKey = cleanKey.startsWith("AQ.")
             val candidateModels = if (cleanModel == "gemini-3.8-flash") listOf(cleanModel) else listOf(cleanModel, "gemini-3.8-flash")
@@ -858,186 +872,166 @@ private fun requestCloudLlm(
     }
 }
 
-private fun simulatedMduiResponse(
-    userText: String,
-    actionName: String?,
-    actionState: Map<String, String>?
-): String {
-    if (actionName != null && actionState != null) {
-        if (actionName == "searchFlights") {
-            val dest = actionState["destination"] ?: "Tokyo (HND)"
-            val cabin = actionState["cabin"] ?: "business"
-            val pax = actionState["passengers"] ?: "2"
-            return """
-                @selectedFlight("NH-107")
-                @seatPref("Window")
+data class AndroidMockStarter(val id: String, val label: String, val prompt: String)
+data class AndroidMockActionDef(val action: String, val displayMessage: String, val response: String)
+data class AndroidMockScenario(val id: String, val keywords: List<String>, val initialResponse: String, val actions: List<AndroidMockActionDef>)
 
-                ::: card
-                ### ✈️ Select Outbound Flight to $dest
-                Showing availability for **$pax passenger(s)** in **${cabin.uppercase()}** class.
+object AndroidMocksRepository {
+    private var startersCache: List<AndroidMockStarter>? = null
+    private var scenariosCache: List<AndroidMockScenario>? = null
 
-                ??? selectedFlight
-                typeOf: segmented
-                options: ["NH-107", "JL-005", "UA-837"]
-                label: Select Flight
-                ???
+    fun getStarters(context: Context): List<AndroidMockStarter> {
+        ensureLoaded(context)
+        return startersCache ?: emptyList()
+    }
 
-                ??? seatPref
-                typeOf: segmented
-                options: ["Window", "Aisle", "Suite Pair"]
-                label: Seat Preference
-                ???
-
-                [Issue Instant Boarding Pass](action:issueBoardingPass){primary}
-                :::
-            """.trimIndent()
+    fun getActionDisplayMessage(context: Context, action: String, state: Map<String, String>, label: String? = null): String {
+        ensureLoaded(context)
+        val actLower = action.lowercase()
+        scenariosCache?.forEach { sc ->
+            sc.actions.forEach { a ->
+                if (a.action.lowercase() == actLower) {
+                    return interpolate(a.displayMessage, state)
+                }
+            }
         }
-        if (actionName == "issueBoardingPass") {
-            val flight = actionState["selectedFlight"] ?: "NH-107"
-            val seat = actionState["seatPref"] ?: "Window"
+        if (!label.isNullOrBlank() && !label.contains("→")) {
+            return label.replace("[", "").replace("]", "").trim()
+        }
+        val clean = action.replace(Regex("([a-z])([A-Z])"), "$1 $2")
+            .replace("_", " ")
+            .replace("-", " ")
+            .trim()
+            .split(" ")
+            .joinToString(" ") { it.replaceFirstChar { c -> c.uppercase() } }
+        return clean.ifEmpty { "Continue" }
+    }
+
+    fun resolveResponse(context: Context, userText: String, actionName: String?, actionState: Map<String, String>?): String {
+        ensureLoaded(context)
+        if (actionName != null && actionState != null) {
+            val act = actionName.lowercase()
+            scenariosCache?.forEach { sc ->
+                sc.actions.forEach { a ->
+                    if (a.action.lowercase() == act) {
+                        if (act == "submit") {
+                            if (sc.id == "natal_chart" && (actionState.containsKey("dob") || actionState.containsKey("place_of_birth"))) {
+                                return interpolate(a.response, actionState)
+                            }
+                            if (sc.id == "tech_store" && (actionState.containsKey("selectedProduct") || actionState.containsKey("qty"))) {
+                                return interpolate(a.response, actionState)
+                            }
+                            if (sc.id == "account_signup" && (actionState.containsKey("workEmail") || actionState.containsKey("accountType"))) {
+                                return interpolate(a.response, actionState)
+                            }
+                            if (sc.id == "doctor_appointment" && (actionState.containsKey("doctor") || actionState.containsKey("slot"))) {
+                                return interpolate(a.response, actionState)
+                            }
+                            if (sc.id == "saas_telemetry" && (actionState.containsKey("region") || actionState.containsKey("nodes"))) {
+                                return interpolate(a.response, actionState)
+                            }
+                        } else {
+                            return interpolate(a.response, actionState)
+                        }
+                    }
+                }
+            }
+            val summary = actionState.entries.sortedBy { it.key }.joinToString("\n") { "- **${it.key}**: `${it.value}`" }
             return """
-                @gateCountdown(1800)
                 ::: positiveCard
-                ### ✅ Boarding Pass Issued · $flight
-                Seat: **$seat** · Priority Group 1 · Gate Closes In: **{{ gateCountdown || countdown }}**
+                ### ✅ Action Processed: `$actionName`
+                ${if (summary.isEmpty()) "- Status: Verified" else summary}
                 :::
             """.trimIndent()
         }
-        val summary = actionState.entries.joinToString("\n") { "- **${it.key}**: `${it.value}`" }
-        return """
-            ::: positiveCard
-            ### ✅ Action Received by Agent: `$actionName`
-            ${if (summary.isEmpty()) "- Confirmed" else summary}
-            :::
-        """.trimIndent()
-    }
 
-    val lower = userText.lowercase()
-    if (lower.contains("store") || lower.contains("product")) {
-        return """
-            @selectedProduct("Pro Wireless Headphones")
-            @qty(1)
-            @price(299)
-
+        val lower = userText.lowercase()
+        scenariosCache?.forEach { sc ->
+            if (sc.keywords.any { lower.contains(it) }) {
+                return sc.initialResponse
+            }
+        }
+        return scenariosCache?.firstOrNull()?.initialResponse ?: """
             ::: card
-            # 🛍️ Tech Store & Express Checkout
-            ??? selectedProduct
-            typeOf: segmented
-            options: ["Pro Wireless Headphones", "Mechanical Keyboard 75%", "4K OLED Monitor"]
-            label: Select Hardware
-            ???
-
-            ??? qty
-            typeOf: slider
-            min: 1
-            max: 5
-            label: Quantity (@qty)
-            ???
-
-            Total: **{{ qty * price || currency }}**
-
-            [Complete Express Order](action:submit){primary}
+            ### 🤖 A-MDUI Assistant Ready
+            Type any prompt to generate native UI components.
             :::
         """.trimIndent()
     }
 
-    if (lower.contains("account") || lower.contains("signup") || lower.contains("validation")) {
-        return """
-            @accountType("business")
-            @workEmail("alex@acme.io")
-            @taxId("12-3456789")
-
-            ::: card
-            # 🔐 Enterprise Workspace Signup
-            ??? accountType
-            typeOf: segmented
-            options: ["personal", "business"]
-            label: Account Type
-            ???
-
-            ??? workEmail
-            typeOf: email
-            label: Work Email
-            required: true
-            /// workEmail: empty -> "Work email is required"
-            ???
-
-            ::: card if: @accountType == "business"
-            ??? taxId
-            typeOf: text
-            label: US EIN (XX-XXXXXXX)
-            required: true
-            /// taxId: !matches("^[0-9]{2}-[0-9]{7}$") -> "Invalid EIN format"
-            ???
-            :::
-
-            [Create Verified Account](action:submit){primary}
-            :::
-        """.trimIndent()
+    private fun interpolate(template: String, state: Map<String, String>): String {
+        val regex = Regex("""\{\{\s*([a-zA-Z0-9_]+)(\|([^}]+))?\s*\}\}""")
+        return regex.replace(template) { m ->
+            val key = m.groupValues[1]
+            val defVal = if (m.groupValues.size >= 4) m.groupValues[3] else ""
+            state[key] ?: defVal
+        }
     }
 
-    if (lower.contains("dashboard") || lower.contains("saas") || lower.contains("chart")) {
-        return """
-            @region("Global")
-            @nodes(6)
+    private fun ensureLoaded(context: Context) {
+        if (startersCache != null && scenariosCache != null) return
+        try {
+            val jsonStr = context.assets.open("mdui/mocks.json").bufferedReader().use { it.readText() }
+            val root = JSONObject(jsonStr)
+            val startersArr = root.optJSONArray("starters")
+            val startersList = mutableListOf<AndroidMockStarter>()
+            if (startersArr != null) {
+                for (i in 0 until startersArr.length()) {
+                    val s = startersArr.getJSONObject(i)
+                    startersList.add(
+                        AndroidMockStarter(
+                            id = s.optString("id"),
+                            label = s.optString("label"),
+                            prompt = s.optString("prompt")
+                        )
+                    )
+                }
+            }
+            startersCache = startersList
 
-            ::: card
-            # 📊 CloudPulse Executive Telemetry
-            ??? region
-            typeOf: segmented
-            options: ["Global", "US-East", "EU-Central", "AP-Tokyo"]
-            label: Region
-            ???
-
-            Active Region: **{{ region }}** · Cluster Cost: **{{ nodes * 140 || currency }}/mo**
-
-            ::: barChart
-            | Region | Requests (M) |
-            |---|---|
-            | US-East | 48.2 |
-            | EU-Central | 34.6 |
-            | AP-Tokyo | 29.1 |
-            :::
-
-            [+1 Node](action:set:nodes={{nodes+1}}){secondary}
-            [Dispatch SLA Report](action:submit){primary}
-            :::
-        """.trimIndent()
+            val scenariosArr = root.optJSONArray("scenarios")
+            val scenariosList = mutableListOf<AndroidMockScenario>()
+            if (scenariosArr != null) {
+                for (i in 0 until scenariosArr.length()) {
+                    val sc = scenariosArr.getJSONObject(i)
+                    val kwArr = sc.optJSONArray("keywords")
+                    val kwList = mutableListOf<String>()
+                    if (kwArr != null) {
+                        for (k in 0 until kwArr.length()) kwList.add(kwArr.getString(k))
+                    }
+                    val actArr = sc.optJSONArray("actions")
+                    val actList = mutableListOf<AndroidMockActionDef>()
+                    if (actArr != null) {
+                        for (a in 0 until actArr.length()) {
+                            val actObj = actArr.getJSONObject(a)
+                            actList.add(
+                                AndroidMockActionDef(
+                                    action = actObj.optString("action"),
+                                    displayMessage = actObj.optString("displayMessage"),
+                                    response = actObj.optString("response")
+                                )
+                            )
+                        }
+                    }
+                    scenariosList.add(
+                        AndroidMockScenario(
+                            id = sc.optString("id"),
+                            keywords = kwList,
+                            initialResponse = sc.optString("initialResponse"),
+                            actions = actList
+                        )
+                    )
+                }
+            }
+            scenariosCache = scenariosList
+        } catch (_: Exception) {
+            startersCache = listOf(
+                AndroidMockStarter("flight_booking", "✈️ Flight Booking", "Book a flight to Tokyo for 2 passengers with cabin upgrades"),
+                AndroidMockStarter("tech_store", "🛍️ Tech Store", "Show a tech store with filterable products and express checkout"),
+                AndroidMockStarter("account_signup", "🔐 Account Signup", "Create a multi-step account registration form with Personal and Business EIN validation"),
+                AndroidMockStarter("saas_telemetry", "📊 SaaS Telemetry", "Generate a SaaS executive revenue and P99 latency dashboard with charts")
+            )
+            scenariosCache = emptyList()
+        }
     }
-
-    return """
-        @destination("Tokyo (HND)")
-        @cabin("business")
-        @passengers(2)
-
-        ::: card
-        # ✈️ AI Flight Concierge
-        ??? destination
-        typeOf: picker
-        options: ["Tokyo (HND)", "London (LHR)", "Singapore (SIN)"]
-        label: Destination
-        ???
-
-        ??? cabin
-        typeOf: segmented
-        options: ["economy", "business", "first"]
-        label: Cabin Class
-        ???
-
-        ??? passengers
-        typeOf: slider
-        min: 1
-        max: 6
-        label: Passengers (@passengers)
-        ???
-
-        ::: positiveCard if: @cabin == "business"
-        👑 **Business Class**: Lie-flat pod + Lounge access included.
-        :::
-
-        Estimated Total: **{{ passengers * 890 || currency }}**
-
-        [Search Available Flights](action:searchFlights){primary}
-        :::
-    """.trimIndent()
 }

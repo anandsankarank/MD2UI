@@ -79,6 +79,7 @@ struct AIChatTab: View {
     @State private var isStreaming: Bool = false
     @State private var scrollTrigger: Int = 0
     @State private var hasUnreadMessage: Bool = false
+    @FocusState private var isInputFocused: Bool
 
     @State private var provider: LLMProvider = .simulated
     @State private var modelName: String = LLMProvider.simulated.defaultModel
@@ -143,12 +144,9 @@ struct AIChatTab: View {
     For any general, news, election, finance, or informational query, immediately generate an interactive .mdui dashboard with ::: card, ::: barChart / ::: pieChart, pipe tables, and ??? filter controls.
     """
 
-    private let starterPrompts: [(String, String)] = [
-        ("✈️ Flight Booking", "Book a flight to Tokyo for 2 passengers with cabin upgrades"),
-        ("🛍️ Tech Store", "Show a tech store with filterable products and express checkout"),
-        ("🔐 Account Signup", "Create a multi-step account registration form with Personal and Business EIN validation"),
-        ("📊 SaaS Telemetry", "Generate a SaaS executive revenue and P99 latency dashboard with charts")
-    ]
+    private var starterPrompts: [(String, String)] {
+        AIChatMocksRepository.shared.starters.map { ($0.label, $0.prompt) }
+    }
 
     var body: some View {
         NavigationStack {
@@ -607,7 +605,7 @@ struct AIChatTab: View {
         HStack(spacing: 10) {
             TextField("Ask the agent to generate an interactive .mdui screen...", text: $inputText)
                 .textFieldStyle(.roundedBorder)
-                .disabled(isStreaming)
+                .focused($isInputFocused)
                 .onSubmit {
                     submitInput()
                 }
@@ -798,9 +796,11 @@ struct AIChatTab: View {
         let trimmed = inputText.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !isStreaming else { return }
         inputText = ""
+        isInputFocused = true
         scrollTrigger += 1
         Task {
             await sendTurn(userText: trimmed, actionPayload: nil)
+            isInputFocused = true
         }
     }
 
@@ -822,10 +822,10 @@ struct AIChatTab: View {
             actionName = name.isEmpty ? "continue" : name
         }
 
-        let intentText = Self.generateMeaningfulIntent(action: actionName, state: stateDict)
-        onAction("Intent: \(intentText)")
+        let displayMessage = AIChatMocksRepository.shared.displayMessage(for: actionName, state: stateDict)
+        onAction("Action: \(actionName)")
         scrollTrigger += 1
-        await sendTurn(userText: intentText, actionPayload: (action: actionName, state: stateDict))
+        await sendTurn(userText: displayMessage, actionPayload: (action: actionName, state: stateDict))
     }
 
     static func generateMeaningfulIntent(action: String, state: [String: String]) -> String {
@@ -977,6 +977,10 @@ struct AIChatTab: View {
         let idx = messages.count - 1
 
         if provider == .simulated {
+            let delaySeconds = Double.random(in: 1.0...10.0)
+            messages[idx].telemetry = String(format: "Thinking (%.1fs)...", delaySeconds)
+            try? await Task.sleep(nanoseconds: UInt64(delaySeconds * 1_000_000_000))
+
             let fullMdui = Self.simulatedResponse(for: userText, actionPayload: actionPayload)
             let lines = fullMdui.components(separatedBy: "\n")
             var accumulated = ""
@@ -1216,243 +1220,7 @@ struct AIChatTab: View {
     }
 
     static func simulatedResponse(for userText: String, actionPayload: (action: String, state: [String: String])?) -> String {
-        if let actionPayload {
-            let act = actionPayload.action
-            let st = actionPayload.state
-            if act == "searchFlights" {
-                let dest = st["destination"] ?? "Tokyo (HND)"
-                let cabin = st["cabin"] ?? "business"
-                let pax = Int(st["passengers"] ?? "2") ?? 2
-                return """
-                @selectedFlight("NH-107")
-                @seatPref("Window")
-                @passengers(\(pax))
-
-                ::: card
-                ### ✈️ Select Outbound Flight to \(dest)
-                Showing availability for **\(pax) traveler(s)** in **\(cabin.uppercased())** class.
-
-                ??? selectedFlight
-                typeOf: segmented
-                options: ["NH-107", "JL-005", "UA-837"]
-                label: Select Flight
-                ???
-
-                ??? seatPref
-                typeOf: segmented
-                options: ["Window", "Aisle", "Suite Pair"]
-                label: Seat Preference
-                ???
-
-                [Issue Instant Boarding Pass](action:issueBoardingPass){primary}
-                :::
-                """
-            }
-            if act == "issueBoardingPass" {
-                let flight = st["selectedFlight"] ?? "NH-107"
-                let seat = st["seatPref"] ?? "Window"
-                return """
-                @gateCountdown(1800)
-                ::: positiveCard
-                ### ✅ Boarding Pass Issued · \(flight)
-                Seat: **\(seat)** · Priority Group 1 · Gate Closes In: **{{ gateCountdown || countdown }}**
-                :::
-                """
-            }
-            if st["dob"] != nil || st["place_of_birth"] != nil || act == "continue" || act == "submit" {
-                let dob = st["dob"] ?? "1995-08-15"
-                let place = st["place_of_birth"] ?? (st["place"] ?? "Chennai, India")
-                return """
-                # 🔮 Astrological Reading
-
-                ::: positiveCard
-                ### 🌟 Natal Chart Calculated
-                - **Date of Birth**: \(dob)
-                - **Place of Birth**: \(place)
-                - **Sun Sign**: **Leo ♌** (The Sovereign · Fire Element)
-                - **Rising / Ascendant**: **Scorpio ♏**
-                - **Moon Sign**: **Aries ♈**
-                :::
-
-                ::: card
-                ### 🪐 Cosmic Insights & Houses
-                | Planetary Body | House Position | Influence |
-                |---|---|---|
-                | Sun | 10th House (Career) | Natural authority, visionary leadership |
-                | Jupiter | 9th House (Wisdom) | Exceptional fortune in cross-border learning |
-                | Saturn | 6th House (Daily Work) | Relentless dedication to mastery and discipline |
-                :::
-
-                ::: auto
-                [✨ Generate Daily Horoscope](action:horoscope){secondary} [🪐 View Planetary Transits](action:transits){primary}
-                :::
-                """
-            }
-            let summary = st.sorted(by: { $0.key < $1.key }).map { "- **\($0.key)**: `\($0.value)`" }.joined(separator: "\n")
-            return """
-            ::: positiveCard
-            ### ✅ Action Received by Agent: `\(act)`
-            \(summary.isEmpty ? "- Confirmed" : summary)
-            :::
-            """
-        }
-
-        let lower = userText.lowercased()
-        if lower.contains("dob") || lower.contains("birth") || lower.contains("astrolog") {
-            return """
-            @dob("1995-08-15")
-            @place_of_birth("Chennai, India")
-
-            # Personal Details
-            Please enter your birth information below to generate your astrological natal chart.
-
-            ::: card
-            ### Birth Information
-
-            Place of Birth
-            ??? place_of_birth
-            typeOf: text
-            label: Place of Birth
-            placeholder: e.g. Chennai, India
-            ???
-
-            Date of Birth
-            ??? dob
-            typeOf: date
-            label: Date of Birth
-            ???
-
-            [Continue](action:submit){primary}
-            :::
-            """
-        }
-        if lower.contains("store") || lower.contains("product") {
-            return """
-            @selectedProduct("Pro Wireless Headphones")
-            @qty(1)
-            @price(299)
-
-            ::: card
-            # 🛍️ Tech Store & Express Checkout
-            ??? selectedProduct
-            typeOf: segmented
-            options: ["Pro Wireless Headphones", "Mechanical Keyboard 75%", "4K OLED Monitor"]
-            label: Select Hardware
-            ???
-
-            ??? qty
-            typeOf: slider
-            min: 1
-            max: 5
-            label: Quantity (@qty)
-            ???
-
-            Total: **{{ qty * price || currency }}**
-
-            [Complete Express Order](action:submit){primary}
-            :::
-            """
-        }
-
-        if lower.contains("account") || lower.contains("signup") || lower.contains("validation") {
-            return """
-            @accountType("business")
-            @workEmail("alex@acme.io")
-            @taxId("12-3456789")
-
-            ::: card
-            # 🔐 Enterprise Workspace Signup
-            ??? accountType
-            typeOf: segmented
-            options: ["personal", "business"]
-            label: Account Type
-            ???
-
-            ??? workEmail
-            typeOf: email
-            label: Work Email
-            required: true
-            /// workEmail: empty -> "Work email is required"
-            ???
-
-            ::: card if: @accountType == "business"
-            ??? taxId
-            typeOf: text
-            label: US EIN (XX-XXXXXXX)
-            required: true
-            /// taxId: !matches("^[0-9]{2}-[0-9]{7}$") -> "Invalid EIN format"
-            ???
-            :::
-
-            [Create Verified Account](action:submit){primary}
-            :::
-            """
-        }
-
-        if lower.contains("dashboard") || lower.contains("saas") || lower.contains("chart") {
-            return """
-            @region("Global")
-            @nodes(6)
-
-            ::: card
-            # 📊 CloudPulse Executive Telemetry
-            ??? region
-            typeOf: segmented
-            options: ["Global", "US-East", "EU-Central", "AP-Tokyo"]
-            label: Region
-            ???
-
-            Active Region: **{{ region }}** · Cluster Cost: **{{ nodes * 140 || currency }}/mo**
-
-            ::: barChart
-            | Region | Requests (M) |
-            |---|---|
-            | US-East | 48.2 |
-            | EU-Central | 34.6 |
-            | AP-Tokyo | 29.1 |
-            :::
-
-            [+1 Node](action:set:nodes={{nodes+1}}){secondary}
-            [Dispatch SLA Report](action:submit){primary}
-            :::
-            """
-        }
-
-        return """
-        @destination("Tokyo (HND)")
-        @cabin("business")
-        @passengers(2)
-
-        ::: card
-        # ✈️ AI Flight Concierge
-        ??? destination
-        typeOf: picker
-        options: ["Tokyo (HND)", "London (LHR)", "Singapore (SIN)"]
-        label: Destination
-        ???
-
-        ??? cabin
-        typeOf: segmented
-        options: ["economy", "business", "first"]
-        label: Cabin Class
-        ???
-
-        ??? passengers
-        typeOf: slider
-        min: 1
-        max: 6
-        label: Passengers (@passengers)
-        ???
-
-        ::: positiveCard if: @cabin == "business"
-        👑 **Business Class**: Lie-flat pod + Lounge access included.
-        :::
-
-        Estimated Total: **{{ passengers * 890 || currency }}**
-
-        [Search Available Flights](action:searchFlights){primary}
-        :::
-        """
+        AIChatMocksRepository.shared.resolveResponse(for: userText, actionPayload: actionPayload)
     }
 }
 

@@ -3,6 +3,8 @@
  * Complete feature parity with iOS AIChatView.swift and Android AIChatScreen.kt
  */
 
+import mocksData from '../../samples/mdui/mocks.json';
+
 export interface LLMProviderConfig {
   id: string;
   label: string;
@@ -87,28 +89,10 @@ When the user clicks a submit/named action button, you will receive:
 [USER_UI_ACTION] {"action":"...","state":{...}}
 Respond with the next interactive .mdui screen reflecting their submitted state.`;
 
-export const STARTER_PROMPTS: Array<{ label: string; prompt: string }> = [
-  {
-    label: '✈️ Flight Booking',
-    prompt: 'Book a flight to Tokyo (HND) for 2 passengers in Business class with seat selection'
-  },
-  {
-    label: '🛍️ Tech Store',
-    prompt: 'Tech hardware store with headphones, keyboard, quantity slider, and instant order total'
-  },
-  {
-    label: '🩺 Doctor Appointment',
-    prompt: 'Cardiology consultation appointment booking wizard with doctor picker, date, and time slot'
-  },
-  {
-    label: '🔮 Natal Chart',
-    prompt: 'Astrological reading intake form asking for place of birth and date of birth'
-  },
-  {
-    label: '📊 KPI Dashboard',
-    prompt: 'Cloud infrastructure executive telemetry dashboard with P99 latency, CPU, and incident alerts'
-  }
-];
+export const STARTER_PROMPTS: Array<{ label: string; prompt: string }> = (mocksData.starters || []).map(s => ({
+  label: s.label,
+  prompt: s.prompt
+}));
 
 export interface ChatMessage {
   id: string;
@@ -501,14 +485,16 @@ I am an autonomous generative UI assistant powered by the **A-MarkdownUI Protoco
     const text = this.composerInputEl.value.trim();
     if (!text || this.isStreaming) return;
     this.composerInputEl.value = '';
+    this.composerInputEl.focus();
     this.sendTurn(text);
+    this.composerInputEl.focus();
   }
 
   public async sendTurn(userText: string, actionPayload?: { action: string; state: Record<string, string> }) {
     if (this.isStreaming) return;
 
     if (actionPayload && (!userText || userText.trim() === '')) {
-      userText = AIChatStudio.generateMeaningfulIntent(actionPayload.action, actionPayload.state);
+      userText = AIChatStudio.getActionDisplayMessage(actionPayload.action, actionPayload.state);
     }
 
     this.isStreaming = true;
@@ -530,6 +516,11 @@ I am an autonomous generative UI assistant powered by the **A-MarkdownUI Protoco
       let finalContent = '';
 
       if (this.activeProviderId === 'simulated') {
+        const delaySeconds = Math.random() * 9 + 1; // 1 to 10 seconds random delay
+        assistantMsg.telemetry = `Thinking (${delaySeconds.toFixed(1)}s)...`;
+        this.updateMessageDOM(assistantMsg);
+        await new Promise(r => setTimeout(r, delaySeconds * 1000));
+
         const fullSimulated = this.getSimulatedResponse(userText, actionPayload);
         const lines = fullSimulated.split('\n');
         let accumulated = '';
@@ -578,6 +569,7 @@ ${errMsg}
     } finally {
       this.isStreaming = false;
       this.updateStreamingUI(false);
+      this.composerInputEl.focus();
     }
   }
 
@@ -698,355 +690,100 @@ ${errMsg}
     return str.trim();
   }
 
+  public static interpolateTemplate(template: string, state: Record<string, string>): string {
+    return template.replace(/\{\{\s*([a-zA-Z0-9_]+)(\|([^}]+))?\s*\}\}/g, (_, key, __, defVal) => {
+      return state[key] !== undefined && state[key] !== '' ? state[key] : (defVal || '');
+    });
+  }
+
+  public static getActionDisplayMessage(
+    action: string,
+    state: Record<string, string>,
+    label?: string
+  ): string {
+    const actLower = (action || '').toLowerCase();
+
+    // 1. Check shared mocks.json scenarios
+    for (const sc of (mocksData.scenarios as any) || []) {
+      for (const a of sc.actions || []) {
+        if (a.action.toLowerCase() === actLower) {
+          return AIChatStudio.interpolateTemplate(a.displayMessage, state);
+        }
+      }
+    }
+
+    // 2. Clean UI button label
+    if (label && label.trim() !== '' && !label.includes('→')) {
+      return label.replace(/[\[\]]/g, '').trim();
+    }
+
+    // 3. Title-cased action identifier
+    const clean = (action || '')
+      .replace(/([a-z])([A-Z])/g, '$1 $2')
+      .replace(/[_-]/g, ' ')
+      .trim()
+      .replace(/\b\w/g, c => c.toUpperCase());
+    return clean || 'Continue';
+  }
+
   public static generateMeaningfulIntent(
     action: string,
     state: Record<string, string>,
     label?: string
   ): string {
-    const act = (action || '').toLowerCase();
-    const lbl = (label || '').toLowerCase();
-
-    // 1. Flight Search & Booking
-    if (act === 'searchflights' || act.includes('flight') || lbl.includes('flight')) {
-      const dest = state['destination'] || state['to'] || 'Tokyo (HND)';
-      const pax = state['passengers'] || state['pax'] || '2';
-      const rawCabin = state['cabin'] || state['class'] || 'business';
-      const cabin = rawCabin.charAt(0).toUpperCase() + rawCabin.slice(1);
-      return `Search available flights to ${dest} for ${pax} passenger(s) in ${cabin} class.`;
-    }
-
-    // 2. Boarding Pass
-    if (act === 'issueboardingpass' || act.includes('boarding') || lbl.includes('boarding')) {
-      const flight = state['selectedFlight'] || state['flight'] || 'NH-107';
-      const seat = state['seatPref'] || state['seat'] || 'Window';
-      return `Issue instant boarding pass for flight ${flight} with ${seat} seat preference.`;
-    }
-
-    // 3. Checkout / Place Order / Store
-    if (
-      act === 'checkout' ||
-      act === 'placeorder' ||
-      act === 'confirmorder' ||
-      lbl.includes('order') ||
-      lbl.includes('checkout') ||
-      lbl.includes('buy')
-    ) {
-      const total = state['total'] || state['grandTotal'] || state['price'];
-      const prod = state['selectedProduct'] || state['product'] || state['item'];
-      const qty = state['qty'] || state['quantity'] || '1';
-      if (prod) {
-        const totalStr = total ? ` (Total: ${total.startsWith('$') ? total : '$' + total})` : '';
-        return `Order ${qty}x ${prod}${totalStr}.`;
-      }
-      if (total) {
-        return `Proceed to checkout and place order (Total: ${total}).`;
-      }
-      return 'Proceed to checkout with selected order items.';
-    }
-
-    // 4. Doctor / Medical Appointment
-    if (act.includes('appointment') || lbl.includes('appointment') || state['doctor'] || state['appointmentDate']) {
-      const doc = state['doctor'] || 'Physician';
-      const date = state['appointmentDate'] || state['date'] || 'upcoming date';
-      return `Confirm medical consultation with ${doc} on ${date}.`;
-    }
-
-    // 5. Signup / Registration
-    if (
-      act === 'signup' ||
-      act === 'register' ||
-      act === 'createaccount' ||
-      lbl.includes('sign up') ||
-      lbl.includes('register')
-    ) {
-      const role = state['role'] || state['accountType'] || '';
-      const email = state['email'] || state['step1Email'] || '';
-      if (role && email) {
-        return `Submit ${role} account registration for ${email}.`;
-      }
-      return role ? `Submit ${role} account registration.` : 'Submit account registration.';
-    }
-
-    // 6. Astrological Details
-    if (state['dob'] || state['place_of_birth'] || act.includes('astrolog') || lbl.includes('birth')) {
-      const dob = state['dob'] || '1995-08-15';
-      const place = state['place_of_birth'] || 'Chennai, India';
-      return `Calculate natal chart for birth on ${dob} in ${place}.`;
-    }
-
-    // 7. General Submit / Continue
-    if (act === 'submit' || act === 'continue' || act.startsWith('action_') || act === 'form') {
-      const pairs = Object.entries(state)
-        .filter(([k, v]) => !k.startsWith('_') && v && String(v).trim() !== '')
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([k, v]) => `${k.charAt(0).toUpperCase() + k.slice(1)}: ${v}`)
-        .join(', ');
-
-      const actionTitle = label && label.trim() !== '' && !label.includes('→') ? label.trim() : 'Submitted';
-      return pairs ? `${actionTitle} (${pairs})` : `Continue with submitted options.`;
-    }
-
-    // 8. Generic Default Action
-    const cleanLabel = (label || action)
-      .replace(/→/g, '')
-      .replace(/([a-z])([A-Z])/g, '$1 $2')
-      .replace(/[_-]/g, ' ')
-      .trim()
-      .replace(/\b\w/g, c => c.toUpperCase());
-
-    const relevantPairs = Object.entries(state)
-      .filter(([k, v]) => !k.startsWith('_') && v && String(v).trim() !== '')
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([k, v]) => `${k.replace(/[_-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}: ${v}`)
-      .join(', ');
-
-    return relevantPairs ? `${cleanLabel} (${relevantPairs})` : cleanLabel;
+    return AIChatStudio.getActionDisplayMessage(action, state, label);
   }
 
-  private getSimulatedResponse(userText: string, actionPayload?: { action: string; state: Record<string, string> }): string {
+  private getSimulatedResponse(
+    userText: string,
+    actionPayload?: { action: string; state: Record<string, string> }
+  ): string {
     if (actionPayload) {
-      const act = actionPayload.action;
+      const act = actionPayload.action.toLowerCase();
       const st = actionPayload.state || {};
 
-      if (act === 'searchFlights') {
-        const dest = st.destination || 'Tokyo (HND)';
-        const cabin = (st.cabin || 'business').toUpperCase();
-        const pax = st.passengers || '2';
-        return `@selectedFlight("NH-107")
-@seatPref("Window")
-@passengers(${pax})
-
-::: card
-### ✈️ Select Outbound Flight to ${dest}
-Showing availability for **${pax} traveler(s)** in **${cabin}** class.
-
-??? selectedFlight
-typeOf: segmented
-options: ["NH-107", "JL-005", "UA-837"]
-label: Select Flight
-???
-
-??? seatPref
-typeOf: segmented
-options: ["Window", "Aisle", "Suite Pair"]
-label: Seat Preference
-???
-
-[Issue Instant Boarding Pass](action:issueBoardingPass){primary}
-:::`;
+      for (const sc of (mocksData.scenarios as any) || []) {
+        for (const a of sc.actions || []) {
+          if (a.action.toLowerCase() === act) {
+            if (act === 'submit') {
+              if (sc.id === 'natal_chart' && (st.dob || st.place_of_birth)) {
+                return AIChatStudio.interpolateTemplate(a.response, st);
+              }
+              if (sc.id === 'tech_store' && (st.selectedProduct || st.qty)) {
+                return AIChatStudio.interpolateTemplate(a.response, st);
+              }
+              if (sc.id === 'account_signup' && (st.workEmail || st.accountType)) {
+                return AIChatStudio.interpolateTemplate(a.response, st);
+              }
+              if (sc.id === 'doctor_appointment' && (st.doctor || st.slot)) {
+                return AIChatStudio.interpolateTemplate(a.response, st);
+              }
+              if (sc.id === 'saas_telemetry' && (st.region || st.nodes)) {
+                return AIChatStudio.interpolateTemplate(a.response, st);
+              }
+            } else {
+              return AIChatStudio.interpolateTemplate(a.response, st);
+            }
+          }
+        }
       }
 
-      if (act === 'issueBoardingPass') {
-        const flight = st.selectedFlight || 'NH-107';
-        const seat = st.seatPref || 'Window';
-        return `@gateCountdown(1800)
-::: callout [type: success, announce: "Boarding pass issued for flight ${flight}"]
-### ✅ Boarding Pass Issued · ${flight}
-Seat: **${seat}** · Priority Group 1 · Gate Closes In: **{{ gateCountdown | countdown }}**
-:::`;
-      }
-
-      if (st.selectedProduct || act === 'checkout' || act === 'placeOrder' || act.includes('order')) {
-        const prod = st.selectedProduct || 'Pro Wireless Headphones';
-        const qty = st.qty || '1';
-        const price = st.price || '299';
-        const total = st.total || `$${Number(qty) * Number(price)}`;
-        return `@orderId("ORD-98421")
-::: callout [type: success, announce: "Order placed successfully!"]
-### 🛍️ Order Confirmed · {{ orderId }}
-Thank you for your order! Your items have been confirmed and queued for fulfillment.
-:::
-
-::: card
-### 📦 Order Summary
-- **Product**: **${prod}**
-- **Quantity**: ${qty}
-- **Unit Price**: $${price}
-- **Total Paid**: **${total}**
-- **Estimated Delivery**: 2 business days via Express Tracked
-
-[View Live Tracking](action:track){secondary} [Shop More Gear](action:shopAgain){primary}
-:::`;
-      }
-
-      if (st.doctor || st.appointmentDate || act.includes('appointment')) {
-        const doc = st.doctor || 'Dr. Sarah Chen, MD (Cardiology)';
-        const date = st.appointmentDate || '2026-11-20';
-        return `@bookingRef("MED-7719")
-::: callout [type: success, announce: "Appointment confirmed!"]
-### 🩺 Appointment Confirmed · {{ bookingRef }}
-Your consultation has been scheduled with **${doc}**.
-:::
-
-::: card
-### 📋 Consultation Details
-- **Attending Physician**: **${doc}**
-- **Scheduled Date**: ${date} at 10:00 AM EST
-- **Format**: Video Telehealth / Clinical Suite
-- **Pre-visit Instructions**: Please have your recent medical history ready.
-
-[Add to Calendar](action:calendar){secondary} [Reschedule](action:reschedule){primary}
-:::`;
-      }
-
-      if (st.dob || st.place_of_birth) {
-        const dob = st.dob || '1995-08-15';
-        const place = st.place_of_birth || 'Chennai, India';
-        return `# 🔮 Astrological Reading
-
-::: callout [type: success]
-### 🌟 Natal Chart Calculated
-- **Date of Birth**: ${dob}
-- **Place of Birth**: ${place}
-- **Sun Sign**: **Leo ♌** (The Sovereign · Fire Element)
-- **Rising / Ascendant**: **Scorpio ♏**
-- **Moon Sign**: **Aries ♈**
-:::
-
-::: card
-### 🪐 Cosmic Insights & Planetary Houses
-| Planetary Body | House Position | Influence |
-|---|---|---|
-| Sun | 10th House (Career) | Natural authority, visionary leadership |
-| Jupiter | 9th House (Wisdom) | Exceptional fortune in cross-border learning |
-| Saturn | 6th House (Daily Work) | Relentless dedication to mastery and discipline |
-:::
-
-::: row
-[✨ Generate Daily Horoscope](action:horoscope){secondary} [🪐 View Planetary Transits](action:transits){primary}
-:::`;
-      }
-
-      const summary = Object.entries(st).map(([k, v]) => `- **${k}**: \`${v}\``).join('\n');
-      return `::: callout [type: success]
-### ✅ Action Received by Agent: \`${act}\`
-${summary || '- Confirmed'}
-:::`;
+      // Default action confirmation
+      const pairs = Object.entries(st)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([k, v]) => `- **${k}**: \`${v}\``)
+        .join('\n');
+      return `::: positiveCard\n### ✅ Action Processed: \`${actionPayload.action}\`\n${pairs || '- Status: Verified'}\n:::`;
     }
 
     const lower = userText.toLowerCase();
-
-    if (lower.includes('flight') || lower.includes('tokyo') || lower.includes('airline')) {
-      return `@destination("Tokyo (HND)")
-@cabin("business")
-@passengers("2")
-
-::: card
-### ✈️ Flight Search & Reservation
-Find flights to international destinations with instant booking.
-
-??? destination
-typeOf: text
-label: Destination Airport
-placeholder: Tokyo (HND)
-???
-
-??? cabin
-typeOf: segmented
-options: ["economy", "business", "first"]
-label: Cabin Class
-???
-
-??? passengers
-typeOf: slider
-min: 1
-max: 5
-label: Passengers (@passengers)
-???
-
-[Find Available Flights →](action:searchFlights){primary}
-:::`;
+    for (const sc of (mocksData.scenarios as any) || []) {
+      if (sc.keywords.some((kw: string) => lower.includes(kw))) {
+        return sc.initialResponse;
+      }
     }
 
-    if (lower.includes('dob') || lower.includes('birth') || lower.includes('astrolog') || lower.includes('natal')) {
-      return `@dob("1995-08-15")
-@place_of_birth("Chennai, India")
-
-# Personal Details
-Please enter your birth information below to generate your astrological natal chart.
-
-::: card
-### Birth Information
-
-Place of Birth
-??? place_of_birth
-typeOf: text
-label: Place of Birth
-placeholder: e.g. Chennai, India
-???
-
-Date of Birth
-??? dob
-typeOf: date
-label: Date of Birth
-???
-
-[Continue →](action:submit){primary}
-:::`;
-    }
-
-    if (lower.includes('store') || lower.includes('product') || lower.includes('hardware')) {
-      return `@selectedProduct("Pro Wireless Headphones")
-@qty(1)
-@price(299)
-
-::: card
-# 🛍️ Tech Store & Express Checkout
-??? selectedProduct
-typeOf: segmented
-options: ["Pro Wireless Headphones", "Mechanical Keyboard 75%", "4K OLED Monitor"]
-label: Select Hardware
-???
-
-??? qty
-typeOf: slider
-min: 1
-max: 5
-label: Quantity (@qty)
-???
-
-Total: **{{ qty * price | currency }}**
-
-[Order Now](action:submit){primary}
-:::`;
-    }
-
-    if (lower.includes('doctor') || lower.includes('appointment') || lower.includes('medical') || lower.includes('clinic')) {
-      return `@doctor("Dr. Sarah Chen, MD (Cardiology)")
-@appointmentDate("2026-11-20")
-
-::: card
-### 🩺 Doctor Consultation Booking
-Select your physician and preferred appointment date.
-
-??? doctor
-typeOf: picker
-options: ["Dr. Sarah Chen, MD (Cardiology)", "Dr. Marcus Vance, MD (Neurology)", "Dr. Elena Rostova, MD (Dermatology)"]
-label: Attending Physician
-???
-
-??? appointmentDate
-typeOf: date
-label: Preferred Consultation Date
-???
-
-[Confirm Appointment](action:submit){primary}
-:::`;
-    }
-
-    // Generic default
-    return `::: card
-### 📊 Interactive Dashboard Generator
-Generated screen responding to: **"${userText}"**
-
-@metricA(142)
-@metricB(99.4)
-
-- **Total Requests**: {{ metricA * 10 }}
-- **Service SLA**: {{ metricB }}%
-
-[Refresh Live Metrics](action:refresh){secondary} [Generate Report](action:report){primary}
-:::`;
+    return ((mocksData.scenarios as any) && (mocksData.scenarios as any)[0]?.initialResponse) || `::: card\n### 🤖 A-MDUI Assistant Ready\nType any prompt to generate native UI components.\n:::`;
   }
 
   private appendUserMessage(text: string, isAction: boolean, actionPayload?: { action: string; state: Record<string, string> }): ChatMessage {
