@@ -54,7 +54,9 @@ Use single-screen layout only for read-only telemetry, historical reports, elect
    - `[← Back](action:set:step="intake"){secondary}`
    - `[Confirm Booking](action:set:step="confirmed"){primary}`
 5. **Expressions & Interpolation**:
-   - `{{ provider }}` or `{{ count * price | 0 | currency }{.bold, #38bdf8}}`
+   ```markdown
+   {{ provider }} or {{ count * price | 0 | currency }{.bold, #38bdf8}}
+   ```
 
 ---
 
@@ -63,11 +65,15 @@ Use single-screen layout only for read-only telemetry, historical reports, elect
 1. Generate the `.mdui` markup adhering to the Progressive Intake Wizard or Dashboard pattern.
 2. Call `render_mdui`:
    - Pass `content: "<mdui markup>"`, `title: "<Component Title>"`, and `theme: "dark"`.
-3. The tool generates an Antigravity-compliant HTML artifact and returns:
+3. The tool generates an Antigravity-compliant HTML artifact and returns the embed code:
    ```html
    <agent-embed src="file:///<artifact-path>"></agent-embed>
    ```
-   Antigravity renders the live, interactive UI directly in the conversation chat.
+   **CRITICAL REQUIREMENT**: You MUST copy this `<agent-embed src="file://..."></agent-embed>` tag directly into your visible assistant message response so Antigravity renders the live, interactive UI directly in the conversation chat.
+4. **Side Pane Preview**: You can also provide the user with a clickable link to inspect the document in A-MDUI Studio:
+   ```markdown
+   [Open in A-MDUI Studio](http://localhost:4388/)
+   ```
 
 ## Self-Contained Client-Side UI & Actions
 
@@ -75,5 +81,4 @@ A-MDUI Generative UI components are completely **self-contained and autonomous**
 1. All state transitions, multi-step wizards, filtering, calculations, and input interactions occur entirely within the rendered client-side component using `@state` variables and `action:set:...` triggers.
 2. The MCP tool does not attempt to dispatch external HTTP callbacks or push involuntary turns into the agent session.
 3. If the agent needs to ask the user a question to make decisions or continue a backend task, it should use Antigravity's native `ask_question` tool or a plain-text prompt.
-
 
