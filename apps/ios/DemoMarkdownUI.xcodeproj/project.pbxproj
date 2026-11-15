@@ -6,10 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		175F918130AA2B7B00F3772B /* AMarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 175F918030AA2B7B00F3772B /* AMarkdownUI */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		17DED828304D0E7C00053A8F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -61,7 +57,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				175F918130AA2B7B00F3772B /* AMarkdownUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -131,10 +126,6 @@
 				17DED850304D0E7B00053A8F /* ../../samples/mdui */,
 			);
 			name = DemoMarkdownUI;
-			packageProductDependencies = (
-				17F8F3033099821F00DE2E19 /* AMarkdownUI */,
-				175F918030AA2B7B00F3772B /* AMarkdownUI */,
-			);
 			productName = DemoMarkdownUI;
 			productReference = 17DED81A304D0E7B00053A8F /* DemoMarkdownUI.app */;
 			productType = "com.apple.product-type.application";
@@ -218,7 +209,6 @@
 			mainGroup = 17DED811304D0E7B00053A8F;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				175F917F30AA2B7B00F3772B /* XCLocalSwiftPackageReference "../../packages/swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 17DED81B304D0E7B00053A8F /* Products */;
@@ -420,9 +410,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CODE_SIGNING_REQUIRED = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -453,9 +443,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
-				CODE_SIGNING_REQUIRED = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -602,23 +592,7 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCLocalSwiftPackageReference section */
-		175F917F30AA2B7B00F3772B /* XCLocalSwiftPackageReference "../../packages/swift" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../../packages/swift;
-		};
-/* End XCLocalSwiftPackageReference section */
 
-/* Begin XCSwiftPackageProductDependency section */
-		175F918030AA2B7B00F3772B /* AMarkdownUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = AMarkdownUI;
-		};
-		17F8F3033099821F00DE2E19 /* AMarkdownUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = AMarkdownUI;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 17DED812304D0E7B00053A8F /* Project object */;
 }
