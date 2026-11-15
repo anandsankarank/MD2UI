@@ -13,7 +13,7 @@ A complete reference for the **A-MDUI** markup dialect (`.amdui`, with legacy `.
 - [Inline Elements](#inline-elements)
   - [Inline Code](#inline-code) · [Bold](#bold) · [Italic](#italic) · [Bold + Italic](#bold-italic) · [Strikethrough](#strikethrough) · [Links](#links) · [Autolinks](#autolinks) · [Underline](#underline) · [Superscript](#superscript) · [Subscript](#subscript) · [Custom Style Spans](#custom-style-spans) · [Inline Variable Interpolation](#inline-variable-interpolation-key) · [Live Timers & Formatting Filters](#live-timers-formatting-filters) · [Arithmetic Expressions](#arithmetic-expressions-in-interpolation) · [Footnotes](#footnotes-citations)
 - [A-MDUI Extensions](#markdownui-extensions)
-  - **Layout & Containers:** [Groups (`:::`)](#groups) · [Single-Line Groups](#single-line-group-identifier-syntax-pipe-delimiter-shortcut) · [Compound Groups (`::: card+row`)](#compound-group-containers-style-layout-cardrow) · [Loading Shimmer (`::: skeleton`, `::: card+skeleton`)](#loading-shimmer-containers-skeleton-cardskeleton) · [Inherent Layouts & Natural Block Composition](#inherent-layouts-natural-block-composition) · [Background Images & Contrast Scrims](#background-images-contrast-scrims) · [Live Content Replacement (`style: liveContent`)](#live-content-replacement-style-livecontent) · [Panel Definitions (`>>>`)](#panel-definitions) · [Alert & ActionSheet Presentations](#alert-action-sheet-presentation-displaymode-alert-actionsheet) · [Accordion (`^^^`)](#accordion) · [Conditional Views (`|||`)](#conditional-views) · [Multi-State Switch (`||| switch`)](#multi-state-switch-switch-variable)
+  - **Layout & Containers:** [Groups (`:::`)](#groups) · [Single-Line Groups](#single-line-group-identifier-syntax-pipe-delimiter-shortcut) · [Compound Groups (`::: card+row`)](#compound-group-containers-style-layout-cardrow) · [Loading Shimmer (`::: skeleton`, `::: card+skeleton`)](#loading-shimmer-containers-skeleton-cardskeleton) · [Inherent Layouts & Natural Block Composition](#inherent-layouts-natural-block-composition) · [Background Images & Contrast Scrims](#background-images-contrast-scrims) · [Live Content Replacement (`style: liveContent`)](#live-content-replacement-style-livecontent) · [Panel Definitions (`>>>`)](#panel-definitions) · [Alert & ActionSheet Presentations](#alert-action-sheet-presentation-displaymode-alert-actionsheet) · [Accordion (`^^^`)](#accordion) · [Conditional Views (`|||`)](#conditional-views) · [Multi-State Switch (`||| switch`)](#multi-state-switch-switch-variable) · [Accessibility Announcements (`announce:`)](#accessibility--screen-reader-announcements-announce)
   - **Charts & Data Viz:** [Native Charts & Visualizations](#native-charts-visualizations) · [Progress Bar Charts](#progress-bar-charts-progresschart-progress) · [Interactive Charts & Accessibility](#interactive-charts-accessibility)
   - **Actions:** [Actions (`!!!`)](#actions) · [Standalone Action Links & Inline Buttons](#standalone-action-links-inline-buttons-author-shorthand) · [Inset Grouped List Cells](#inset-grouped-list-cell-pattern-tableview-cell)
   - **Forms & Inputs (`???`):** [Input Elements overview](#input-elements) · [Single-Line Form Controls](#single-line-input-declarations-author-shorthand) · [Input Style & Dynamic Attributes](#input-style-style-dynamic-attributes) · [Adaptive Input Sizing](#adaptive-input-sizing-guidelines) · [Text Field](#text-field-typeof-text) · [Textarea](#textarea-typeof-textarea) · [Slider](#slider-typeof-slider) · [Toggle](#toggle-typeof-toggle) · [Date Picker](#date-picker-typeof-datepicker) · [Checkbox](#checkbox-typeof-selections) · [Radio Button](#radio-button-typeof-singleselection) · [Segmented Picker](#segmented-picker-typeof-segmented) · [Standalone Progress Bar](#standalone-progress-bar-typeof-progress) · [Searchable Picker](#searchable-picker-typeof-searchablepicker) · [Type Inference](#type-inference) · [Notes Content Block](#notes-content-block)
@@ -2498,7 +2498,7 @@ Unknown order status.
 
 **Features & Syntax:**
 - **Matching**: Matches against `variable` case-insensitively. Defaults to first branch if variable is unset.
-- **Declarative Announcements (`announce:` or `accessibility:`)**: A case header attribute specifying text to announce to screen readers when the branch becomes active. Supports interpolated variables (e.g. `announce: "Order confirmed. ID #{{receipt.id}}."`).
+- **Declarative Announcements (`announce:`)**: A case header attribute specifying text to announce to screen readers when the branch becomes active. The `announce:` attribute is the strict, single standard across all platforms (no aliases). Supports interpolated variables (e.g. `announce: "Order confirmed. ID #{{receipt.id}}."`).
 - **Inline Bracket Attributes**: Combine transitions and announcements on the case line:
   ```markdown
   case processing [announce: "Processing order...", after: 2s -> completed]:
@@ -2507,7 +2507,6 @@ Unknown order status.
 - **Timed Transitions**: Optional `after: 2s -> <nextState>` automatically transitions the state using background asynchronous timers.
 - **Dynamic Data**: Resolves `{{key}}` interpolations (e.g. `{{receipt.id}}`, `{{receipt.total}}`) inside any branch as soon as backend data is updated via `setData` or two-way binding (`markdownValueById`).
 - **Fallback**: Optional `default:` branch renders if the state matches no declared case.
-
 - **Screen Reader Announcements**: Dynamic screen reader announcements can be authored directly on case headers (`announce: "..."`), and consuming applications can also attach programmatically tailored speech prompts.
 
 **Condition expression syntax:**
@@ -2652,6 +2651,104 @@ Both conditions are satisfied.
 - Opening a new `|||` while one is already open implicitly closes the previous one.
 - An expression with an unknown key evaluates to `false` (`"" == false` and absent key == false).
 - Selections are stored as an array of ids. Use `field=value` to test whether a specific option is selected — it checks array membership, not string equality.
+
+### Accessibility & Screen Reader Announcements (`announce:`)
+
+A-MDUI provides built-in, declarative screen reader announcement capabilities via the `announce:` attribute. It enables dynamic interfaces, reactive state machines, and multi-step workflows to vocally inform assistive technology users (Apple VoiceOver, Google TalkBack, NVDA, and JAWS) of state changes, background task completions, and critical milestones without requiring manual DOM manipulation or imperative platform-specific code.
+
+#### Canonical Keyword Standard
+
+The attribute name is strictly `announce:` across all platforms and syntax constructs. Deprecated aliases (such as `accessibility:`) are not permitted in conforming documents and are rejected by the parser to ensure clean, predictable AST generation.
+
+#### Supported Syntactic Targets
+
+The `announce:` attribute is supported across four core A-MDUI syntactic structures:
+
+| Target | Syntax Pattern | Execution Behavior |
+| :--- | :--- | :--- |
+| **Multi-State Switch** | `case <value> [announce: "..."]:` or line `announce: "..."` | Vocalized when the branch becomes the active state |
+| **Binary Conditional** | `\|\|\| <condition> [announce: "..."]` or line `announce: "..."` | Vocalized when the condition evaluates to `true` |
+| **Container Groups** | `::: <archetype> [announce: "..."]` or block `announce: "..."` | Vocalized when the container enters the hierarchy |
+| **Action Triggers** | `[Label](action:...){announce: "..."}` or `!!!` attribute `announce: "..."` | Vocalized immediately upon user activation |
+
+#### Syntax Examples
+
+##### 1. Multi-State Switch (`||| switch`)
+```markdown
+||| switch checkoutState
+case processing [announce: "Processing your payment. Please wait...", after: 2s -> confirmed]:
+  ⏳ Connecting to payment gateway...
+
+case confirmed [announce: "Payment authorized. Order confirmed, ID #{{order.id}}."]:
+  ✅ **Order Confirmed!**
+  Your tracking number is {{order.id}}.
+
+default:
+  Order pending.
+|||
+```
+
+##### 2. Binary Conditional (`|||`)
+```markdown
+||| isError [announce: "Booking failed. Seat is no longer available. Please choose another flight."]
+::: callout [type: error]
+#### ⚠️ Selection Unavailable
+This seat was just reserved by another traveler.
+:::
+|||
+```
+
+##### 3. Container Groups (`:::`)
+```markdown
+::: callout [type: success, announce: "Boarding pass issued for flight NH-107. Seat Window, Priority Group 1."]
+### ✅ Boarding Pass Issued · NH-107
+**Seat:** Window · **Priority Group:** 1 · **Gate Closes In:** 29:52
+:::
+```
+
+##### 4. Action Buttons (`[...]` & `!!!`)
+```markdown
+<!-- Inline Action Button -->
+[Issue Instant Boarding Pass](action:issuePass){primary, announce: "Boarding pass issued for flight NH-107."}
+
+<!-- Block Action Button -->
+!!! issueTicket
+trigger: action:issueTicket
+style: primary
+announce: "Ticket issued. Confirmation sent to your email."
+---
+Confirm & Issue Ticket
+!!!
+```
+
+#### Template Interpolation
+
+Announcements fully support reactive variable interpolation using `{{variable}}` syntax. Dynamic values from form controls, dataset records, or host state bindings are resolved before the announcement is vocalized:
+
+```markdown
+announce: "Flight {{selectedFlight}} selected for {{passengerCount}} traveler(s). Total: {{totalPrice | currency}}."
+```
+
+#### Live Ticking Timers vs. Milestone Announcements
+
+A-MDUI distinguishes between **high-frequency UI updates** and **declarative milestone announcements** to balance visual richness with screen reader usability:
+
+1. **High-Frequency Visual Countdowns (`{{ timer \| countdown }}` / `TimelineView`)**:
+   - Visual timers that tick every second ("Gate Closes In: 29:52") must **not** dispatch speech announcements every second, as this produces unbearable audio chatter and completely blocks the user from navigating the screen.
+   - For continuous countdowns, assistive technologies rely on the **On-Focus Snapshot Model**: VoiceOver and TalkBack read the exact remaining time when the user focuses on the card or timer element (e.g. *"Gate Closes In: 29 minutes and 52 seconds"*).
+2. **Milestone Announcements (`announce:`)**:
+   - Critical threshold events (such as transitioning from selection to "Boarding Pass Issued", or reaching "Final Call - 5 minutes remaining") dispatch explicit announcements via `announce:`.
+   - Assistive technologies interrupt or queue these milestone events politely, keeping the user informed of critical state changes even if their focus is elsewhere.
+
+#### Platform Implementation Architecture
+
+| Platform | Assistive Technology API | Implementation Mechanism |
+| :--- | :--- | :--- |
+| **SwiftUI (AMarkdownUI)** | Apple VoiceOver | `AccessibilityNotification.Announcement(resolvedText).post()` |
+| **Web (@a-mdui/web / React)** | NVDA, JAWS, VoiceOver, TalkBack | Offscreen dynamic live region container (`aria-live="polite"`, `aria-atomic="true"`) |
+| **Android (Compose)** | Google TalkBack | `AccessibilityEvent(AccessibilityEvent.TYPE_ANNOUNCEMENT)` dispatched via the accessibility manager |
+
+---
 
 ### Input Elements (`???`)
 

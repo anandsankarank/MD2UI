@@ -348,6 +348,7 @@ attr                    ::= "if" (":" | "=") condition
                           | "unless" (":" | "=") condition
                           | "bg-image" ":" uri
                           | "id" ":" identifier
+                          | "announce" ":" string
                           | "{" style-modifier "}"
 ```
 
@@ -377,14 +378,22 @@ The `widget-name` grammar above lists ten author-facing keywords, but `InputWidg
 
 ```
 conditional            ::= binary-conditional | multi-way-conditional
-binary-conditional     ::= "|||" condition NEWLINE true-body ("else:" NEWLINE false-body)? "|||"
+binary-conditional     ::= "|||" condition (binary-attr)? NEWLINE true-body ("else:" NEWLINE false-body)? "|||"
 multi-way-conditional  ::= "|||" "switch" identifier NEWLINE
-                           ("case" value ":" (("after:" duration "->" value) NEWLINE)? body)+
+                           ("case" value (case-inline-attr)? ":" (case-line-attr NEWLINE)* body)+
                            ("default:" body)?
                            "|||"
+case-inline-attr       ::= "[" (case-attr ("," case-attr)*) "]"
+case-line-attr         ::= case-attr
+case-attr              ::= "after:" duration "->" value | "announce:" string
+binary-attr            ::= "[" "announce:" string "]" | "announce:" string
 ```
 
-`condition` is the expression grammar of §7.1. The multi-way form matches the variable's current value case-insensitively against each case label as text; `after: <duration> -> <next-value>` declares an automated timed transition evaluated once the arm becomes active. A loop-scoped binary conditional (condition references only loop-position metadata) is evaluated at loop-expansion time (§5.5.5) rather than producing a runtime conditional node.
+`condition` is the expression grammar of §7.1. The multi-way form matches the variable's current value case-insensitively against each case label as text; `after: <duration> -> <next-value>` declares an automated timed transition evaluated once the arm becomes active; `announce: <string>` declares dynamic text to announce to screen readers upon state activation. A loop-scoped binary conditional (condition references only loop-position metadata) is evaluated at loop-expansion time (§5.5.5) rather than producing a runtime conditional node.
+
+#### 6.3.1 Declarative Screen Reader Announcements (`announce:`)
+
+A conforming implementation MUST support declarative screen reader announcements using the `announce:` attribute on conditional switch cases, binary conditional headers, container blocks (§6.1), and action elements (§6.6). The attribute name MUST strictly be `announce:`; deprecated aliases (such as `accessibility:`) MUST NOT be recognized. When the associated branch, container, or action becomes active or triggers, the implementation MUST dispatch an announcement through the host platform's accessibility system (`AccessibilityNotification.Announcement` in SwiftUI, dynamic `aria-live="polite"` live regions in Web, and `AccessibilityEvent.TYPE_ANNOUNCEMENT` in Android Compose). Interpolations (`{{key}}`) within the announcement string MUST be evaluated against current document state prior to dispatch. Continuous high-frequency timers (e.g. `{{ timer | countdown }}`) MUST use on-focus snapshot readout rather than per-second announcements to avoid assistive audio degradation.
 
 ### 6.4 Loops — `~~~`
 
@@ -425,10 +434,12 @@ Triggered via an "open panel" action trigger referencing the panel's id. All fou
 action-block    ::= "!!!" id NEWLINE
                      "trigger" ":" trigger (";" trigger)*  NEWLINE
                      "style" ":" style-name NEWLINE
+                     ("announce" ":" string NEWLINE)?
                      "---" body "!!!"
 action-link     ::= "[" label "]" ("(" url ")")? ("{" link-attr* "}")?
 link-attr       ::= style-shorthand | "full" | "disabled" ":" condition
                   | "id" ":" identifier | ("content"|"view") ":" panel-ref
+                  | "announce" ":" string
 style-name      ::= "primary" | "secondary" | "ghost" | "destructive"
                   | "plain" | "processing" | "chevron" | custom-name
 trigger         ::= scheme ":" payload
