@@ -39,6 +39,12 @@ android {
     buildFeatures {
         compose = true
     }
+
+    sourceSets {
+        getByName("main") {
+            assets.srcDirs("src/main/assets", "../../../samples")
+        }
+    }
 }
 
 tasks.withType<KotlinCompile>().configureEach {

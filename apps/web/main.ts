@@ -18,15 +18,15 @@ import '../../packages/web/packages/web/src/styles/components.css';
 // Import AI Chat Studio
 import { AIChatStudio } from './aichat.js';
 
-// Import all 8 .mdui showcase files via Vite ?raw
-import albumSampleMdui from './mdui/AlbumSample.mdui?raw';
-import chartsMdui from './mdui/Charts.mdui?raw';
-import checkoutMdui from './mdui/Checkout.mdui?raw';
-import dashboardMdui from './mdui/Dashboard.mdui?raw';
-import examplesMdui from './mdui/Examples.mdui?raw';
-import sampleMdui from './mdui/Sample.mdui?raw';
-import showcaseMdui from './mdui/Showcase.mdui?raw';
-import todoMdui from './mdui/Todo.mdui?raw';
+// Import all 8 .mdui showcase files from common samples directory via Vite ?raw
+import albumSampleMdui from '../../samples/mdui/AlbumSample.mdui?raw';
+import chartsMdui from '../../samples/mdui/Charts.mdui?raw';
+import checkoutMdui from '../../samples/mdui/Checkout.mdui?raw';
+import dashboardMdui from '../../samples/mdui/Dashboard.mdui?raw';
+import examplesMdui from '../../samples/mdui/Examples.mdui?raw';
+import sampleMdui from '../../samples/mdui/Sample.mdui?raw';
+import showcaseMdui from '../../samples/mdui/Showcase.mdui?raw';
+import todoMdui from '../../samples/mdui/Todo.mdui?raw';
 
 export interface DocShowcase {
   key: string;
