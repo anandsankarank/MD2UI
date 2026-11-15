@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		17F8F3043099821F00DE2E19 /* AMarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 17F8F3033099821F00DE2E19 /* AMarkdownUI */; };
+		175F918130AA2B7B00F3772B /* AMarkdownUI in Frameworks */ = {isa = PBXBuildFile; productRef = 175F918030AA2B7B00F3772B /* AMarkdownUI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,11 +39,6 @@
 			path = DemoMarkdownUI;
 			sourceTree = "<group>";
 		};
-		17DED850304D0E7B00053A8F /* Samples */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = "../../samples/mdui";
-			sourceTree = "<group>";
-		};
 		17DED82A304D0E7C00053A8F /* DemoMarkdownUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = DemoMarkdownUITests;
@@ -54,6 +49,11 @@
 			path = DemoMarkdownUIUITests;
 			sourceTree = "<group>";
 		};
+		17DED850304D0E7B00053A8F /* ../../samples/mdui */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ../../samples/mdui;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -61,7 +61,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				17F8F3043099821F00DE2E19 /* AMarkdownUI in Frameworks */,
+				175F918130AA2B7B00F3772B /* AMarkdownUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -93,7 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				17DED81C304D0E7B00053A8F /* DemoMarkdownUI */,
-				17DED850304D0E7B00053A8F /* Samples */,
+				17DED850304D0E7B00053A8F /* ../../samples/mdui */,
 				17DED82A304D0E7C00053A8F /* DemoMarkdownUITests */,
 				17DED834304D0E7C00053A8F /* DemoMarkdownUIUITests */,
 				171E8DA83075F3D6005EF790 /* Frameworks */,
@@ -128,11 +128,12 @@
 			);
 			fileSystemSynchronizedGroups = (
 				17DED81C304D0E7B00053A8F /* DemoMarkdownUI */,
-				17DED850304D0E7B00053A8F /* Samples */,
+				17DED850304D0E7B00053A8F /* ../../samples/mdui */,
 			);
 			name = DemoMarkdownUI;
 			packageProductDependencies = (
 				17F8F3033099821F00DE2E19 /* AMarkdownUI */,
+				175F918030AA2B7B00F3772B /* AMarkdownUI */,
 			);
 			productName = DemoMarkdownUI;
 			productReference = 17DED81A304D0E7B00053A8F /* DemoMarkdownUI.app */;
@@ -217,7 +218,7 @@
 			mainGroup = 17DED811304D0E7B00053A8F;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				17F8F3023099821F00DE2E19 /* XCLocalSwiftPackageReference "../../packages/swift" */,
+				175F917F30AA2B7B00F3772B /* XCLocalSwiftPackageReference "../../packages/swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 17DED81B304D0E7B00053A8F /* Products */;
@@ -419,7 +420,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_REQUIRED = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -450,7 +453,9 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGNING_REQUIRED = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -598,13 +603,17 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		17F8F3023099821F00DE2E19 /* XCLocalSwiftPackageReference "../../packages/swift" */ = {
+		175F917F30AA2B7B00F3772B /* XCLocalSwiftPackageReference "../../packages/swift" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../../packages/swift;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		175F918030AA2B7B00F3772B /* AMarkdownUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AMarkdownUI;
+		};
 		17F8F3033099821F00DE2E19 /* AMarkdownUI */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = AMarkdownUI;
