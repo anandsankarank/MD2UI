@@ -6,8 +6,14 @@ Thumbs.db
 .build/
 Packages/
 !packages/
-*.xcodeproj
-*.xcworkspace
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+*.xcworkspace/*
+!*.xcworkspace/contents.xcworkspacedata
+*.xcuserdatad
+xcuserdata/
+DerivedData/
 .swiftpm/
 
 # Android / Gradle
@@ -18,6 +24,7 @@ local.properties
 
 # Web / Node
 node_modules/
+apps/**/dist/
 !/dist/
 
 # Recorded Video Evidence Output
