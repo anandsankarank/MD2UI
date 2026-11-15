@@ -16,7 +16,8 @@ GitHub Repository →
 :::
 :::
 
-::: callout type="info" title="Universal Cross-Platform Architecture"
+::: neutralCard
+ℹ️ **Universal Cross-Platform Architecture**
 Every `.mdui` document compiles to a unified Abstract Syntax Tree (AST) with identical visual presentation and autonomous state evaluation across **Web** (`@a-mdui/web`), **iOS** (`AMarkdownUI` SwiftUI), and **Android** (`amarkdownui` Jetpack Compose).
 :::
 
@@ -94,23 +95,19 @@ Requests / sec
 :::
 :::
 
-### 2.4 Callouts & Banners (`::: callout type="..."`)
-Callouts highlight critical notices, advice, warnings, or error states.
+### 2.4 Semantic Status Cards (`::: neutralCard`, `::: positiveCard`, `::: negativeCard`)
+Semantic cards highlight critical notices, advice, warnings, or verified states with theme-aware accent borders and tints.
 
-::: callout type="info" title="Informational Note"
-Useful background details, documentation tips, or non-critical hints for the reader.
+::: neutralCard
+ℹ️ **Informational Notice**: Useful background details, documentation tips, or non-critical hints for the reader.
 :::
 
-::: callout type="success" title="Success Milestone"
-Positive outcome confirmation, deployment success, or verified action complete.
+::: positiveCard
+✅ **Success Milestone**: Positive outcome confirmation, deployment success, or verified action complete.
 :::
 
-::: callout type="warning" title="Warning Notice"
-Potential configuration conflict, quota threshold warning, or breaking change ahead.
-:::
-
-::: callout type="error" title="Critical Alert"
-Fatal error, access denial, failed assertion, or urgent escalation.
+::: negativeCard
+⚠️ **Critical Alert**: Potential configuration conflict, quota threshold warning, or breaking change ahead.
 :::
 
 ---
@@ -283,6 +280,6 @@ fun AppScreen(content: String) {
 
 ---
 
-::: callout type="success" title="Ready to Build"
-Explore the **Showcase**, **Retail Checkout**, **KPI Dashboard**, and **AI Chat Studio** tabs for complete production workflows.
+::: positiveCard
+🎉 **Ready to Build**: Explore the **Showcase**, **Retail Checkout**, **KPI Dashboard**, and **AI Chat Studio** tabs for complete production workflows.
 :::
