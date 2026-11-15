@@ -39,6 +39,11 @@
 			path = DemoMarkdownUI;
 			sourceTree = "<group>";
 		};
+		17DED850304D0E7B00053A8F /* Samples */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "../../samples/mdui";
+			sourceTree = "<group>";
+		};
 		17DED82A304D0E7C00053A8F /* DemoMarkdownUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = DemoMarkdownUITests;
@@ -88,6 +93,7 @@
 			isa = PBXGroup;
 			children = (
 				17DED81C304D0E7B00053A8F /* DemoMarkdownUI */,
+				17DED850304D0E7B00053A8F /* Samples */,
 				17DED82A304D0E7C00053A8F /* DemoMarkdownUITests */,
 				17DED834304D0E7C00053A8F /* DemoMarkdownUIUITests */,
 				171E8DA83075F3D6005EF790 /* Frameworks */,
@@ -122,6 +128,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				17DED81C304D0E7B00053A8F /* DemoMarkdownUI */,
+				17DED850304D0E7B00053A8F /* Samples */,
 			);
 			name = DemoMarkdownUI;
 			packageProductDependencies = (
