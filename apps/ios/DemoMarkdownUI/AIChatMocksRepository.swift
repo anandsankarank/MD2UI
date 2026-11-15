@@ -51,31 +51,81 @@ public final class AIChatMocksRepository: @unchecked Sendable {
         data.starters
     }
 
-    /// Returns a clean display message for the chat UI bubble without exposing form data.
-    public func displayMessage(for action: String, state: [String: String], actionLabel: String? = nil) -> String {
-        // 1. Check if scenario defines a specific displayMessage for this action
+    /// Evaluates and sets @sendMessage data-binding based on form details.
+    /// When @sendMessage is already set, uses it.
+    /// When the action is performed, sets sendMessage based on form details (e.g. "Order 2 units of Pro Wireless Headphones").
+    /// If sendMessage is empty, shows the button action name.
+    public func resolveActionMessageAndState(
+        for action: String,
+        state: [String: String],
+        actionLabel: String? = nil
+    ) -> (displayMessage: String, updatedState: [String: String]) {
+        var mutableState = state
+
+        // 1. If @sendMessage was already explicitly set to a non-empty string, use it
+        if let existing = mutableState["sendMessage"]?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !existing.isEmpty {
+            return (existing, mutableState)
+        }
+
+        // 2. When action is performed, set sendMessage based on form details
+        var derivedMessage = ""
+
+        // Check scenarios for matching action template (e.g. "Order {{qty|1}} units of {{selectedProduct}}")
         for scenario in data.scenarios {
             for actDef in scenario.actions {
                 if actDef.action.lowercased() == action.lowercased() {
-                    return Self.interpolate(template: actDef.displayMessage, with: state)
+                    let interpolated = Self.interpolate(template: actDef.displayMessage, with: mutableState)
+                    if !interpolated.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                        derivedMessage = interpolated
+                        break
+                    }
                 }
+            }
+            if !derivedMessage.isEmpty { break }
+        }
+
+        // Form detail heuristics fallback
+        if derivedMessage.isEmpty {
+            if let prod = mutableState["selectedProduct"], !prod.isEmpty {
+                let qty = mutableState["qty"] ?? "1"
+                derivedMessage = "Order \(qty) units of \(prod)"
+            } else if let dest = mutableState["destination"], !dest.isEmpty {
+                let pax = mutableState["passengers"] ?? "2"
+                let cabin = (mutableState["cabin"] ?? "business").capitalized
+                derivedMessage = "Search available flights to \(dest) for \(pax) passenger(s) in \(cabin) class"
+            } else if let flight = mutableState["selectedFlight"], !flight.isEmpty {
+                let seat = mutableState["seatPref"] ?? "Window"
+                derivedMessage = "Issue instant boarding pass for flight \(flight) with \(seat) seat preference"
             }
         }
 
-        // 2. If a clean UI button label is available, prefer it
-        if let label = actionLabel?.trimmingCharacters(in: .whitespacesAndNewlines),
-           !label.isEmpty, !label.contains("→") {
-            let clean = label.replacingOccurrences(of: #"[\[\]]"#, with: "", options: .regularExpression)
-            return clean
+        // If derivedMessage was created from form details, bind it to @sendMessage
+        if !derivedMessage.isEmpty {
+            mutableState["sendMessage"] = derivedMessage
+            return (derivedMessage, mutableState)
         }
 
-        // 3. Normalized title-cased fallback based on the action identifier
-        let clean = action
-            .replacingOccurrences(of: "([a-z])([A-Z])", with: "$1 $2", options: .regularExpression)
-            .replacingOccurrences(of: "_", with: " ")
-            .replacingOccurrences(of: "-", with: " ")
-            .capitalized
-        return clean.isEmpty ? "Continue" : clean
+        // 3. When sendMessage is empty, show the button action name
+        let buttonActionName: String = {
+            if let label = actionLabel?.trimmingCharacters(in: .whitespacesAndNewlines),
+               !label.isEmpty, !label.contains("→") {
+                return label.replacingOccurrences(of: #"[\[\]]"#, with: "", options: .regularExpression)
+            }
+            let clean = action
+                .replacingOccurrences(of: "([a-z])([A-Z])", with: "$1 $2", options: .regularExpression)
+                .replacingOccurrences(of: "_", with: " ")
+                .replacingOccurrences(of: "-", with: " ")
+                .capitalized
+            return clean.isEmpty ? "Continue" : clean
+        }()
+
+        return (buttonActionName, mutableState)
+    }
+
+    /// Convenience accessor for resolving display message
+    public func displayMessage(for action: String, state: [String: String], actionLabel: String? = nil) -> String {
+        return resolveActionMessageAndState(for: action, state: state, actionLabel: actionLabel).displayMessage
     }
 
     /// Resolves the simulated .mdui response for a user prompt or submitted action.

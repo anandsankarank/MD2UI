@@ -195,12 +195,13 @@ fun AIChatScreen(onToast: (String) -> Unit) {
             val userTurnId = nextId++
             val promptContent: String
             if (actionName != null && actionState != null) {
+                val mutableState = actionState.toMutableMap()
+                val displayMsg = AndroidMocksRepository.getActionDisplayMessage(context, actionName, mutableState, actionLabel)
                 val json = JSONObject()
                 json.put("action", actionName)
                 val stateObj = JSONObject()
-                actionState.forEach { (k, v) -> stateObj.put(k, v) }
+                mutableState.forEach { (k, v) -> stateObj.put(k, v) }
                 json.put("state", stateObj)
-                val displayMsg = AndroidMocksRepository.getActionDisplayMessage(context, actionName, actionState, actionLabel)
                 promptContent = "User Action: $displayMsg\n[USER_UI_ACTION] $json"
                 turns.add(ChatTurn(id = userTurnId, isUser = true, content = displayMsg, isActionTurn = true))
             } else {
@@ -885,16 +886,60 @@ object AndroidMocksRepository {
         return startersCache ?: emptyList()
     }
 
-    fun getActionDisplayMessage(context: Context, action: String, state: Map<String, String>, label: String? = null): String {
+    fun getActionDisplayMessage(context: Context, action: String, state: MutableMap<String, String>, label: String? = null): String {
         ensureLoaded(context)
+
+        // 1. If @sendMessage was already set to a non-empty string in the document, use it
+        val existing = state["sendMessage"]?.trim()
+        if (!existing.isNullOrEmpty()) {
+            return existing
+        }
+
+        // 2. When the action is performed, set sendMessage based on form details
+        var derivedMessage = ""
+
         val actLower = action.lowercase()
         scenariosCache?.forEach { sc ->
             sc.actions.forEach { a ->
                 if (a.action.lowercase() == actLower) {
-                    return interpolate(a.displayMessage, state)
+                    val interpolated = interpolate(a.displayMessage, state).trim()
+                    if (interpolated.isNotEmpty()) {
+                        derivedMessage = interpolated
+                        return@forEach
+                    }
                 }
             }
         }
+
+        // Form detail heuristics fallback
+        if (derivedMessage.isEmpty()) {
+            val prod = state["selectedProduct"]
+            if (!prod.isNullOrEmpty()) {
+                val qty = state["qty"] ?: "1"
+                derivedMessage = "Order $qty units of $prod"
+            } else {
+                val dest = state["destination"]
+                if (!dest.isNullOrEmpty()) {
+                    val pax = state["passengers"] ?: "2"
+                    val cabin = (state["cabin"] ?: "business").replaceFirstChar { it.uppercase() }
+                    derivedMessage = "Search available flights to $dest for $pax passenger(s) in $cabin class"
+                } else {
+                    val flight = state["selectedFlight"]
+                    if (!flight.isNullOrEmpty()) {
+                        val seat = state["seatPref"] ?: "Window"
+                        derivedMessage = "Issue instant boarding pass for flight $flight with $seat seat preference"
+                    }
+                }
+            }
+        }
+
+        // If derived, bind to @sendMessage
+        if (derivedMessage.isNotEmpty()) {
+            state["sendMessage"] = derivedMessage
+            return derivedMessage
+        }
+
+        // 3. When sendMessage is empty, show the button action name
         if (!label.isNullOrBlank() && !label.contains("→")) {
             return label.replace("[", "").replace("]", "").trim()
         }

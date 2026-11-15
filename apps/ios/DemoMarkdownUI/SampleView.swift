@@ -58,6 +58,9 @@ struct SampleView: View {
                 }
                 .tag(3)
             }
+            #if os(iOS)
+            .toolbarBackground(.visible, for: .tabBar)
+            #endif
 
             // Action feedback banner HUD
             if let toastMessage {
@@ -237,6 +240,7 @@ struct DemoDocumentContentView: View {
                 ScrollView {
                     MarkdownView(markdown: content, values: $mdData)
                         .markdownPadding()
+                        .padding(.bottom, 32)
                         // Safe here: this MarkdownView is always embedded directly inside the
                         // ScrollView above, so LazyVStack has a real scrolling viewport to be
                         // lazy against. Defers off-screen block layout (e.g. Showcase.mdui's
@@ -329,6 +333,7 @@ struct DemoDocumentContentView: View {
                                 MarkdownView(markdown: content, values: $mdData)
                                     .id(content.hashValue)
                                     .markdownPadding()
+                                    .padding(.bottom, 24)
                             }
                         }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -339,6 +344,7 @@ struct DemoDocumentContentView: View {
         .navigationTitle(title)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.visible, for: .navigationBar)
         #endif
         .toolbar {
             ToolbarItem(placement: .principal) {

@@ -213,6 +213,7 @@ struct AIChatTab: View {
             .navigationTitle("AI Agent Studio")
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
+            .toolbarBackground(.visible, for: .navigationBar)
             #endif
             .toolbar {
                 ToolbarItem(placement: .automatic) {
@@ -822,10 +823,13 @@ struct AIChatTab: View {
             actionName = name.isEmpty ? "continue" : name
         }
 
-        let displayMessage = AIChatMocksRepository.shared.displayMessage(for: actionName, state: stateDict)
+        let (displayMessage, updatedState) = AIChatMocksRepository.shared.resolveActionMessageAndState(
+            for: actionName,
+            state: stateDict
+        )
         onAction("Action: \(actionName)")
         scrollTrigger += 1
-        await sendTurn(userText: displayMessage, actionPayload: (action: actionName, state: stateDict))
+        await sendTurn(userText: displayMessage, actionPayload: (action: actionName, state: updatedState))
     }
 
     static func generateMeaningfulIntent(action: String, state: [String: String]) -> String {

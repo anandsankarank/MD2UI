@@ -701,23 +701,55 @@ ${errMsg}
     state: Record<string, string>,
     label?: string
   ): string {
-    const actLower = (action || '').toLowerCase();
+    // 1. If @sendMessage was already explicitly set to non-empty in the data binding, use it
+    if (state.sendMessage && state.sendMessage.trim() !== '') {
+      return state.sendMessage.trim();
+    }
 
-    // 1. Check shared mocks.json scenarios
+    // 2. When the action is performed, set sendMessage based on form details
+    let derivedMessage = '';
+
+    // Check shared mocks.json scenarios for action display template
+    const actLower = (action || '').toLowerCase();
     for (const sc of (mocksData.scenarios as any) || []) {
       for (const a of sc.actions || []) {
         if (a.action.toLowerCase() === actLower) {
-          return AIChatStudio.interpolateTemplate(a.displayMessage, state);
+          const interpolated = AIChatStudio.interpolateTemplate(a.displayMessage, state);
+          if (interpolated && interpolated.trim() !== '') {
+            derivedMessage = interpolated.trim();
+            break;
+          }
         }
+      }
+      if (derivedMessage) break;
+    }
+
+    // Heuristics fallback from form fields
+    if (!derivedMessage) {
+      if (state.selectedProduct) {
+        const qty = state.qty || '1';
+        derivedMessage = `Order ${qty} units of ${state.selectedProduct}`;
+      } else if (state.destination) {
+        const pax = state.passengers || '2';
+        const cabin = (state.cabin || 'business').charAt(0).toUpperCase() + (state.cabin || 'business').slice(1);
+        derivedMessage = `Search available flights to ${state.destination} for ${pax} passenger(s) in ${cabin} class`;
+      } else if (state.selectedFlight) {
+        const seat = state.seatPref || 'Window';
+        derivedMessage = `Issue instant boarding pass for flight ${state.selectedFlight} with ${seat} seat preference`;
       }
     }
 
-    // 2. Clean UI button label
+    // If derived, bind it to @sendMessage in state
+    if (derivedMessage) {
+      state.sendMessage = derivedMessage;
+      return derivedMessage;
+    }
+
+    // 3. When sendMessage is empty, show the button action name
     if (label && label.trim() !== '' && !label.includes('→')) {
       return label.replace(/[\[\]]/g, '').trim();
     }
 
-    // 3. Title-cased action identifier
     const clean = (action || '')
       .replace(/([a-z])([A-Z])/g, '$1 $2')
       .replace(/[_-]/g, ' ')
