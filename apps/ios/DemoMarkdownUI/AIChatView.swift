@@ -156,13 +156,13 @@ struct AIChatTab: View {
 
                 ScrollViewReader { proxy in
                     ScrollView {
-                        LazyVStack(spacing: 16) {
+                        VStack(spacing: 16) {
                             ForEach($messages) { $msg in
                                 messageRow(for: $msg)
                                     .id(msg.id)
                                     .onAppear {
                                         if !msg.isUser && !msg.isRead {
-                                            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
+                                            DispatchQueue.main.asyncAfter(deadline: .now() + 4.0) {
                                                 if let i = messages.firstIndex(where: { $0.id == msg.id }) {
                                                     messages[i].isRead = true
                                                     updateUnreadStatus()
@@ -368,7 +368,10 @@ struct AIChatTab: View {
             HStack(spacing: 8) {
                 ForEach(starterPrompts, id: \.0) { chip in
                     Button {
-                        scrollTrigger += 1
+                        for i in messages.indices {
+                            messages[i].isRead = true
+                        }
+                        updateUnreadStatus()
                         Task {
                             await sendTurn(userText: chip.1, actionPayload: nil)
                         }
@@ -756,10 +759,10 @@ struct AIChatTab: View {
 
     private func scrollToLatestUnread(proxy: ScrollViewProxy, forceBottom: Bool = false) {
         // Automatically scroll to the latest unread first message at .top so the user reads from the beginning
-        if !forceBottom, let firstUnread = messages.first(where: { !$0.isUser && !$0.isRead }) {
+        if !forceBottom, let target = messages.last(where: { !$0.isUser && !$0.isRead }) ?? messages.first(where: { !$0.isUser && !$0.isRead }) {
             let scrollAction = {
                 withAnimation(.easeInOut(duration: 0.28)) {
-                    proxy.scrollTo(firstUnread.id, anchor: .top)
+                    proxy.scrollTo(target.id, anchor: .top)
                 }
             }
 
@@ -768,6 +771,9 @@ struct AIChatTab: View {
                 scrollAction()
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                scrollAction()
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.50) {
                 scrollAction()
             }
             return
@@ -799,7 +805,10 @@ struct AIChatTab: View {
         guard !trimmed.isEmpty, !isStreaming else { return }
         inputText = ""
         isInputFocused = true
-        scrollTrigger += 1
+        for i in messages.indices {
+            messages[i].isRead = true
+        }
+        updateUnreadStatus()
         Task {
             await sendTurn(userText: trimmed, actionPayload: nil)
             isInputFocused = true
@@ -829,7 +838,10 @@ struct AIChatTab: View {
             state: stateDict
         )
         onAction("Action: \(actionName)")
-        scrollTrigger += 1
+        for i in messages.indices {
+            messages[i].isRead = true
+        }
+        updateUnreadStatus()
         await sendTurn(userText: displayMessage, actionPayload: (action: actionName, state: updatedState))
     }
 
@@ -959,6 +971,10 @@ struct AIChatTab: View {
         isStreaming = true
         defer { isStreaming = false }
 
+        for i in messages.indices {
+            messages[i].isRead = true
+        }
+
         let promptString: String
         if let actionPayload {
             let statePairs = actionPayload.state
@@ -969,10 +985,10 @@ struct AIChatTab: View {
             User Intent: \(userText)
             [USER_UI_ACTION] {"action":"\(actionPayload.action)","state":{\(statePairs)}}
             """
-            messages.append(AIChatMessage(isUser: true, content: userText, isActionTurn: true))
+            messages.append(AIChatMessage(isUser: true, content: userText, isActionTurn: true, isRead: true))
         } else {
             promptString = userText
-            messages.append(AIChatMessage(isUser: true, content: userText, isActionTurn: false))
+            messages.append(AIChatMessage(isUser: true, content: userText, isActionTurn: false, isRead: true))
         }
 
         let assistantMsg = AIChatMessage(isUser: false, content: "", telemetry: "Streaming...", isRead: false)
@@ -984,6 +1000,7 @@ struct AIChatTab: View {
         if provider == .simulated {
             let delaySeconds = Double.random(in: 1.0...10.0)
             messages[idx].telemetry = String(format: "Thinking (%.1fs)...", delaySeconds)
+            scrollTrigger += 1
             try? await Task.sleep(nanoseconds: UInt64(delaySeconds * 1_000_000_000))
 
             let fullMdui = Self.simulatedResponse(for: userText, actionPayload: actionPayload)
@@ -995,7 +1012,7 @@ struct AIChatTab: View {
                 let tok = max(1, accumulated.count / 4)
                 messages[idx].telemetry = "\(tok) tok · \(accumulated.utf8.count) B"
                 try? await Task.sleep(nanoseconds: 20_000_000)
-                if i % 6 == 0 || i == lines.count - 1 {
+                if i == 0 || i % 6 == 0 || i == lines.count - 1 {
                     scrollTrigger += 1
                 }
             }
@@ -1004,6 +1021,13 @@ struct AIChatTab: View {
             messages[idx].isRead = false
             updateUnreadStatus()
             scrollTrigger += 1
+            let targetId = messages[idx].id
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4.0) {
+                if let i = messages.firstIndex(where: { $0.id == targetId }) {
+                    messages[i].isRead = true
+                    updateUnreadStatus()
+                }
+            }
             MarkdownAccessibilityAnnouncer.announce("New MD2UI response ready")
             return
         }
@@ -1021,6 +1045,13 @@ struct AIChatTab: View {
             messages[idx].isRead = false
             updateUnreadStatus()
             scrollTrigger += 1
+            let targetId = messages[idx].id
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4.0) {
+                if let i = messages.firstIndex(where: { $0.id == targetId }) {
+                    messages[i].isRead = true
+                    updateUnreadStatus()
+                }
+            }
             MarkdownAccessibilityAnnouncer.announce("New MD2UI response ready")
         } catch {
             messages[idx].content = """

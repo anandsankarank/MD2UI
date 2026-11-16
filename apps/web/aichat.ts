@@ -505,6 +505,11 @@ I am an autonomous generative UI assistant powered by the **A-MarkdownUI Protoco
       ? `User Intent: ${userText}\n[USER_UI_ACTION] ${JSON.stringify(actionPayload)}`
       : userText;
 
+    // Mark previous messages as read
+    for (const m of this.messages) {
+      m.isRead = true;
+    }
+
     // Append User Message
     this.appendUserMessage(userText, isAction, actionPayload);
 
@@ -1010,9 +1015,9 @@ ${errMsg}
     if (!viewport) return;
 
     if (!forceBottom) {
-      const firstUnread = this.messages.find(m => !m.isUser && !m.isRead);
-      if (firstUnread) {
-        const el = document.getElementById(`chat-msg-${firstUnread.id}`);
+      const targetUnread = [...this.messages].reverse().find(m => !m.isUser && !m.isRead) || this.messages.find(m => !m.isUser && !m.isRead);
+      if (targetUnread) {
+        const el = document.getElementById(`chat-msg-${targetUnread.id}`);
         if (el) {
           const viewportRect = viewport.getBoundingClientRect();
           const elRect = el.getBoundingClientRect();
