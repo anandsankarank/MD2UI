@@ -1,9 +1,18 @@
 # MD2UI &mdash; A-MarkdownUI (`a-mdui`) Master Workspace
 
-Cross-platform specification, compiler tooling, and client component libraries for **A-MarkdownUI** (short form: **a-mdui**), a reactive server-driven Markdown UI dialect.
+Cross-platform specification, compiler tooling, and client component libraries for **A-MarkdownUI** (short form: **a-mdui**), the extended specification for Markdown to support interactive and rich UI elements.
 
 [![Live A-MarkdownUI Interactive Poster](https://img.shields.io/badge/A--MarkdownUI-Live_Interactive_Runner-6366f1?style=for-the-badge&logo=markdown)](https://anandsankarank.github.io/MD2UI/poster_amdui.html)
 [![Live AI Agent Studio](https://img.shields.io/badge/AI_Agent_Studio-Live_LLM_Chat-10b981?style=for-the-badge&logo=sparkles)](https://anandsankarank.github.io/MD2UI/chat_amdui.html)
+
+---
+
+## 🎬 A-MDUI in Action: The Extended Markdown Specification
+
+<div align="center">
+  <video src="amdui_story_video.mp4" controls="controls" width="100%"></video>
+  <p><em>A-MDUI transforms static Markdown into living, interactive native user interfaces with real-time reactive state, dynamic type reflow, and cross-platform parity across Web, iOS, and Android.</em></p>
+</div>
 
 ---
 
