@@ -9,9 +9,13 @@ Cross-platform specification, compiler tooling, and client component libraries f
 
 ## 🎬 A-MDUI in Action: The Extended Markdown Specification
 
+https://github.com/anandsankarank/MD2UI/raw/main/amdui_story_video.mp4
+
 <div align="center">
-  <video src="amdui_story_video.mp4" controls="controls" width="100%"></video>
-  <p><em>A-MDUI transforms static Markdown into living, interactive native user interfaces with real-time reactive state, dynamic type reflow, and cross-platform parity across Web, iOS, and Android.</em></p>
+  <a href="https://github.com/anandsankarank/MD2UI/raw/main/amdui_story_video.mp4">
+    <img src="amdui_video_poster.png" alt="A-MDUI Story Video - Watch Full HD Presentation" width="100%">
+  </a>
+  <p><em>▶ <strong>Click image above or link to watch the Full HD video</strong>: A-MDUI transforms static Markdown into living, interactive native user interfaces with real-time reactive state, dynamic type reflow, and cross-platform parity across Web, iOS, and Android.</em></p>
 </div>
 
 ---
