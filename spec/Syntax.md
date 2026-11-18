@@ -1420,7 +1420,7 @@ Get Started →
 ::: spacer
 style: spacer
 :::
-{green}● v2.0 Live{}
+{green}● v1.0 Live{}
 :::
 ```
 
