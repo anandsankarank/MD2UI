@@ -27,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -151,12 +152,24 @@ enum class DemoDocument(
     Checkout("Cart & Checkout", "Retail Bag & Multi-Step Payment", "Checkout", "mdui"),
     Todo("Todo Task List", "Dynamic Tasks, Toggles & Live Summary", "Todo", "mdui"),
     Survey("Appointment Survey", "Paginated Question Wizard & Scoped Validation", "AppointmentSurvey", "mdui"),
-    Charts("Charts Demo", "Visual Data Analytics", "Charts", "mdui");
+    Charts("Charts Demo", "Visual Data Analytics", "Charts", "mdui"),
+    FintechSocial("Fintech Social", "Dual-Surface Portfolio Feeds", "FintechSocial", "mdui");
 
     companion object {
         val primaryTabs = listOf(Guide, Showcase, Examples, AIChat)
-        val exampleDemos = listOf(Albums, Store, Dashboard, Checkout, Todo, Survey, Charts)
+        val exampleDemos = listOf(Albums, Store, Dashboard, Checkout, Todo, Survey, Charts, FintechSocial)
     }
+}
+
+enum class SampleTheme(val label: String) {
+    Default("Default"),
+    FintechSocial("Fintech Social")
+}
+
+enum class SampleAppearance(val label: String) {
+    System("💻 System"),
+    Light("☀️ Light"),
+    Dark("🌙 Dark")
 }
 
 enum class ViewMode(val label: String) {
@@ -268,6 +281,20 @@ fun DemoApp() {
     var selectedExampleDemo by remember { mutableStateOf<DemoDocument?>(null) }
     var viewMode by remember { mutableStateOf(ViewMode.Preview) }
     var fontScaleMultiplier by remember { mutableFloatStateOf(1.0f) }
+    var sampleTheme by remember { mutableStateOf(SampleTheme.Default) }
+    var sampleAppearance by remember { mutableStateOf(SampleAppearance.System) }
+
+    val systemInDark = isSystemInDarkTheme()
+    val isDark = when (sampleAppearance) {
+        SampleAppearance.System -> systemInDark
+        SampleAppearance.Light -> false
+        SampleAppearance.Dark -> true
+    }
+    val effectiveMarkdownTheme = if (sampleTheme == SampleTheme.FintechSocial || activeDocument == DemoDocument.FintechSocial) {
+        MarkdownTheme.fintechSocial(isDark)
+    } else {
+        null
+    }
 
     // Active document is either the selected example or the active primary tab
     val activeDocument = selectedExampleDemo ?: selectedPrimaryTab
@@ -315,6 +342,7 @@ fun DemoApp() {
                     payload.contains("todo") || payload.contains("task") -> selectedExampleDemo = DemoDocument.Todo
                     payload.contains("survey") || payload.contains("appointment") -> selectedExampleDemo = DemoDocument.Survey
                     payload.contains("chart") -> selectedExampleDemo = DemoDocument.Charts
+                    payload.contains("fintech") || payload.contains("social") -> selectedExampleDemo = DemoDocument.FintechSocial
                 }
 
                 // Simulated backend quick order flow
@@ -401,6 +429,50 @@ fun DemoApp() {
                     }
                 },
                 actions = {
+                    // Theme Switcher: Fintech Social / Default
+                    Row(
+                        modifier = Modifier
+                            .padding(end = 6.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color(0xFFF3F4F6))
+                            .clickable {
+                                sampleTheme = if (sampleTheme == SampleTheme.Default) SampleTheme.FintechSocial else SampleTheme.Default
+                            }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = if (sampleTheme == SampleTheme.FintechSocial) "🏛️ Fintech Social" else "🎨 Default",
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = if (sampleTheme == SampleTheme.FintechSocial) Color(0xFF1E3A8A) else Color(0xFF4B5563)
+                        )
+                    }
+
+                    // Appearance: System / Light / Dark
+                    Row(
+                        modifier = Modifier
+                            .padding(end = 6.dp)
+                            .clip(RoundedCornerShape(8.dp))
+                            .background(Color(0xFFF3F4F6))
+                            .clickable {
+                                sampleAppearance = when (sampleAppearance) {
+                                    SampleAppearance.System -> SampleAppearance.Light
+                                    SampleAppearance.Light -> SampleAppearance.Dark
+                                    SampleAppearance.Dark -> SampleAppearance.System
+                                }
+                            }
+                            .padding(horizontal = 8.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = sampleAppearance.label,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = Color(0xFF4B5563)
+                        )
+                    }
+
                     // Custom segmented Preview / Markdown Switch (avoids SubcomposeLayout in TopAppBar)
                     Row(
                         modifier = Modifier
@@ -565,6 +637,7 @@ fun DemoApp() {
                                     MarkdownView(
                                         markdown = markdownContent,
                                         state = state,
+                                        theme = effectiveMarkdownTheme,
                                         onAction = handleAction
                                     )
                                 }
@@ -633,6 +706,7 @@ fun DemoApp() {
                                         MarkdownView(
                                             markdown = markdownContent,
                                             state = state,
+                                            theme = effectiveMarkdownTheme,
                                             onAction = handleAction
                                         )
                                     }

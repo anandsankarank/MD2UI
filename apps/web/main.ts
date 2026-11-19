@@ -4,6 +4,8 @@ import {
   defaultTheme,
   darkTheme,
   fintechTheme,
+  fintechSocialTheme,
+  fintechSocialDarkTheme,
   createBrandTheme,
   applyTheme,
   themeToCssVariables,
@@ -28,6 +30,7 @@ import examplesMdui from '../../samples/mdui/Examples.mdui?raw';
 import sampleMdui from '../../samples/mdui/Sample.mdui?raw';
 import showcaseMdui from '../../samples/mdui/Showcase.mdui?raw';
 import todoMdui from '../../samples/mdui/Todo.mdui?raw';
+import fintechSocialMdui from '../../samples/mdui/FintechSocial.mdui?raw';
 
 export interface DocShowcase {
   key: string;
@@ -121,6 +124,18 @@ const SHOWCASES: Record<string, DocShowcase> = {
       incidentTitle: 'Elevated 5xx in us-east-1 replica pool',
       incidentCluster: 'us-east-1',
       escalationLead: 'Alex Rivers'
+    })
+  },
+
+  'fintech-social': {
+    key: 'fintech-social',
+    filename: 'FintechSocial.mdui',
+    title: '🏛️ Apex Global Capital · Social Feed',
+    description: 'Dual-surface institutional portfolio feeds with tabular numeric precision and AA-safe contrast.',
+    source: fintechSocialMdui,
+    getInitialState: () => ({
+      feedFilter: 'all',
+      timeframe: '1W'
     })
   },
 
@@ -574,16 +589,19 @@ const PRESET_CONFIGS: Record<string, PresetConfig> = {
   default: { key: 'default', name: 'Default Indigo', color: '#2563eb' },
   dark: { key: 'dark', name: 'Cyberpunk Dark', color: '#3b82f6' },
   fintech: { key: 'fintech', name: 'Fintech Emerald', color: '#059669' },
+  'fintech-social': { key: 'fintech-social', name: 'Fintech Social', color: '#566a88' },
   sunset: { key: 'sunset', name: 'Sunset Coral', color: '#f97316' },
   nordic: { key: 'nordic', name: 'Nordic Slate', color: '#475569' },
   amethyst: { key: 'amethyst', name: 'Royal Amethyst', color: '#8b5cf6' }
 };
 
 let currentPresetKey = 'dark';
-let currentSurfaceMode: 'dark' | 'light' = 'dark';
+let currentSurfaceMode: 'dark' | 'light' | 'system' = 'dark';
 
-function resolveTheme(key: string, surface: 'dark' | 'light', customPrimary?: string): MarkdownTheme {
-  const isDark = surface === 'dark';
+function resolveTheme(key: string, surface: 'dark' | 'light' | 'system', customPrimary?: string): MarkdownTheme {
+  const isDark = surface === 'system'
+    ? window.matchMedia('(prefers-color-scheme: dark)').matches
+    : surface === 'dark';
   const cfg = PRESET_CONFIGS[key] || PRESET_CONFIGS['default'];
   const primaryColor = customPrimary || cfg.color;
 
@@ -596,10 +614,13 @@ function resolveTheme(key: string, surface: 'dark' | 'light', customPrimary?: st
   if (key === 'fintech') {
     return isDark ? createBrandTheme(primaryColor, true) : fintechTheme;
   }
+  if (key === 'fintech-social') {
+    return isDark ? fintechSocialDarkTheme : fintechSocialTheme;
+  }
   return createBrandTheme(primaryColor, isDark);
 }
 
-function applyPresetTheme(key: string, surfaceMode: 'dark' | 'light' = currentSurfaceMode) {
+function applyPresetTheme(key: string, surfaceMode: 'dark' | 'light' | 'system' = currentSurfaceMode) {
   currentPresetKey = key;
   currentSurfaceMode = surfaceMode;
 
@@ -612,13 +633,24 @@ function applyPresetTheme(key: string, surfaceMode: 'dark' | 'light' = currentSu
     (radio as HTMLInputElement).checked = (radio as HTMLInputElement).value === surfaceMode;
   });
 
-  const isDark = surfaceMode === 'dark';
-  if (isDark) {
+  const isDark = surfaceMode === 'system'
+    ? window.matchMedia('(prefers-color-scheme: dark)').matches
+    : surfaceMode === 'dark';
+
+  if (surfaceMode === 'system') {
+    document.body.classList.remove('theme-light', 'theme-dark');
+  } else if (isDark) {
     document.body.classList.remove('theme-light');
     document.body.classList.add('theme-dark');
   } else {
     document.body.classList.remove('theme-dark');
     document.body.classList.add('theme-light');
+  }
+
+  if (key === 'fintech-social') {
+    view.classList.add('mdui-theme-fintech-social');
+  } else {
+    view.classList.remove('mdui-theme-fintech-social');
   }
 
   const theme = resolveTheme(key, surfaceMode);
@@ -730,12 +762,18 @@ document.querySelectorAll('.preset-chip').forEach(chip => {
   });
 });
 
-// Surface Mode (Dark / Light)
+// Surface Mode (Dark / Light / System)
 document.querySelectorAll('input[name="surface-mode"]').forEach(radio => {
   radio.addEventListener('change', (e) => {
-    const val = (e.target as HTMLInputElement).value as 'dark' | 'light';
+    const val = (e.target as HTMLInputElement).value as 'dark' | 'light' | 'system';
     applyPresetTheme(currentPresetKey, val);
   });
+});
+
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (currentSurfaceMode === 'system') {
+    applyPresetTheme(currentPresetKey, 'system');
+  }
 });
 
 // Geometry Sliders

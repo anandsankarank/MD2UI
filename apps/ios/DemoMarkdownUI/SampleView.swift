@@ -116,6 +116,7 @@ enum ExampleDemo: String, Identifiable, CaseIterable {
     case checkout
     case todo
     case survey
+    case fintechSocial
 
     var id: String { rawValue }
 
@@ -127,6 +128,7 @@ enum ExampleDemo: String, Identifiable, CaseIterable {
         case .checkout: return "Cart & Checkout"
         case .todo: return "Todo Task List"
         case .survey: return "Appointment Survey"
+        case .fintechSocial: return "Fintech Social"
         }
     }
 
@@ -138,6 +140,7 @@ enum ExampleDemo: String, Identifiable, CaseIterable {
         case .checkout: return "Retail Bag & Multi-Step Payment"
         case .todo: return "Dynamic Tasks, Toggles & Live Summary"
         case .survey: return "Paginated Question Wizard & Scoped Validation"
+        case .fintechSocial: return "Dual-Surface Portfolio Feeds"
         }
     }
 
@@ -149,6 +152,7 @@ enum ExampleDemo: String, Identifiable, CaseIterable {
         case .checkout: return "Checkout"
         case .todo: return "Todo"
         case .survey: return "AppointmentSurvey"
+        case .fintechSocial: return "FintechSocial"
         }
     }
 
@@ -221,8 +225,28 @@ struct DemoDocumentContentView: View {
 
     @State private var viewMode: ViewMode = .rendered
     @State private var content: String = ""
+    @State private var selectedTheme: DemoTheme = .default
+    @State private var colorSchemeOverride: ColorScheme? = nil
+    @Environment(\.colorScheme) private var systemColorScheme
     /// Two-way data dict bridged into MarkdownView via `values: $mdData` or `.markdownValueById($mdData)`.
     @State private var mdData: [String: MarkdownVariable] = [:]
+
+    enum DemoTheme: String, CaseIterable, Identifiable {
+        case `default` = "Default"
+        case fintechSocial = "Fintech Social"
+        var id: String { rawValue }
+    }
+
+    private var isDark: Bool {
+        (colorSchemeOverride ?? systemColorScheme) == .dark
+    }
+
+    private var currentPalette: MarkdownColorPalette {
+        if selectedTheme == .fintechSocial || filename == "FintechSocial" {
+            return isDark ? .fintechSocialDark : .fintechSocialLight
+        }
+        return .default
+    }
 
     init(
         title: String,
@@ -255,6 +279,7 @@ struct DemoDocumentContentView: View {
             case .rendered:
                 ScrollView {
                     MarkdownView(markdown: content, values: $mdData)
+                        .markdownColorPalette(currentPalette)
                         .markdownPadding()
                         .padding(.bottom, 80)
                         // Safe here: this MarkdownView is always embedded directly inside the
@@ -348,6 +373,7 @@ struct DemoDocumentContentView: View {
                             ScrollView {
                                 MarkdownView(markdown: content, values: $mdData)
                                     .id(content.hashValue)
+                                    .markdownColorPalette(currentPalette)
                                     .markdownPadding()
                                     .padding(.bottom, 60)
                             }
@@ -373,7 +399,24 @@ struct DemoDocumentContentView: View {
                 .pickerStyle(.segmented)
                 .frame(maxWidth: 220)
             }
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Menu {
+                    Picker("Theme", selection: $selectedTheme) {
+                        ForEach(DemoTheme.allCases) { theme in
+                            Text(theme.rawValue).tag(theme)
+                        }
+                    }
+                    Picker("Appearance", selection: $colorSchemeOverride) {
+                        Text("💻 System").tag(ColorScheme?.none)
+                        Text("☀️ Light").tag(ColorScheme?.some(.light))
+                        Text("🌙 Dark").tag(ColorScheme?.some(.dark))
+                    }
+                } label: {
+                    Image(systemName: "paintpalette")
+                }
+            }
         }
+        .preferredColorScheme(colorSchemeOverride)
         .onAppear {
             if content.isEmpty {
                 content = MarkdownDocumentLoader.load(named: filename, ext: ext)
