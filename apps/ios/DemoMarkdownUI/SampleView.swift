@@ -703,7 +703,18 @@ enum FintechSocialTheme {
 // MARK: - Document Loader Helper
 
 enum MarkdownDocumentLoader {
+    private static var cache: [String: String] = [:]
+    private static let lock = NSLock()
+
     static func load(named filename: String, ext: String = "amdui") -> String {
+        let cacheKey = "\(filename).\(ext)"
+        lock.lock()
+        if let cached = cache[cacheKey] {
+            lock.unlock()
+            return cached
+        }
+        lock.unlock()
+
         // Search candidates: requested ext, followed by canonical amdui and legacy mdui/md
         var extensions = [ext]
         for fallback in ["amdui", "mdui", "md"] {
@@ -712,69 +723,73 @@ enum MarkdownDocumentLoader {
             }
         }
 
-        // Subdirectories to check (prioritize "sample" folder)
-        let subdirectories = ["sample", "samples", "sample/mdui", "samples/mdui", "mdui", ""]
+        // Subdirectories to check
+        let subdirectories = ["samples/mdui", "sample/mdui", "mdui", "samples", "sample", ""]
 
-        // 1. Try Bundle.main with given candidates in sample subdirectories
+        // 1. Fast path: Check Bundle.main
         for subDir in subdirectories {
             let sub = subDir.isEmpty ? nil : subDir
             for testExt in extensions {
                 if let url = Bundle.main.url(forResource: filename, withExtension: testExt, subdirectory: sub),
                    let content = try? String(contentsOf: url, encoding: .utf8), !content.isEmpty {
+                    lock.lock()
+                    cache[cacheKey] = content
+                    lock.unlock()
                     return content
                 }
             }
         }
 
-        // 2. Try all loaded bundles (e.g. preview host bundles)
-        for bundle in Bundle.allBundles {
-            for subDir in subdirectories {
-                let sub = subDir.isEmpty ? nil : subDir
-                for testExt in extensions {
-                    if let url = bundle.url(forResource: filename, withExtension: testExt, subdirectory: sub),
-                       let content = try? String(contentsOf: url, encoding: .utf8), !content.isEmpty {
-                        return content
-                    }
-                }
-            }
-        }
-
-        // 3. Try bundle resource path directly
+        // 2. Direct bundle resource path check
         if let bundlePath = Bundle.main.resourcePath {
             for subDir in subdirectories {
                 let prefix = subDir.isEmpty ? bundlePath : (bundlePath as NSString).appendingPathComponent(subDir)
                 for testExt in extensions {
                     let fullPath = (prefix as NSString).appendingPathComponent("\(filename).\(testExt)")
                     if let content = try? String(contentsOfFile: fullPath, encoding: .utf8), !content.isEmpty {
+                        lock.lock()
+                        cache[cacheKey] = content
+                        lock.unlock()
                         return content
                     }
                 }
             }
         }
 
-        // 4. Local filesystem fallback walking upwards (SwiftUI Previews & test environments)
+        // 3. Local filesystem direct check (development & simulator)
         var searchDir = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-        for _ in 0..<6 {
-            for subDir in [
-                "sample",
-                "samples",
-                "sample/mdui",
-                "samples/mdui",
-                "DemoMarkdownUI/DemoMarkdownUI/sample",
-                "DemoMarkdownUI/DemoMarkdownUI/mdui",
-                "DemoMarkdownUI/DemoMarkdownUI",
-                "mdui",
-                ""
-            ] {
+        for _ in 0..<5 {
+            for subDir in ["samples/mdui", "sample/mdui", "mdui", ""] {
                 let dir = subDir.isEmpty ? searchDir : searchDir.appendingPathComponent(subDir)
                 for testExt in extensions {
                     let candidate = dir.appendingPathComponent("\(filename).\(testExt)")
                     if let content = try? String(contentsOf: candidate, encoding: .utf8), !content.isEmpty {
+                        lock.lock()
+                        cache[cacheKey] = content
+                        lock.unlock()
                         return content
                     }
                 }
             }
             searchDir = searchDir.deletingLastPathComponent()
+        }
+
+        // 4. Fallback for Xcode Preview Host environments ONLY
+        if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
+            for bundle in Bundle.allBundles {
+                for subDir in subdirectories {
+                    let sub = subDir.isEmpty ? nil : subDir
+                    for testExt in extensions {
+                        if let url = bundle.url(forResource: filename, withExtension: testExt, subdirectory: sub),
+                           let content = try? String(contentsOf: url, encoding: .utf8), !content.isEmpty {
+                            lock.lock()
+                            cache[cacheKey] = content
+                            lock.unlock()
+                            return content
+                        }
+                    }
+                }
+            }
         }
 
         return "# Document Not Found\nCould not load `\(filename).\(ext)` from bundle or file system."
