@@ -496,6 +496,9 @@ struct DemoDocumentContentView: View {
                 } else if lower.contains("survey") || lower.contains("appointment") {
                     onNavigate(.survey)
                     return
+                } else if lower.contains("fintech") {
+                    onNavigate(.fintechSocial)
+                    return
                 }
             }
 
@@ -710,7 +713,7 @@ enum MarkdownDocumentLoader {
         }
 
         // Subdirectories to check (prioritize "sample" folder)
-        let subdirectories = ["sample", "samples", "sample/mdui", "mdui", ""]
+        let subdirectories = ["sample", "samples", "sample/mdui", "samples/mdui", "mdui", ""]
 
         // 1. Try Bundle.main with given candidates in sample subdirectories
         for subDir in subdirectories {
@@ -756,6 +759,7 @@ enum MarkdownDocumentLoader {
                 "sample",
                 "samples",
                 "sample/mdui",
+                "samples/mdui",
                 "DemoMarkdownUI/DemoMarkdownUI/sample",
                 "DemoMarkdownUI/DemoMarkdownUI/mdui",
                 "DemoMarkdownUI/DemoMarkdownUI",
