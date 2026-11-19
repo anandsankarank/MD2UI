@@ -115,6 +115,7 @@ export class AIChatStudio {
   private messageCounter: number = 0;
   private unreadObserver: IntersectionObserver | null = null;
   private unreadTimers: Map<string, number> = new Map();
+  private submittedMessageIds: Set<string> = new Set();
 
   // DOM Elements
   private messagesListEl!: HTMLElement;
@@ -326,6 +327,7 @@ export class AIChatStudio {
     this.container.querySelector('#aichat-btn-clear')?.addEventListener('click', () => {
       if (confirm('Clear chat history?')) {
         this.messages = [];
+        this.submittedMessageIds.clear();
         this.messagesListEl.innerHTML = '';
         this.unreadTimers.forEach(t => clearTimeout(t));
         this.unreadTimers.clear();
@@ -897,6 +899,11 @@ ${errMsg}
 
       let lastDispatched = 0;
       const dispatchAction = (actionName: string, stateValues: Record<string, unknown>, label?: string) => {
+        if (this.submittedMessageIds.has(msg.id)) return;
+        this.submittedMessageIds.add(msg.id);
+        (mduiEl as HTMLElement).style.pointerEvents = 'none';
+        (mduiEl as HTMLElement).style.opacity = '0.72';
+
         const now = Date.now();
         if (now - lastDispatched < 80) return;
         lastDispatched = now;

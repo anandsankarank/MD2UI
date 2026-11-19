@@ -75,6 +75,7 @@ struct AIChatTab: View {
 
     @State private var messages: [AIChatMessage] = []
     @State private var messageStates: [UUID: [String: MarkdownVariable]] = [:]
+    @State private var submittedMessageIds: Set<UUID> = []
     @State private var inputText: String = ""
     @State private var isStreaming: Bool = false
     @State private var scrollTrigger: Int = 0
@@ -231,6 +232,7 @@ struct AIChatTab: View {
                     Button {
                         messages.removeAll()
                         messageStates.removeAll()
+                        submittedMessageIds.removeAll()
                         MarkdownAccessibilityAnnouncer.announce("Conversation reset")
                         Task {
                             await sendTurn(userText: starterPrompts[0].1, actionPayload: nil)
@@ -533,13 +535,35 @@ struct AIChatTab: View {
                 } else {
                     switch item.displayMode {
                     case .preview:
-                        MarkdownView(markdown: item.content, values: stateBinding(for: item.id))
-                            .id("\(item.id.uuidString)-\(item.content.utf8.count)")
-                            .onMarkdownActionEvent { event, _ in
-                                await handleActionEvent(event, messageId: item.id)
-                                return true
+                        let isSubmitted = submittedMessageIds.contains(item.id)
+                        VStack(alignment: .leading, spacing: 6) {
+                            MarkdownView(markdown: item.content, values: stateBinding(for: item.id))
+                                .id("\(item.id.uuidString)-\(item.content.utf8.count)")
+                                .disabled(isSubmitted)
+                                .opacity(isSubmitted ? 0.72 : 1.0)
+                                .onMarkdownActionEvent { event, _ in
+                                    guard !submittedMessageIds.contains(item.id) else {
+                                        onAction("Action already completed")
+                                        return false
+                                    }
+                                    await handleActionEvent(event, messageId: item.id)
+                                    return true
+                                }
+
+                            if isSubmitted {
+                                HStack(spacing: 5) {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .foregroundColor(.green)
+                                    Text("Action Submitted")
+                                        .font(.caption2.weight(.medium))
+                                        .foregroundColor(.secondary)
+                                    Spacer()
+                                }
+                                .padding(.top, 4)
+                                .padding(.horizontal, 4)
                             }
-                            .contextMenu {
+                        }
+                        .contextMenu {
                                 Button {
                                     let text = Self.extractCleanText(from: item.content)
                                     copyToClipboard(text, label: "✓ Copied Content Text")
@@ -816,6 +840,9 @@ struct AIChatTab: View {
     }
 
     private func handleActionEvent(_ event: MarkdownActionEvent, messageId: UUID) async {
+        guard !submittedMessageIds.contains(messageId) else { return }
+        submittedMessageIds.insert(messageId)
+
         let currentState = messageStates[messageId] ?? [:]
         var stateDict: [String: String] = [:]
         for (k, v) in currentState {

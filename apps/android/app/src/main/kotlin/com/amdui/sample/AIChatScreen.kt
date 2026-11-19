@@ -39,6 +39,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.alpha
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
@@ -136,6 +138,7 @@ fun AIChatScreen(onToast: (String) -> Unit) {
 
     val turns = remember { mutableStateListOf<ChatTurn>() }
     val turnStates = remember { mutableStateMapOf<Int, MutableState<Map<String, MarkdownVariable>>>() }
+    val submittedTurnIds = remember { mutableStateListOf<Int>() }
     var nextId by remember { mutableStateOf(1) }
 
     var inputText by remember { mutableStateOf("") }
@@ -299,7 +302,10 @@ fun AIChatScreen(onToast: (String) -> Unit) {
             starterPrompts.forEach { (label, prompt) ->
                 FilterChip(
                     selected = false,
-                    onClick = { sendTurn(prompt) },
+                    onClick = {
+                        submittedTurnIds.clear()
+                        sendTurn(prompt)
+                    },
                     label = { Text(label, fontSize = 11.sp) }
                 )
             }
@@ -439,25 +445,64 @@ fun AIChatScreen(onToast: (String) -> Unit) {
                             when (turn.displayMode) {
                                 TurnDisplayMode.Preview -> {
                                     val stateHolder = turnStates.getOrPut(turn.id) { mutableStateOf(emptyMap()) }
-                                    MarkdownView(
-                                        markdown = turn.content,
-                                        state = stateHolder,
-                                        onAction = { action ->
-                                            val trigger = action.trigger
-                                            val currentMap = stateHolder.value.mapValues { entry -> entry.value.asString() }
-                                            when (trigger) {
-                                                is MarkdownAction.Trigger.Submit -> {
-                                                    onToast("Submitted form to LLM Agent")
-                                                    sendTurn("", "submit", currentMap)
+                                    val isSubmitted = submittedTurnIds.contains(turn.id)
+                                    Column(modifier = Modifier.fillMaxWidth()) {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .alpha(if (isSubmitted) 0.72f else 1.0f)
+                                        ) {
+                                            MarkdownView(
+                                                markdown = turn.content,
+                                                state = stateHolder,
+                                                onAction = { action ->
+                                                    if (isSubmitted) {
+                                                        onToast("Action already completed")
+                                                        return@MarkdownView
+                                                    }
+                                                    submittedTurnIds.add(turn.id)
+                                                    val trigger = action.trigger
+                                                    val currentMap = stateHolder.value.mapValues { entry -> entry.value.asString() }
+                                                    when (trigger) {
+                                                        is MarkdownAction.Trigger.Submit -> {
+                                                            onToast("Submitted form to LLM Agent")
+                                                            sendTurn("", "submit", currentMap)
+                                                        }
+                                                        is MarkdownAction.Trigger.Action -> {
+                                                            onToast("Dispatched [${trigger.payload}] to LLM Agent")
+                                                            sendTurn("", trigger.payload, currentMap)
+                                                        }
+                                                        else -> {}
+                                                    }
                                                 }
-                                                is MarkdownAction.Trigger.Action -> {
-                                                    onToast("Dispatched [${trigger.payload}] to LLM Agent")
-                                                    sendTurn("", trigger.payload, currentMap)
-                                                }
-                                                else -> {}
+                                            )
+                                            if (isSubmitted) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .matchParentSize()
+                                                        .clickable(
+                                                            interactionSource = remember { MutableInteractionSource() },
+                                                            indication = null,
+                                                            onClick = { onToast("Action already completed") }
+                                                        )
+                                                )
                                             }
                                         }
-                                    )
+                                        if (isSubmitted) {
+                                            Row(
+                                                modifier = Modifier.padding(top = 4.dp, start = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                Text(
+                                                    text = "✓ Action Submitted",
+                                                    fontSize = 11.sp,
+                                                    fontWeight = FontWeight.Medium,
+                                                    color = Color(0xFF10B981)
+                                                )
+                                            }
+                                        }
+                                    }
                                 }
                                 TurnDisplayMode.Edit -> {
                                     Column(
@@ -568,25 +613,62 @@ fun AIChatScreen(onToast: (String) -> Unit) {
                                         }
 
                                         val stateHolder = turnStates.getOrPut(turn.id) { mutableStateOf(emptyMap()) }
-                                        MarkdownView(
-                                            markdown = turn.content,
-                                            state = stateHolder,
-                                            onAction = { action ->
-                                                val trigger = action.trigger
-                                                val currentMap = stateHolder.value.mapValues { entry -> entry.value.asString() }
-                                                when (trigger) {
-                                                    is MarkdownAction.Trigger.Submit -> {
-                                                        onToast("Submitted form to LLM Agent")
-                                                        sendTurn("", "submit", currentMap)
+                                        val isSubmitted = submittedTurnIds.contains(turn.id)
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .alpha(if (isSubmitted) 0.72f else 1.0f)
+                                        ) {
+                                            MarkdownView(
+                                                markdown = turn.content,
+                                                state = stateHolder,
+                                                onAction = { action ->
+                                                    if (isSubmitted) {
+                                                        onToast("Action already completed")
+                                                        return@MarkdownView
                                                     }
-                                                    is MarkdownAction.Trigger.Action -> {
-                                                        onToast("Dispatched [${trigger.payload}] to LLM Agent")
-                                                        sendTurn("", trigger.payload, currentMap)
+                                                    submittedTurnIds.add(turn.id)
+                                                    val trigger = action.trigger
+                                                    val currentMap = stateHolder.value.mapValues { entry -> entry.value.asString() }
+                                                    when (trigger) {
+                                                        is MarkdownAction.Trigger.Submit -> {
+                                                            onToast("Submitted form to LLM Agent")
+                                                            sendTurn("", "submit", currentMap)
+                                                        }
+                                                        is MarkdownAction.Trigger.Action -> {
+                                                            onToast("Dispatched [${trigger.payload}] to LLM Agent")
+                                                            sendTurn("", trigger.payload, currentMap)
+                                                        }
+                                                        else -> {}
                                                     }
-                                                    else -> {}
                                                 }
+                                            )
+                                            if (isSubmitted) {
+                                                Box(
+                                                    modifier = Modifier
+                                                        .matchParentSize()
+                                                        .clickable(
+                                                            interactionSource = remember { MutableInteractionSource() },
+                                                            indication = null,
+                                                            onClick = { onToast("Action already completed") }
+                                                        )
+                                                )
                                             }
-                                        )
+                                        }
+                                        if (isSubmitted) {
+                                            Row(
+                                                modifier = Modifier.padding(top = 4.dp, start = 4.dp),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                                            ) {
+                                                Text(
+                                                    text = "✓ Action Submitted",
+                                                    fontSize = 11.sp,
+                                                    fontWeight = FontWeight.Medium,
+                                                    color = Color(0xFF10B981)
+                                                )
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -890,8 +972,9 @@ object AndroidMocksRepository {
         ensureLoaded(context)
 
         // 1. If @sendMessage was set inside the A-MDUI content (e.g. action:set:sendMessage="..."), use it!
+        // Ignore premature string interpolations containing double spaces or empty token artifacts
         val existing = state["sendMessage"]?.trim()
-        if (!existing.isNullOrEmpty()) {
+        if (!existing.isNullOrEmpty() && !existing.contains("  ")) {
             return existing
         }
 
@@ -975,7 +1058,8 @@ object AndroidMocksRepository {
         return regex.replace(template) { m ->
             val key = m.groupValues[1]
             val defVal = if (m.groupValues.size >= 4) m.groupValues[3] else ""
-            state[key] ?: defVal
+            val raw = state[key]?.trim()
+            if (!raw.isNullOrEmpty()) raw else defVal
         }
     }
 

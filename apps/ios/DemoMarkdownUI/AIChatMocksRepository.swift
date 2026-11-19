@@ -61,10 +61,13 @@ public final class AIChatMocksRepository: @unchecked Sendable {
     ) -> (displayMessage: String, updatedState: [String: String]) {
         var mutableState = state
 
-        // 1. If @sendMessage was set inside the A-MDUI content (e.g. action:set:sendMessage="..."), use it!
+        // 1. If @sendMessage was set inside the A-MDUI content (e.g. action:set:sendMessage="..."), use it
+        // only if it does not contain empty-variable artifacts (such as "flight  with")
         if let existing = mutableState["sendMessage"]?.trimmingCharacters(in: .whitespacesAndNewlines),
-           !existing.isEmpty {
-            return (existing, mutableState)
+           !existing.isEmpty,
+           !existing.contains("  ") {
+            let interpolated = Self.interpolate(template: existing, with: mutableState)
+            return (interpolated, mutableState)
         }
 
         // 2. Fallback to scenario action displayMessage template if available
@@ -180,7 +183,8 @@ public final class AIChatMocksRepository: @unchecked Sendable {
                 let defVal = match.numberOfRanges >= 4 && match.range(at: 3).location != NSNotFound
                     ? nsStr.substring(with: match.range(at: 3))
                     : ""
-                let val = state[key] ?? defVal
+                let rawVal = state[key]?.trimmingCharacters(in: .whitespacesAndNewlines)
+                let val = (rawVal != nil && !rawVal!.isEmpty) ? rawVal! : defVal
                 let fullRange = match.range(at: 0)
                 output = (output as NSString).replacingCharacters(in: fullRange, with: val)
             }
