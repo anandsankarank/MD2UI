@@ -11,29 +11,29 @@ import { MarkdownTheme } from '../../packages/web/packages/web/src/index.js';
 export const sampleFintechSocialLightTheme: MarkdownTheme = {
   name: 'fintech-social-light',
   colors: {
-    primary: '#0b0d10',
-    primaryHover: '#20252e',
+    primary: '#0f172a',
+    primaryHover: '#1e293b',
     primaryText: '#ffffff',
-    secondary: '#566a88',
-    secondaryHover: '#40526e',
+    secondary: '#475b76',
+    secondaryHover: '#334155',
     secondaryText: '#ffffff',
     destructive: '#c93d5b',
     destructiveHover: '#9c2641',
     destructiveText: '#ffffff',
-    background: '#ffffff',
-    surface: '#ffffff',
-    surfaceSubtle: '#fafbfc',
-    border: '#e4e7ec',
-    borderSubtle: '#f5f6f8',
-    text: '#0f1115',
-    textMuted: '#526075',
-    textTertiary: '#7e8b9e',
+    background: '#f0f4f8',
+    surface: '#f0f4f8',
+    surfaceSubtle: '#e8eef6',
+    border: '#cbd7e6',
+    borderSubtle: '#e2e9f3',
+    text: '#0f172a',
+    textMuted: '#475b76',
+    textTertiary: '#64748b',
     cardBackground: '#ffffff',
-    codeBackground: '#f5f6f8',
-    codeText: '#0f1115',
+    codeBackground: '#eef2f8',
+    codeText: '#0f172a',
     success: '#10b981',
     warning: '#f59e0b',
-    accent: '#0b0d10'
+    accent: '#1e40af'
   },
   typography: {
     fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
@@ -54,27 +54,42 @@ export const sampleFintechSocialLightTheme: MarkdownTheme = {
       --mdui-shape-corner-full: 9999px;
       --mdui-font-display: 'Newsreader', Georgia, serif;
       --mdui-font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f0f4f8;
     }
     .mdui-card {
       background-color: #ffffff;
-      border: 1px solid #e4e7ec;
-      color: #0f1115;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      border: 1px solid #cbd7e6;
+      border-radius: 16px;
+      color: #0f172a;
+      box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.03);
     }
     .mdui-card .mdui-heading,
     .mdui-card .mdui-paragraph,
     .mdui-card .mdui-list-item,
     .mdui-card td,
     .mdui-card th {
-      color: #0f1115;
+      color: #0f172a;
     }
     .mdui-card .mdui-text-muted {
-      color: #526075;
+      color: #475b76;
+    }
+    .mdui-card .mdui-action-btn-primary {
+      background-color: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+      font-weight: 600;
+    }
+    .mdui-card .mdui-action-btn-secondary {
+      background-color: #e8eef6 !important;
+      color: #1e3a8a !important;
+      border-color: #cbd7e6 !important;
+      font-weight: 500;
     }
     .mdui-card-slate, .theme-slate-card-surface {
       background-color: #566a88 !important;
       border: 1px solid #869ab8 !important;
       color: #ffffff !important;
+      box-shadow: 0 8px 24px -4px rgba(27, 38, 59, 0.2) !important;
     }
     .mdui-card-slate .mdui-heading,
     .mdui-card-slate .mdui-paragraph,

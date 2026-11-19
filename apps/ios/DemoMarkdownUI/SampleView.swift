@@ -241,6 +241,17 @@ struct DemoDocumentContentView: View {
         (colorSchemeOverride ?? systemColorScheme) == .dark
     }
 
+    private var pageBackground: Color {
+        if selectedTheme == .fintechSocial || filename == "FintechSocial" {
+            return isDark ? Color(red: 13 / 255.0, green: 16 / 255.0, blue: 22 / 255.0) : Color(red: 240 / 255.0, green: 244 / 255.0, blue: 248 / 255.0)
+        }
+        #if os(macOS)
+        return Color(NSColor.windowBackgroundColor)
+        #else
+        return Color(UIColor.systemGroupedBackground)
+        #endif
+    }
+
     private var currentPalette: MarkdownColorPalette {
         if selectedTheme == .fintechSocial || filename == "FintechSocial" {
             return FintechSocialTheme.palette(isDark: isDark)
@@ -383,11 +394,12 @@ struct DemoDocumentContentView: View {
                 }
             }
         }
+        .background(pageBackground.ignoresSafeArea())
         .navigationTitle(title)
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarBackground(Color(uiColor: .systemBackground), for: .navigationBar)
+        .toolbarBackground(pageBackground, for: .navigationBar)
         #endif
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -626,25 +638,26 @@ enum FintechSocialTheme {
     }
 
     static let lightPalette = MarkdownColorPalette([
-        "primary": rgb(11, 13, 16),
-        "primaryContainer": rgb(241, 245, 249),
-        "secondary": rgb(86, 106, 136),
-        "secondaryContainer": rgb(235, 240, 247),
-        "tertiary": rgb(201, 61, 91),
-        "tertiaryContainer": rgb(253, 231, 236),
-        "background": rgb(255, 255, 255),
-        "surface": rgb(255, 255, 255),
-        "cardBackground": rgb(255, 255, 255),
-        "border": rgb(228, 231, 236),
-        "cardBorder": rgb(228, 231, 236),
-        "defaultBackground": rgb(255, 255, 255),
-        "selectedBackground": rgb(241, 245, 249),
-        "defaultTextColor": rgb(15, 17, 21),
-        "selectedTextColor": rgb(11, 13, 16),
-        "codeBackground": rgb(245, 246, 248),
-        "codeText": rgb(11, 13, 16),
-        "shadow": Color.black.opacity(0.04),
-        "slateCard": rgb(86, 106, 136)
+        "primary": rgb(15, 23, 42),                 // Deep obsidian-slate (#0F172A)
+        "primaryContainer": rgb(232, 238, 246),        // Soft ice-slate container (#E8EEF6)
+        "secondary": rgb(71, 91, 118),               // Tailored slate-blue (#475B76, 6.4:1 contrast)
+        "secondaryContainer": rgb(220, 230, 242),      // Light slate pill container (#DCE6F2)
+        "accent": rgb(30, 64, 175),                  // Executive cobalt (#1E40AF) - signature fintech accent!
+        "tertiary": rgb(201, 61, 91),                // Ruby crimson (#C93D5B)
+        "tertiaryContainer": rgb(254, 226, 226),      // Pale crimson container (#FEE2E2)
+        "background": rgb(240, 244, 248),            // Cool ice-slate canvas (#F0F4F8)
+        "surface": rgb(255, 255, 255),               // Crisp white card surface (#FFFFFF)
+        "cardBackground": rgb(255, 255, 255),        // Crisp white card surface (#FFFFFF)
+        "border": rgb(203, 215, 230),                // Crisp slate-blue hairline border (#CBD7E6)
+        "cardBorder": rgb(203, 215, 230),            // Distinctive cool border (#CBD7E6)
+        "defaultBackground": rgb(255, 255, 255),     // Selection cards unselected
+        "selectedBackground": rgb(235, 242, 252),    // Tinted cobalt-slate selected pill
+        "defaultTextColor": rgb(15, 23, 42),         // Obsidian-slate text
+        "selectedTextColor": rgb(30, 64, 175),       // Executive cobalt active text
+        "codeBackground": rgb(238, 242, 248),        // Cool slate code background
+        "codeText": rgb(15, 23, 42),                 // High-contrast code text
+        "shadow": Color(red: 24 / 255.0, green: 40 / 255.0, blue: 68 / 255.0).opacity(0.06), // Navy tint shadow
+        "slateCard": rgb(86, 106, 136)               // Preserved for elevated slate feed blocks
     ])
 
     static let darkPalette = MarkdownColorPalette([
@@ -652,6 +665,7 @@ enum FintechSocialTheme {
         "primaryContainer": rgb(38, 45, 58),
         "secondary": rgb(142, 174, 214),
         "secondaryContainer": rgb(32, 44, 62),
+        "accent": rgb(125, 195, 252),
         "tertiary": rgb(222, 74, 106),
         "tertiaryContainer": rgb(78, 22, 36),
         "background": rgb(13, 16, 22),
