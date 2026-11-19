@@ -4,6 +4,9 @@
 @promptInput("Analyze latency spike in payment gateway and deploy hotfix")
 @thinkingExpanded(true)
 @deployedVersion("v2.14.3")
+@traceMode("Steps")
+@harnessTrace("Steps")
+@churnStyle("Drive")
 
 # Beautiful UI for A-MDUI
 
@@ -44,13 +47,48 @@ Analyze latency spike in payment gateway and deploy hotfix to staging.
 
 ::: card
 ### 🧠 Agent Reasoning
-::: accordion title: "Thought process (2.8s) — 3 steps evaluated"
-{green}✓ Security boundaries verified · Read-only audit mode{}
+::: accordion title: "✦ Thought for 2.8s"
+||| harnessTrace == "Steps"
+> {secondary}✓{} Telemetry metrics queried across payment pods
+> 
+> {secondary}✓{} Root cause isolated: Connection pool exhaustion under read locks
+> 
+> {secondary}✓{} Configuration patch prepared: `MAX_POOL_SIZE` 10 → 50
+> 
+> {secondary}✓{} Deployment artifact validated against staging manifest
+|||
 
-1. Queried Prometheus telemetry for `payment-service` metrics between 14:00 - 15:30 UTC.
-2. Isolated root cause: Connection pool exhaustion under concurrent DB read locks.
-3. Prepared configuration patch: increased `MAX_POOL_SIZE` from 10 to 50 and reduced keep-alive timeout.
-4. Generated deployment artifact and validated against staging manifest.
+||| harnessTrace == "Reasoning"
+Security boundaries verified · Read-only audit mode active. Prometheus telemetry confirms 99th percentile DB latency reached 2,400ms due to connection starvation. Increasing connection pool limit from 10 to 50 with an aggressive 15s idle timeout safely resolves thread contention.
+|||
+
+||| harnessTrace == "Search"
+- `query_prometheus("service=payment-gateway", range="1h")` {green}● 240 samples{}
+- `k8s_describe("deployment/payment-service")` {blue}● 4 replicas OK{}
+|||
+
+||| harnessTrace == "Coding"
+```yaml
+spec:
+  template:
+    spec:
+      containers:
+        - name: payment-service
+          env:
+            - name: DB_POOL_MAX
+              value: "50"
+            - name: IDLE_TIMEOUT
+              value: "15s"
+```
+|||
+
+---
+
+??? harnessTrace
+typeOf: segmented
+options: ["Steps", "Reasoning", "Search", "Coding"]
+label: Trace Inspector
+???
 :::
 :::
 
@@ -178,31 +216,78 @@ The agent has generated a non-reversible migration script...
 ||| view == "🧠 Thinking"
 ## 🧠 Standalone Thinking State Primitive (`<ThinkingState />`)
 
+### 01 Churning
+Loading states with smooth continuous activity indicators.
+
 ::: card
 ::: row
-{purple}⚡ Agent Reasoning in Progress{}
 ::: spacer
 :::
-{blue}Elapsed: 3.4s{}
+⠿ **Churning** 15.0s
+::: spacer
+:::
 :::
 
-::: accordion title: "Inspect Step-by-Step Chain of Thought"
-**Step 1 — Query Decomposition**:
-Parsed natural language prompt into two sub-tasks: (a) extract user cohort from BigQuery, (b) calculate 30-day retention curve.
+??? churnStyle
+typeOf: segmented
+options: ["Drive", "Dots", "Orbit", "Surfer"]
+label: Spinner Style
+???
+:::
 
-**Step 2 — Code Synthesis**:
-Synthesized Python query with deterministic partition filters:
+### 02 Thinking
+Expandable traces — steps, reasoning, search, coding.
+
+::: card
+::: accordion title: "✦ Thought for 4 seconds"
+||| traceMode == "Steps"
+> {secondary}✓{} Reading flavor briefs
+> 
+> {secondary}✓{} Scanning supplier lists
+> 
+> {secondary}✓{} Comparing tasting notes {secondary}· 6 flavors{}
+> 
+> {secondary}✓{} Writing the scoop report
+|||
+
+||| traceMode == "Reasoning"
+Evaluating artisan flavor cohorts across 12 boutique gelato houses. Cross-referencing supplier availability, wholesale unit cost, and cold-chain shelf life to prioritize high-margin seasonal menu additions.
+|||
+
+||| traceMode == "Search"
+- `vector_index("flavor_profiles_2026")` {green}● 14 hits (22ms){}
+- `doc_query("supplier_catalog_q2.pdf")` {blue}● 6 matched pages{}
+- `serp_api("pistachio gelato consumer sentiment 2026")` {purple}● 84% positive{}
+|||
+
+||| traceMode == "Coding"
 ```python
-query = """
-SELECT cohort_date, count(distinct user_id) as retained 
-FROM `analytics.user_events` 
-WHERE event_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
-GROUP BY 1
-"""
+def rank_flavors(cohort: list[Flavor]) -> list[Flavor]:
+    """Sort flavors by 30-day velocity and supplier margin."""
+    return sorted(cohort, key=lambda f: (f.velocity_mom, f.margin), reverse=True)
 ```
+|||
 
-**Step 3 — Sanity Verification**:
-Validated that row counts match current active accounts in production index.
+---
+
+??? traceMode
+typeOf: segmented
+options: ["Steps", "Reasoning", "Search", "Coding"]
+label: Trace Inspector
+???
+:::
+:::
+
+### 03 Streaming Text
+Streamed answer with inline sources, actions, and follow-ups.
+
+::: card
+Pistachio is your fastest-growing flavor — sales are **+42% MoM** ▎
+
+::: row
+::: spacer
+:::
+[beautifului.dev ↗](https://www.beautifului.dev/){secondary}
 :::
 :::
 |||
