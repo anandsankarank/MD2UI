@@ -627,16 +627,24 @@ enum FintechSocialTheme {
 
     static let lightPalette = MarkdownColorPalette([
         "primary": rgb(11, 13, 16),
-        "primaryContainer": rgb(235, 237, 240),
-        "secondary": rgb(108, 128, 158),
-        "secondaryContainer": rgb(229, 236, 246),
+        "primaryContainer": rgb(241, 245, 249),
+        "secondary": rgb(86, 106, 136),
+        "secondaryContainer": rgb(235, 240, 247),
         "tertiary": rgb(201, 61, 91),
         "tertiaryContainer": rgb(253, 231, 236),
         "background": rgb(255, 255, 255),
         "surface": rgb(255, 255, 255),
-        "cardBackground": rgb(86, 106, 136),
+        "cardBackground": rgb(255, 255, 255),
         "border": rgb(228, 231, 236),
-        "cardBorder": rgb(134, 154, 184)
+        "cardBorder": rgb(228, 231, 236),
+        "defaultBackground": rgb(255, 255, 255),
+        "selectedBackground": rgb(241, 245, 249),
+        "defaultTextColor": rgb(15, 17, 21),
+        "selectedTextColor": rgb(11, 13, 16),
+        "codeBackground": rgb(245, 246, 248),
+        "codeText": rgb(11, 13, 16),
+        "shadow": Color.black.opacity(0.04),
+        "slateCard": rgb(86, 106, 136)
     ])
 
     static let darkPalette = MarkdownColorPalette([
@@ -650,7 +658,15 @@ enum FintechSocialTheme {
         "surface": rgb(13, 16, 22),
         "cardBackground": rgb(28, 39, 58),
         "border": rgb(48, 56, 70),
-        "cardBorder": rgb(68, 86, 116)
+        "cardBorder": rgb(68, 86, 116),
+        "defaultBackground": rgb(28, 39, 58),
+        "selectedBackground": rgb(44, 62, 90),
+        "defaultTextColor": rgb(244, 246, 250),
+        "selectedTextColor": rgb(255, 255, 255),
+        "codeBackground": rgb(24, 29, 38),
+        "codeText": rgb(248, 250, 252),
+        "shadow": Color.black.opacity(0.3),
+        "slateCard": rgb(28, 39, 58)
     ])
 
     static func palette(isDark: Bool) -> MarkdownColorPalette {

@@ -183,12 +183,12 @@ object FintechSocialAndroidTheme {
     val Light = MarkdownTheme(
         colors = MarkdownColors(
             primary = Color(0xFF0B0D10),
-            secondary = Color(0xFF6C809E),
+            secondary = Color(0xFF566A88),
             background = Color(0xFFFFFFFF),
             surface = Color(0xFFFFFFFF),
             surfaceVariant = Color(0xFFF5F6F8),
             onSurface = Color(0xFF0F1115),
-            onSurfaceSecondary = Color(0xFF6B7280),
+            onSurfaceSecondary = Color(0xFF526075),
             border = Color(0xFFE4E7EC),
             divider = Color(0xFFE4E7EC),
             positiveBackground = Color(0xFFDEF7EC),

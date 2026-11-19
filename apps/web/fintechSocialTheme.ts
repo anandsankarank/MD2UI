@@ -14,8 +14,8 @@ export const sampleFintechSocialLightTheme: MarkdownTheme = {
     primary: '#0b0d10',
     primaryHover: '#20252e',
     primaryText: '#ffffff',
-    secondary: '#6c809e',
-    secondaryHover: '#566a88',
+    secondary: '#566a88',
+    secondaryHover: '#40526e',
     secondaryText: '#ffffff',
     destructive: '#c93d5b',
     destructiveHover: '#9c2641',
@@ -26,14 +26,14 @@ export const sampleFintechSocialLightTheme: MarkdownTheme = {
     border: '#e4e7ec',
     borderSubtle: '#f5f6f8',
     text: '#0f1115',
-    textMuted: '#6b7280',
-    textTertiary: '#9ca3af',
-    cardBackground: '#566a88',
+    textMuted: '#526075',
+    textTertiary: '#7e8b9e',
+    cardBackground: '#ffffff',
     codeBackground: '#f5f6f8',
     codeText: '#0f1115',
     success: '#10b981',
     warning: '#f59e0b',
-    accent: '#6c809e'
+    accent: '#0b0d10'
   },
   typography: {
     fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
@@ -56,30 +56,46 @@ export const sampleFintechSocialLightTheme: MarkdownTheme = {
       --mdui-font-ui: 'Inter', system-ui, -apple-system, sans-serif;
     }
     .mdui-card {
-      background-color: #566a88 !important;
-      border: 1px solid #869ab8 !important;
-      color: #ffffff !important;
+      background-color: #ffffff;
+      border: 1px solid #e4e7ec;
+      color: #0f1115;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
     .mdui-card .mdui-heading,
     .mdui-card .mdui-paragraph,
     .mdui-card .mdui-list-item,
     .mdui-card td,
     .mdui-card th {
-      color: #ffffff !important;
+      color: #0f1115;
     }
     .mdui-card .mdui-text-muted {
+      color: #526075;
+    }
+    .mdui-card-slate, .theme-slate-card-surface {
+      background-color: #566a88 !important;
+      border: 1px solid #869ab8 !important;
+      color: #ffffff !important;
+    }
+    .mdui-card-slate .mdui-heading,
+    .mdui-card-slate .mdui-paragraph,
+    .mdui-card-slate .mdui-list-item,
+    .mdui-card-slate td,
+    .mdui-card-slate th {
+      color: #ffffff !important;
+    }
+    .mdui-card-slate .mdui-text-muted {
       color: #e2ebf8 !important;
     }
-    .mdui-card .mdui-action-btn-primary {
+    .mdui-card-slate .mdui-action-btn-primary {
       background-color: #93ccfd !important;
       color: #182b44 !important;
       border-color: #93ccfd !important;
       font-weight: 600;
     }
-    .mdui-card .mdui-action-btn-primary:hover {
+    .mdui-card-slate .mdui-action-btn-primary:hover {
       background-color: #bae0fd !important;
     }
-    .mdui-card .mdui-action-btn-secondary {
+    .mdui-card-slate .mdui-action-btn-secondary {
       background-color: #4c5f7c !important;
       color: #f5f9ff !important;
       border-color: #667c9c !important;
