@@ -28,6 +28,8 @@ import examplesMdui from '../../samples/mdui/Examples.mdui?raw';
 import sampleMdui from '../../samples/mdui/Sample.mdui?raw';
 import showcaseMdui from '../../samples/mdui/Showcase.mdui?raw';
 import todoMdui from '../../samples/mdui/Todo.mdui?raw';
+import elements21Mdui from '../../samples/mdui/Elements21.mdui?raw';
+import beautifuluiMdui from '../../samples/mdui/BeautifulUI.mdui?raw';
 
 export interface DocShowcase {
   key: string;
@@ -40,6 +42,39 @@ export interface DocShowcase {
 }
 
 const SHOWCASES: Record<string, DocShowcase> = {
+  beautifului: {
+    key: 'beautifului',
+    filename: 'BeautifulUI.mdui',
+    title: '✨ Beautiful UI Agent Harness',
+    description: 'AI-native interface primitives from beautifului.dev recreated in native declarative A-MDUI.',
+    source: beautifuluiMdui,
+    getInitialState: () => ({
+      view: 'harness',
+      approvalState: 'pending',
+      selectedModel: 'claude-sonnet',
+      promptInput: 'Analyze latency spike in payment gateway and deploy hotfix',
+      thinkingExpanded: true,
+      deployedVersion: 'v2.14.3'
+    })
+  },
+  elements21: {
+    key: 'elements21',
+    filename: 'Elements21.mdui',
+    title: '💎 21 Core Specification Elements',
+    description: 'All 21 canonical specification line handlers and elements operating live in cross-platform A-MDUI.',
+    source: elements21Mdui,
+    getInitialState: () => ({
+      selectedCategory: 'all',
+      activeElement: 1,
+      demoCounter: 5,
+      demoSlider: 75,
+      demoToggle: true,
+      demoSegment: 'pro',
+      demoText: 'Enterprise Agent',
+      demoDate: '2026-11-20',
+      step: 'intake'
+    })
+  },
   guide: {
     key: 'guide',
     filename: 'Guide.mdui',
