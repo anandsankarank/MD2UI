@@ -110,8 +110,6 @@ struct SampleView: View {
 // MARK: - Example Demo Navigation Destinations
 
 enum ExampleDemo: String, Identifiable, CaseIterable {
-    case beautifului
-    case elements21
     case store
     case albums
     case dashboard
@@ -123,8 +121,6 @@ enum ExampleDemo: String, Identifiable, CaseIterable {
 
     var title: String {
         switch self {
-        case .beautifului: return "Beautiful UI Primitives"
-        case .elements21: return "21 Specification Elements"
         case .store: return "Store Demo"
         case .albums: return "Albums & Loops"
         case .dashboard: return "Executive Dashboard"
@@ -136,8 +132,6 @@ enum ExampleDemo: String, Identifiable, CaseIterable {
 
     var subtitle: String {
         switch self {
-        case .beautifului: return "AI Agent Harness, Approvals & Thinking States"
-        case .elements21: return "Complete Reference of All 21 Parser Elements"
         case .store: return "Global Broadband Flow"
         case .albums: return "Dynamic Looped Records"
         case .dashboard: return "KPIs & Short Forms"
@@ -149,8 +143,6 @@ enum ExampleDemo: String, Identifiable, CaseIterable {
 
     var filename: String {
         switch self {
-        case .beautifului: return "BeautifulUI"
-        case .elements21: return "Elements21"
         case .store: return "Sample"
         case .albums: return "AlbumSample"
         case .dashboard: return "Dashboard"
@@ -428,13 +420,7 @@ struct DemoDocumentContentView: View {
         case .event(let name, _):
             let lower = name.lowercased()
             if let onNavigate {
-                if lower.contains("beautiful") {
-                    onNavigate(.beautifului)
-                    return
-                } else if lower.contains("elements") || lower.contains("21") {
-                    onNavigate(.elements21)
-                    return
-                } else if lower.contains("store") {
+                if lower.contains("store") {
                     onNavigate(.store)
                     return
                 } else if lower.contains("album") {

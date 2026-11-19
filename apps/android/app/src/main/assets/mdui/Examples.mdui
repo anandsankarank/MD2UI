@@ -5,8 +5,6 @@ Explore interactive case studies built with native MarkdownUI syntax:
 ### Quick Navigation
 
 ::: tableview
-[💎 **21 Specification Elements** — Complete reference of all 21 parser elements](action:openExample:elements21){chevron}
-***
 [🛒 **Store Demo** — Broadband ordering & plan toggles](action:openExample:store){chevron}
 ***
 [🛍️ **Cart & Checkout** — Retail bag, shipping & multi-step payment](action:openExample:checkout){chevron}
