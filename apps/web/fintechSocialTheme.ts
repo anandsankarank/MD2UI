@@ -115,6 +115,15 @@ export const sampleFintechSocialLightTheme: MarkdownTheme = {
       color: #f5f9ff !important;
       border-color: #667c9c !important;
     }
+    .mdui-accordion-header {
+      color: #f4f6fa !important;
+    }
+    .mdui-accordion-chevron {
+      color: #8eaed6 !important;
+    }
+    .mdui-accordion-content {
+      color: #cbd5e1 !important;
+    }
     .mdui-metric-numeral, .mdui-metric, .mdui-table td, .tabular-nums {
       font-variant-numeric: tabular-nums !important;
       -webkit-font-feature-settings: "tnum" !important;
@@ -197,6 +206,15 @@ export const sampleFintechSocialDarkTheme: MarkdownTheme = {
       background-color: #222f44 !important;
       color: #e0ecfc !important;
       border-color: #344768 !important;
+    }
+    .mdui-accordion-header {
+      color: #f4f6fa !important;
+    }
+    .mdui-accordion-chevron {
+      color: #8eaed6 !important;
+    }
+    .mdui-accordion-content {
+      color: #cbd5e1 !important;
     }
     .mdui-metric-numeral, .mdui-metric, .mdui-table td, .tabular-nums {
       font-variant-numeric: tabular-nums !important;

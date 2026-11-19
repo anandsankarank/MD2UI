@@ -291,6 +291,7 @@ struct DemoDocumentContentView: View {
                 ScrollView {
                     MarkdownView(markdown: content, values: $mdData)
                         .markdownColorPalette(currentPalette)
+                        .foregroundStyle(isDark ? Color(red: 248 / 255.0, green: 250 / 255.0, blue: 252 / 255.0) : currentPalette.color(for: .primary))
                         .markdownPadding()
                         .padding(.bottom, 80)
                         // Safe here: this MarkdownView is always embedded directly inside the
@@ -385,6 +386,7 @@ struct DemoDocumentContentView: View {
                                 MarkdownView(markdown: content, values: $mdData)
                                     .id(content.hashValue)
                                     .markdownColorPalette(currentPalette)
+                                    .foregroundStyle(isDark ? Color(red: 248 / 255.0, green: 250 / 255.0, blue: 252 / 255.0) : currentPalette.color(for: .primary))
                                     .markdownPadding()
                                     .padding(.bottom, 60)
                             }
@@ -394,6 +396,7 @@ struct DemoDocumentContentView: View {
                 }
             }
         }
+        .environment(\.colorScheme, isDark ? .dark : .light)
         .background(pageBackground.ignoresSafeArea())
         .navigationTitle(title)
         #if os(iOS)
@@ -669,7 +672,7 @@ enum FintechSocialTheme {
         "tertiary": rgb(222, 74, 106),
         "tertiaryContainer": rgb(78, 22, 36),
         "background": rgb(13, 16, 22),
-        "surface": rgb(13, 16, 22),
+        "surface": rgb(28, 39, 58),
         "cardBackground": rgb(28, 39, 58),
         "border": rgb(48, 56, 70),
         "cardBorder": rgb(68, 86, 116),
@@ -679,6 +682,12 @@ enum FintechSocialTheme {
         "selectedTextColor": rgb(255, 255, 255),
         "codeBackground": rgb(24, 29, 38),
         "codeText": rgb(248, 250, 252),
+        "neutralBackground": rgb(28, 39, 58),
+        "neutralBorder": rgb(48, 56, 70),
+        "positiveBackground": rgb(19, 47, 39),
+        "positiveBorder": rgb(49, 196, 141),
+        "negativeBackground": rgb(59, 18, 25),
+        "negativeBorder": rgb(249, 128, 128),
         "shadow": Color.black.opacity(0.3),
         "slateCard": rgb(28, 39, 58)
     ])
