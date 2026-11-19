@@ -1,0 +1,282 @@
+@view("🚀 Harness")
+@approvalState("pending")
+@selectedModel("Claude 3.5 Sonnet")
+@promptInput("Analyze latency spike in payment gateway and deploy hotfix")
+@thinkingExpanded(true)
+@deployedVersion("v2.14.3")
+
+# Beautiful UI for A-MDUI
+
+::: hero
+### Beautiful UI Recreated in Pure A-MDUI (.mdui)
+The complete AI-native design system from **[beautifului.dev](https://www.beautifului.dev/)**—including Reasoning States, Human-in-the-Loop Approval Cards, Tool Execution Chips, Diff Tables, and the Agent Chat Harness—built 100% using declarative A-MDUI markup across **Web, iOS, and Android**.
+:::
+
+::: row
+::: card
+#### Select Beautiful UI View
+??? view
+typeOf: segmented
+options: ["🚀 Harness", "🛡️ Approval", "🧠 Thinking", "⚡ Tools", "📝 Diff", "💬 Prompt"]
+label: Component Preview
+???
+:::
+:::
+
+---
+
+||| view == "🚀 Harness"
+## 🚀 Complete Agent Chat Harness (`/harness`)
+
+::: card
+::: row
+**Model**: `Claude 3.5 Sonnet`
+::: spacer
+:::
+{green}● Agent Ready{} · {blue}Latency: 28ms{}
+:::
+:::
+
+::: card
+#### 👤 User Prompt
+Analyze latency spike in payment gateway and deploy hotfix to staging.
+:::
+
+::: card
+### 🧠 Agent Reasoning
+::: accordion title: "Thought process (2.8s) — 3 steps evaluated"
+{green}✓ Security boundaries verified · Read-only audit mode{}
+
+1. Queried Prometheus telemetry for `payment-service` metrics between 14:00 - 15:30 UTC.
+2. Isolated root cause: Connection pool exhaustion under concurrent DB read locks.
+3. Prepared configuration patch: increased `MAX_POOL_SIZE` from 10 to 50 and reduced keep-alive timeout.
+4. Generated deployment artifact and validated against staging manifest.
+:::
+:::
+
+::: card
+### ⚡ Executed Tools
+::: flow
+`telemetry_query("service=payment")` {green}● 240 samples (42ms){}
+`git_diff("config/database.yml")` {green}● +2 -1 lines (12ms){}
+`run_dry_run_tests()` {green}● 18/18 passed (1.4s){}
+:::
+:::
+
+::: card
+### 📝 Configuration Diff
+| Parameter | Current Value | Proposed Hotfix | Impact |
+| :--- | :--- | :--- | :--- |
+| `DB_POOL_MAX` | `10` | `50` | {green}+ Increased throughput{} |
+| `IDLE_TIMEOUT` | `60s` | `15s` | {amber}▲ Aggressive prune{} |
+| `DEBUG_TRACE` | `true` | `false` | {red}- Disabled logging{} |
+:::
+
+||| approvalState == "pending"
+::: warningCard
+### 🛡️ Human-in-the-Loop Approval Required
+The agent is requesting authorization to deploy the hotfix patch to **Staging Cluster** (`us-east-1`).
+
+| Target Cluster | Image Tag | Impact Scope |
+| :--- | :--- | :--- |
+| `k8s-staging-us-east` | `payment-service:v2.14.3-hotfix` | 4 Pod Replicas |
+
+::: row
+[Reject Request](set: @approvalState = "rejected"; action:rejectDeployment){destructive}
+::: spacer
+:::
+[Approve & Deploy Hotfix](set: @approvalState = "approved"; action:approveDeployment){primary}
+:::
+:::
+|||
+
+||| approvalState == "approved"
+::: positiveCard
+### ✓ Deployment Authorized & In Progress
+Hotfix `payment-service:v2.14.3-hotfix` has been approved by the operator and dispatched to the staging deployment controller.
+
+::: row
+`Deploying Pods (4/4)...`
+::: spacer
+:::
+{green}● Rolling Update In Flight{}
+:::
+
+[Reset Harness Demo](set: @approvalState = "pending"){secondary}
+:::
+|||
+
+||| approvalState == "rejected"
+::: card
+### ✕ Action Rejected by Operator
+The deployment was aborted. The agent has paused execution and returned to idle status.
+
+[Reset Harness Demo](set: @approvalState = "pending"){secondary}
+:::
+|||
+
+::: card
+#### 💬 Agent Composer
+??? promptInput
+typeOf: text
+label: Next instruction or feedback for agent
+???
+
+::: row
+??? selectedModel
+typeOf: segmented
+options: ["Claude 3.5 Sonnet", "GPT-4o", "Gemini 1.5 Flash"]
+label: Active Model
+???
+::: spacer
+:::
+[Send Message →](action:submitPrompt){primary}
+:::
+:::
+|||
+
+||| view == "🛡️ Approval"
+## 🛡️ Standalone Approval Card Primitive (`<ApprovalCard />`)
+
+::: warningCard
+### ⚠️ Production Database Migration
+The agent has generated a non-reversible migration script for the `billing_customers` table:
+`ALTER TABLE customers ADD COLUMN stripe_payment_intent_id VARCHAR(255);`
+
+| Database Target | Estimated Duration | Locks Acquired |
+| :--- | :--- | :--- |
+| `aurora-pg-primary.prod` | ~1.8 seconds | `ExclusiveLock` (table-level) |
+
+::: row
+[Decline Action](action:declineMigration){destructive}
+::: spacer
+:::
+[Authorize Migration](action:confirmMigration){primary}
+:::
+:::
+
+#### Underlying A-MDUI Markup:
+```markdown
+::: warningCard
+### ⚠️ Production Database Migration
+The agent has generated a non-reversible migration script...
+
+| Database Target | Estimated Duration | Locks Acquired |
+| :--- | :--- | :--- |
+| `aurora-pg-primary.prod` | ~1.8 seconds | `ExclusiveLock` |
+
+::: row
+[Decline Action](action:declineMigration){destructive}
+::: spacer
+:::
+[Authorize Migration](action:confirmMigration){primary}
+:::
+:::
+```
+|||
+
+||| view == "🧠 Thinking"
+## 🧠 Standalone Thinking State Primitive (`<ThinkingState />`)
+
+::: card
+::: row
+{purple}⚡ Agent Reasoning in Progress{}
+::: spacer
+:::
+{blue}Elapsed: 3.4s{}
+:::
+
+::: accordion title: "Inspect Step-by-Step Chain of Thought"
+**Step 1 — Query Decomposition**:
+Parsed natural language prompt into two sub-tasks: (a) extract user cohort from BigQuery, (b) calculate 30-day retention curve.
+
+**Step 2 — Code Synthesis**:
+Synthesized Python query with deterministic partition filters:
+```python
+query = """
+SELECT cohort_date, count(distinct user_id) as retained 
+FROM `analytics.user_events` 
+WHERE event_date >= DATE_SUB(CURRENT_DATE(), INTERVAL 30 DAY)
+GROUP BY 1
+"""
+```
+
+**Step 3 — Sanity Verification**:
+Validated that row counts match current active accounts in production index.
+:::
+:::
+|||
+
+||| view == "⚡ Tools"
+## ⚡ Standalone Tool Chips & Tasks (`<ToolChips />` & `<TaskExecutionRow />`)
+
+::: card
+#### Dynamic Tool Execution Row
+::: flow
+`vector_search("retrieval_augmented_generation")` {green}● 10 chunks (120ms){}
+`evaluate_reranker()` {green}● Precision: 0.94 (85ms){}
+`synthesize_context()` {blue}⚙ Running...{}
+`notify_slack_channel("#agent-alerts")` {amber}⏸ Pending Approval{}
+:::
+:::
+
+::: row
+::: card
+`github_pull_request("PR #482")`
+{green}● Merged cleanly into main{}
+:::
+::: card
+`s3_upload("report_2026.pdf")`
+{green}● 4.2 MB uploaded (310ms){}
+:::
+:::
+|||
+
+||| view == "📝 Diff"
+## 📝 Diff & Records Tables (`<DiffTable />` & `<RecordsTable />`)
+
+::: card
+#### Configuration Parameter Diff
+| Config Variable | Previous Value | New Value | Change Status |
+| :--- | :--- | :--- | :--- |
+| `RATE_LIMIT_PER_MINUTE` | `60` | `240` | {green}+ Increased 4x{} |
+| `CIRCUIT_BREAKER_TRIP_ERRORS` | `5` | `2` | {amber}▲ More Sensitive{} |
+| `ENABLE_LEGACY_AUTH` | `true` | `false` | {red}- Deprecated & Removed{} |
+:::
+
+::: card
+#### Structured Records Table
+| User | Role | Team | Access Level | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Sarah Chen** | Lead Architect | Infrastructure | `ClusterAdmin` | {green}● Active{} |
+| **David Miller**| SRE Engineer | Platform | `Operator` | {green}● Active{} |
+| **Alex Rivera** | Security Analyst | SecOps | `Auditor` | {amber}▲ Review Due{} |
+:::
+|||
+
+||| view == "💬 Prompt"
+## 💬 Standalone Prompt Bar & Chat Composer (`<PromptBar />`)
+
+::: card
+#### Interactive AI Command Composer
+
+??? promptInput
+typeOf: text
+label: Ask agent to investigate, refactor, or build
+???
+
+::: row
+??? selectedModel
+typeOf: segmented
+options: ["Claude 3.5 Sonnet", "GPT-4o", "Gemini 1.5 Pro"]
+label: Model
+???
+::: spacer
+:::
+[Clear](set: @promptInput = ""; action:clear){ghost}
+[Execute Agent Task →](action:dispatchAgent){primary}
+:::
+
+Prompt Target: **{{ promptInput }}** via **{{ selectedModel }}**
+:::
+|||

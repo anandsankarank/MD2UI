@@ -1,6 +1,6 @@
-@view("harness")
+@view("🚀 Harness")
 @approvalState("pending")
-@selectedModel("claude-sonnet")
+@selectedModel("Claude 3.5 Sonnet")
 @promptInput("Analyze latency spike in payment gateway and deploy hotfix")
 @thinkingExpanded(true)
 @deployedVersion("v2.14.3")
@@ -17,7 +17,7 @@ The complete AI-native design system from **[beautifului.dev](https://www.beauti
 #### Select Beautiful UI View
 ??? view
 typeOf: segmented
-options: harness: 🚀 Full Agent Harness, approval: 🛡️ Approval Card, thinking: 🧠 Thinking State, tools: ⚡ Tool Chips, diff: 📝 Diff & Records, prompt: 💬 Prompt Bar
+options: ["🚀 Harness", "🛡️ Approval", "🧠 Thinking", "⚡ Tools", "📝 Diff", "💬 Prompt"]
 label: Component Preview
 ???
 :::
@@ -25,7 +25,7 @@ label: Component Preview
 
 ---
 
-||| view == 'harness'
+||| view == "🚀 Harness"
 ## 🚀 Complete Agent Chat Harness (`/harness`)
 
 ::: card
@@ -72,7 +72,7 @@ Analyze latency spike in payment gateway and deploy hotfix to staging.
 | `DEBUG_TRACE` | `true` | `false` | {red}- Disabled logging{} |
 :::
 
-||| approvalState == 'pending'
+||| approvalState == "pending"
 ::: warningCard
 ### 🛡️ Human-in-the-Loop Approval Required
 The agent is requesting authorization to deploy the hotfix patch to **Staging Cluster** (`us-east-1`).
@@ -90,7 +90,7 @@ The agent is requesting authorization to deploy the hotfix patch to **Staging Cl
 :::
 |||
 
-||| approvalState == 'approved'
+||| approvalState == "approved"
 ::: positiveCard
 ### ✓ Deployment Authorized & In Progress
 Hotfix `payment-service:v2.14.3-hotfix` has been approved by the operator and dispatched to the staging deployment controller.
@@ -106,7 +106,7 @@ Hotfix `payment-service:v2.14.3-hotfix` has been approved by the operator and di
 :::
 |||
 
-||| approvalState == 'rejected'
+||| approvalState == "rejected"
 ::: card
 ### ✕ Action Rejected by Operator
 The deployment was aborted. The agent has paused execution and returned to idle status.
@@ -125,7 +125,7 @@ label: Next instruction or feedback for agent
 ::: row
 ??? selectedModel
 typeOf: segmented
-options: claude-sonnet: Claude 3.5 Sonnet, gpt-4o: GPT-4o, gemini-flash: Gemini 1.5 Flash
+options: ["Claude 3.5 Sonnet", "GPT-4o", "Gemini 1.5 Flash"]
 label: Active Model
 ???
 ::: spacer
@@ -135,7 +135,7 @@ label: Active Model
 :::
 |||
 
-||| view == 'approval'
+||| view == "🛡️ Approval"
 ## 🛡️ Standalone Approval Card Primitive (`<ApprovalCard />`)
 
 ::: warningCard
@@ -175,7 +175,7 @@ The agent has generated a non-reversible migration script...
 ```
 |||
 
-||| view == 'thinking'
+||| view == "🧠 Thinking"
 ## 🧠 Standalone Thinking State Primitive (`<ThinkingState />`)
 
 ::: card
@@ -207,7 +207,7 @@ Validated that row counts match current active accounts in production index.
 :::
 |||
 
-||| view == 'tools'
+||| view == "⚡ Tools"
 ## ⚡ Standalone Tool Chips & Tasks (`<ToolChips />` & `<TaskExecutionRow />`)
 
 ::: card
@@ -232,7 +232,7 @@ Validated that row counts match current active accounts in production index.
 :::
 |||
 
-||| view == 'diff'
+||| view == "📝 Diff"
 ## 📝 Diff & Records Tables (`<DiffTable />` & `<RecordsTable />`)
 
 ::: card
@@ -254,7 +254,7 @@ Validated that row counts match current active accounts in production index.
 :::
 |||
 
-||| view == 'prompt'
+||| view == "💬 Prompt"
 ## 💬 Standalone Prompt Bar & Chat Composer (`<PromptBar />`)
 
 ::: card
@@ -268,7 +268,7 @@ label: Ask agent to investigate, refactor, or build
 ::: row
 ??? selectedModel
 typeOf: segmented
-options: claude-sonnet: Claude 3.5 Sonnet, gpt-4o: GPT-4o, gemini-pro: Gemini 1.5 Pro
+options: ["Claude 3.5 Sonnet", "GPT-4o", "Gemini 1.5 Pro"]
 label: Model
 ???
 ::: spacer
