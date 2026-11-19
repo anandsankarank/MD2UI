@@ -80,6 +80,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.amdui.MarkdownView
+import com.amdui.style.MarkdownTheme
+import com.amdui.style.MarkdownColors
+import com.amdui.style.MarkdownDimensions
 import com.amdui.entity.MarkdownAction
 import com.amdui.entity.MarkdownVariable
 import kotlinx.coroutines.delay
@@ -170,6 +173,60 @@ enum class SampleAppearance(val label: String) {
     System("💻 System"),
     Light("☀️ Light"),
     Dark("🌙 Dark")
+}
+
+/**
+ * Fintech Social custom theme override defined outside the AMarkdownUI platform library,
+ * solely within the sample app.
+ */
+object FintechSocialAndroidTheme {
+    val Light = MarkdownTheme(
+        colors = MarkdownColors(
+            primary = Color(0xFF0B0D10),
+            secondary = Color(0xFF6C809E),
+            background = Color(0xFFFFFFFF),
+            surface = Color(0xFFFFFFFF),
+            surfaceVariant = Color(0xFFF5F6F8),
+            onSurface = Color(0xFF0F1115),
+            onSurfaceSecondary = Color(0xFF6B7280),
+            border = Color(0xFFE4E7EC),
+            divider = Color(0xFFE4E7EC),
+            positiveBackground = Color(0xFFDEF7EC),
+            positiveBorder = Color(0xFF31C48D),
+            positiveText = Color(0xFF03543F),
+            negativeBackground = Color(0xFFFDE8E8),
+            negativeBorder = Color(0xFFF98080),
+            negativeText = Color(0xFF9B1C1C)
+        ),
+        dimensions = MarkdownDimensions(
+            cardCornerRadius = 16.dp
+        )
+    )
+
+    val Dark = MarkdownTheme(
+        colors = MarkdownColors(
+            primary = Color(0xFFF8FAFC),
+            secondary = Color(0xFF8EAED6),
+            background = Color(0xFF0D1016),
+            surface = Color(0xFF0D1016),
+            surfaceVariant = Color(0xFF181D26),
+            onSurface = Color(0xFFF4F6FA),
+            onSurfaceSecondary = Color(0xFF949EAE),
+            border = Color(0xFF303846),
+            divider = Color(0xFF303846),
+            positiveBackground = Color(0xFF132F27),
+            positiveBorder = Color(0xFF31C48D),
+            positiveText = Color(0xFF34D399),
+            negativeBackground = Color(0xFF3B1219),
+            negativeBorder = Color(0xFFF98080),
+            negativeText = Color(0xFFF87171)
+        ),
+        dimensions = MarkdownDimensions(
+            cardCornerRadius = 16.dp
+        )
+    )
+
+    fun theme(isDark: Boolean): MarkdownTheme = if (isDark) Dark else Light
 }
 
 enum class ViewMode(val label: String) {
@@ -291,7 +348,7 @@ fun DemoApp() {
         SampleAppearance.Dark -> true
     }
     val effectiveMarkdownTheme = if (sampleTheme == SampleTheme.FintechSocial || activeDocument == DemoDocument.FintechSocial) {
-        MarkdownTheme.fintechSocial(isDark)
+        FintechSocialAndroidTheme.theme(isDark)
     } else {
         null
     }

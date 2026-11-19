@@ -4,13 +4,15 @@ import {
   defaultTheme,
   darkTheme,
   fintechTheme,
-  fintechSocialTheme,
-  fintechSocialDarkTheme,
   createBrandTheme,
   applyTheme,
   themeToCssVariables,
   MarkdownTheme
 } from '../../packages/web/packages/web/src/index.js';
+import {
+  sampleFintechSocialLightTheme,
+  sampleFintechSocialDarkTheme
+} from './fintechSocialTheme.js';
 
 // Import CSS tokens and component styles via Vite module graph
 import '../../packages/web/packages/web/src/styles/tokens.css';
@@ -615,7 +617,7 @@ function resolveTheme(key: string, surface: 'dark' | 'light' | 'system', customP
     return isDark ? createBrandTheme(primaryColor, true) : fintechTheme;
   }
   if (key === 'fintech-social') {
-    return isDark ? fintechSocialDarkTheme : fintechSocialTheme;
+    return isDark ? sampleFintechSocialDarkTheme : sampleFintechSocialLightTheme;
   }
   return createBrandTheme(primaryColor, isDark);
 }

@@ -243,7 +243,7 @@ struct DemoDocumentContentView: View {
 
     private var currentPalette: MarkdownColorPalette {
         if selectedTheme == .fintechSocial || filename == "FintechSocial" {
-            return isDark ? .fintechSocialDark : .fintechSocialLight
+            return FintechSocialTheme.palette(isDark: isDark)
         }
         return .default
     }
@@ -615,6 +615,46 @@ struct ActionToastHUD: View {
         .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         .shadow(color: Color.black.opacity(0.12), radius: 10, x: 0, y: 4)
         .padding(.horizontal, 16)
+    }
+}
+
+// MARK: - Sample App Theme Override: Fintech Social
+
+enum FintechSocialTheme {
+    private static func rgb(_ r: Double, _ g: Double, _ b: Double) -> Color {
+        Color(red: r / 255.0, green: g / 255.0, blue: b / 255.0)
+    }
+
+    static let lightPalette = MarkdownColorPalette([
+        "primary": rgb(11, 13, 16),
+        "primaryContainer": rgb(235, 237, 240),
+        "secondary": rgb(108, 128, 158),
+        "secondaryContainer": rgb(229, 236, 246),
+        "tertiary": rgb(201, 61, 91),
+        "tertiaryContainer": rgb(253, 231, 236),
+        "background": rgb(255, 255, 255),
+        "surface": rgb(255, 255, 255),
+        "cardBackground": rgb(86, 106, 136),
+        "border": rgb(228, 231, 236),
+        "cardBorder": rgb(134, 154, 184)
+    ])
+
+    static let darkPalette = MarkdownColorPalette([
+        "primary": rgb(248, 250, 252),
+        "primaryContainer": rgb(38, 45, 58),
+        "secondary": rgb(142, 174, 214),
+        "secondaryContainer": rgb(32, 44, 62),
+        "tertiary": rgb(222, 74, 106),
+        "tertiaryContainer": rgb(78, 22, 36),
+        "background": rgb(13, 16, 22),
+        "surface": rgb(13, 16, 22),
+        "cardBackground": rgb(28, 39, 58),
+        "border": rgb(48, 56, 70),
+        "cardBorder": rgb(68, 86, 116)
+    ])
+
+    static func palette(isDark: Bool) -> MarkdownColorPalette {
+        isDark ? darkPalette : lightPalette
     }
 }
 
