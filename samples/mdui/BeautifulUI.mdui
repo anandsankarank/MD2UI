@@ -47,8 +47,19 @@ Analyze latency spike in payment gateway and deploy hotfix to staging.
 
 ::: card
 ### 🧠 Agent Reasoning
-::: accordion title: "✦ Thought for 2.8s"
-||| harnessTrace == "Steps"
+
+^^^ agent-reasoning
+style: chevron
+---
+✦ **Thought for 2.8s** — *Click to inspect reasoning & root cause*
+vvv
+#### 🔍 Diagnosis & Reasoning
+Prometheus metrics recorded 99th percentile query latency rising from 28ms to 2,400ms on `payment-service` pods under concurrent checkout load.
+
+- **Primary Root Cause**: Database connection pool exhaustion (`DB_POOL_MAX = 10`) under concurrent read transactions holding row locks.
+- **Why This Hotfix**: Increasing `DB_POOL_MAX` to `50` and shortening `IDLE_TIMEOUT` to `15s` allows connection recycling without risk of PostgreSQL memory saturation.
+- **Safety Boundary**: Read-only verification executed; 18/18 staging regression smoke tests passed with zero rollbacks.
+
 > {secondary}✓{} Telemetry metrics queried across payment pods
 > 
 > {secondary}✓{} Root cause isolated: Connection pool exhaustion under read locks
@@ -56,40 +67,7 @@ Analyze latency spike in payment gateway and deploy hotfix to staging.
 > {secondary}✓{} Configuration patch prepared: `MAX_POOL_SIZE` 10 → 50
 > 
 > {secondary}✓{} Deployment artifact validated against staging manifest
-|||
-
-||| harnessTrace == "Reasoning"
-Security boundaries verified · Read-only audit mode active. Prometheus telemetry confirms 99th percentile DB latency reached 2,400ms due to connection starvation. Increasing connection pool limit from 10 to 50 with an aggressive 15s idle timeout safely resolves thread contention.
-|||
-
-||| harnessTrace == "Search"
-- `query_prometheus("service=payment-gateway", range="1h")` {green}● 240 samples{}
-- `k8s_describe("deployment/payment-service")` {blue}● 4 replicas OK{}
-|||
-
-||| harnessTrace == "Coding"
-```yaml
-spec:
-  template:
-    spec:
-      containers:
-        - name: payment-service
-          env:
-            - name: DB_POOL_MAX
-              value: "50"
-            - name: IDLE_TIMEOUT
-              value: "15s"
-```
-|||
-
----
-
-??? harnessTrace
-typeOf: segmented
-options: ["Steps", "Reasoning", "Search", "Coding"]
-label: Trace Inspector
-???
-:::
+^^^
 :::
 
 ::: card
@@ -239,7 +217,31 @@ label: Spinner Style
 Expandable traces — steps, reasoning, search, coding.
 
 ::: card
-::: accordion title: "✦ Thought for 4 seconds"
+^^^ thinking-trace
+style: chevron
+---
+✦ **Thought for 4 seconds** — *Click to inspect reasoning & steps*
+vvv
+#### 💡 Why Pistachio? (Flavor Intelligence & Reasoning)
+Evaluating artisan flavor cohorts across 12 boutique gelato houses. Supplier catalog scans indicate raw Sicilian pistachio harvest prices drop 18% in Q2, while consumer taste testing reveals a **+42% MoM** affinity surge over vanilla.
+
+> {secondary}✓{} Reading flavor briefs (artisan gelato survey)
+> 
+> {secondary}✓{} Scanning supplier lists (Bronte DOP harvest)
+> 
+> {secondary}✓{} Comparing tasting notes {secondary}· 6 flavors evaluated{}
+> 
+> {secondary}✓{} Writing the scoop report & financial forecast
+^^^
+
+---
+
+??? traceMode
+typeOf: segmented
+options: ["Steps", "Reasoning", "Search", "Coding"]
+label: Trace Inspector
+???
+
 ||| traceMode == "Steps"
 > {secondary}✓{} Reading flavor briefs
 > 
@@ -267,15 +269,6 @@ def rank_flavors(cohort: list[Flavor]) -> list[Flavor]:
     return sorted(cohort, key=lambda f: (f.velocity_mom, f.margin), reverse=True)
 ```
 |||
-
----
-
-??? traceMode
-typeOf: segmented
-options: ["Steps", "Reasoning", "Search", "Coding"]
-label: Trace Inspector
-???
-:::
 :::
 
 ### 03 Streaming Text
