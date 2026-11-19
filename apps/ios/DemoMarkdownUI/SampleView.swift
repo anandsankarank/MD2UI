@@ -37,6 +37,7 @@ struct SampleView: View {
                     systemImage: "book.pages",
                     filename: "Guide",
                     ext: "mdui",
+                    preload: selectedTab == 0,
                     onAction: showActionToast
                 )
                 .tabItem {
@@ -50,6 +51,7 @@ struct SampleView: View {
                     systemImage: "sparkles",
                     filename: "Showcase",
                     ext: "mdui",
+                    preload: selectedTab == 1,
                     onAction: showActionToast
                 )
                 .tabItem {
@@ -58,6 +60,7 @@ struct SampleView: View {
                 .tag(1)
 
                 ExamplesTab(
+                    preload: selectedTab == 2,
                     onAction: showActionToast
                 )
                 .tabItem {
@@ -162,6 +165,7 @@ enum ExampleDemo: String, Identifiable, CaseIterable {
 // MARK: - Examples Tab (Lists Examples with MarkdownUI Syntax)
 
 struct ExamplesTab: View {
+    var preload: Bool = false
     let onAction: (String) -> Void
     @State private var selectedExample: ExampleDemo?
 
@@ -172,6 +176,7 @@ struct ExamplesTab: View {
                 subtitle: "Case Studies & Workflows",
                 filename: "Examples",
                 ext: "mdui",
+                preload: preload,
                 onAction: onAction,
                 onNavigate: { example in
                     selectedExample = example
@@ -183,6 +188,7 @@ struct ExamplesTab: View {
                     subtitle: demo.subtitle,
                     filename: demo.filename,
                     ext: demo.ext,
+                    preload: true,
                     onAction: onAction
                 )
             }
@@ -198,6 +204,7 @@ struct DemoDocumentTab: View {
     let systemImage: String
     let filename: String
     let ext: String
+    var preload: Bool = false
     let onAction: (String) -> Void
 
     var body: some View {
@@ -207,6 +214,7 @@ struct DemoDocumentTab: View {
                 subtitle: subtitle,
                 filename: filename,
                 ext: ext,
+                preload: preload,
                 onAction: onAction
             )
         }
@@ -264,6 +272,7 @@ struct DemoDocumentContentView: View {
         subtitle: String,
         filename: String,
         ext: String,
+        preload: Bool = false,
         onAction: @escaping (String) -> Void,
         onNavigate: ((ExampleDemo) -> Void)? = nil
     ) {
@@ -273,8 +282,12 @@ struct DemoDocumentContentView: View {
         self.ext = ext
         self.onAction = onAction
         self.onNavigate = onNavigate
-        let initialContent = MarkdownDocumentLoader.load(named: filename, ext: ext)
-        self._content = State(initialValue: initialContent)
+        if preload {
+            let initialContent = MarkdownDocumentLoader.load(named: filename, ext: ext)
+            self._content = State(initialValue: initialContent)
+        } else {
+            self._content = State(initialValue: "")
+        }
     }
 
     enum ViewMode: String, CaseIterable, Identifiable {
@@ -288,7 +301,17 @@ struct DemoDocumentContentView: View {
         Group {
             switch viewMode {
             case .rendered:
-                ScrollView {
+                if content.isEmpty {
+                    VStack(spacing: 12) {
+                        ProgressView()
+                            .controlSize(.regular)
+                        Text("Loading \(title)...")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    ScrollView {
                     MarkdownView(markdown: content, values: $mdData)
                         .markdownColorPalette(currentPalette)
                         .foregroundStyle(isDark ? Color(red: 248 / 255.0, green: 250 / 255.0, blue: 252 / 255.0) : currentPalette.color(for: .primary))
@@ -346,6 +369,7 @@ struct DemoDocumentContentView: View {
                             await handleActionEvent(event, setState: setState)
                             return true
                         }
+                    }
                 }
             case .editor:
                 LiveMduiEditorView(
