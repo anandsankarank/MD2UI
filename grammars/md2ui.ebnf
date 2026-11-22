@@ -1,0 +1,390 @@
+# ==============================================================================
+# MD2UI / A-MDUI (.mdui) Formal Grammar for XGrammar (vLLM, SGLang, MLC-LLM)
+# Specification Reference: RFC.md (A-MDUI Specification Draft)
+# Dialect: A-MDUI (Application Markdown UI)
+# Target Runtime: Grammar-Constrained Decoding (GCD) via XGrammar
+# ==============================================================================
+
+root ::= document
+
+document ::= (blank_line | top_level_element)*
+
+top_level_element ::= state_var_decl
+                    | container_block
+                    | single_line_container
+                    | form_input_block
+                    | single_line_input
+                    | conditional_block
+                    | loop_block
+                    | panel_block
+                    | action_block
+                    | accordion_block
+                    | thematic_break
+                    | heading_line
+                    | blockquote_line
+                    | fenced_code_block
+                    | table_line
+                    | list_item_line
+                    | html_comment
+                    | prose_line
+
+# ------------------------------------------------------------------------------
+# Whitespace and Line Terminals
+# ------------------------------------------------------------------------------
+
+ws ::= [ \t]+
+opt_ws ::= [ \t]*
+nl ::= "\r"? "\n"
+blank_line ::= opt_ws nl
+
+# ------------------------------------------------------------------------------
+# Identifiers, Literals & Expressions
+# ------------------------------------------------------------------------------
+
+identifier ::= [a-zA-Z_] [a-zA-Z0-9_]*
+dotted_identifier ::= [a-zA-Z_] [a-zA-Z0-9_]* ("." [a-zA-Z0-9_]+)*
+scoped_identifier ::= ("$loop" | "loop-metadata" | "@")? dotted_identifier
+
+string_literal ::= "\"" ([^"\\\r\n] | "\\" .)* "\""
+                 | "'" ([^'\\\r\n] | "\\" .)* "'"
+
+number_literal ::= "-"? [0-9]+ ("." [0-9]+)?
+
+boolean_literal ::= "true" | "false"
+
+literal_value ::= string_literal
+                | number_literal
+                | boolean_literal
+                | array_literal
+                | object_literal
+                | expression_literal
+
+array_literal ::= "[" opt_ws (literal_value (opt_ws "," opt_ws literal_value)*)? opt_ws "]"
+
+object_literal ::= "{" opt_ws (object_field (opt_ws "," opt_ws object_field)*)? opt_ws "}"
+object_field ::= (string_literal | identifier) opt_ws ":" opt_ws literal_value
+
+expression_literal ::= [a-zA-Z0-9_$.?><=:+*/%#&|'\" \t-]+
+
+# ------------------------------------------------------------------------------
+# 1. State Variable Declarations: @key(val)
+# ------------------------------------------------------------------------------
+
+state_var_decl ::= opt_ws "@" identifier opt_ws "(" literal_value ")" opt_ws nl
+
+# ------------------------------------------------------------------------------
+# 2. Containers / Groups: ::: archetype [attrs] ... :::
+# ------------------------------------------------------------------------------
+
+container_archetype ::= "card" | "positive-card" | "negative-card" | "neutral-card"
+                      | "positiveCard" | "negativeCard" | "neutralCard"
+                      | "hero" | "carousel" | "grid" | "row" | "column" | "flow" | "auto"
+                      | "live-content" | "liveContent" | "skeleton" | "plain" | "spacer"
+                      | "table-view" | "tableview" | "callout"
+                      | "chart" | "bar-chart" | "barChart" | "horizontal-bar-chart" | "horizontalBarChart"
+                      | "line-chart" | "lineChart" | "area-chart" | "areaChart"
+                      | "point-chart" | "pointChart" | "scatter-chart" | "scatterChart"
+                      | "pie-chart" | "pieChart" | "donut-chart" | "donutChart"
+                      | "progress-chart" | "progressChart" | "progress"
+                      | custom_archetype
+
+compound_archetype ::= container_archetype (("+" | ",") container_archetype)*
+custom_archetype ::= [a-zA-Z][a-zA-Z0-9_-]*
+
+container_block ::= container_open container_inner ":::" opt_ws nl
+
+container_open ::= opt_ws ":::" ws compound_archetype (ws container_attr)* opt_ws nl
+
+container_attr ::= container_condition_attr
+                 | container_id_attr
+                 | container_bg_attr
+                 | container_announce_attr
+                 | container_cols_attr
+                 | container_selection_attr
+                 | container_type_attr
+                 | container_style_modifier
+
+container_condition_attr ::= ("if:" | "if=" | "unless:" | "unless=") (string_literal | condition_expr_unquoted)
+                           | "(" ("if:" | "unless:") ws? (string_literal | condition_expr_unquoted) ")"
+
+container_id_attr ::= ("id:" identifier) | identifier
+container_bg_attr ::= ("bg-image:" | "bgImage:") (string_literal | [a-zA-Z0-9_.:/&=?%-]+)
+container_announce_attr ::= "announce:" string_literal
+container_cols_attr ::= ("columns:" | "cols:") [0-9]+
+container_selection_attr ::= "selection:" ("@" identifier | identifier)
+container_type_attr ::= "type=" string_literal | "type:" string_literal | "type:" [a-zA-Z]+
+container_style_modifier ::= "{" [a-zA-Z0-9_,:+ -]+ "}"
+
+single_line_container ::= opt_ws ":::" ws compound_archetype (ws container_attr)* ws single_line_cells nl
+single_line_cells ::= [^|\r\n]+ ("|" [^|\r\n]+)*
+
+container_inner ::= (blank_line | container_content_element)*
+
+container_content_element ::= state_var_decl
+                            | container_block
+                            | single_line_container
+                            | form_input_block
+                            | single_line_input
+                            | conditional_block
+                            | loop_block
+                            | panel_block
+                            | action_block
+                            | accordion_block
+                            | thematic_break
+                            | heading_line
+                            | blockquote_line
+                            | fenced_code_block
+                            | table_line
+                            | list_item_line
+                            | html_comment
+                            | prose_line
+
+# ------------------------------------------------------------------------------
+# 3. Form Inputs: ??? ... ???
+# ------------------------------------------------------------------------------
+
+form_input_block ::= input_open input_prop_line* input_footer? "???" opt_ws nl
+
+input_open ::= opt_ws "???" (ws identifier)? opt_ws nl
+
+input_prop_line ::= opt_ws (input_typeof_prop
+                  | input_label_prop
+                  | input_placeholder_prop
+                  | input_group_prop
+                  | input_required_prop
+                  | input_rule_prop
+                  | input_disabled_prop
+                  | input_options_prop
+                  | input_bounds_prop
+                  | input_style_prop
+                  | input_format_prop
+                  | input_generic_prop) opt_ws nl
+
+input_footer ::= opt_ws "---" opt_ws nl (prose_line | blank_line)*
+
+input_widget_type ::= "text" | "textarea" | "string" | "email" | "phone" | "password"
+                    | "toggle" | "slider" | "date-picker" | "datePicker" | "date"
+                    | "multi-selection" | "multiSelection" | "single-selection" | "singleSelection"
+                    | "segmented" | "progress" | "searchable-picker" | "searchablePicker"
+                    | "picker" | "radio" | "checkbox" | "selections"
+
+input_typeof_prop ::= ("typeOf:" | "type:" | "widget:") ws input_widget_type
+input_label_prop ::= "label:" ws (string_literal | [^:\r\n]+)
+input_placeholder_prop ::= "placeholder:" ws (string_literal | [^:\r\n]+)
+input_group_prop ::= "group:" ws identifier
+input_required_prop ::= "required" (":" ws (string_literal | [^:\r\n]+))?
+input_rule_prop ::= "rule:" ws rule_expression "->" ws string_literal
+input_disabled_prop ::= "disabled" (":" ws (string_literal | condition_expr_unquoted))?
+input_options_prop ::= "options:" ws array_literal
+input_bounds_prop ::= ("min:" | "max:" | "step:" | "value:" | "total:") ws number_literal
+input_style_prop ::= "style:" ws [a-zA-Z0-9_-]+
+input_format_prop ::= ("format:" | "unit:") ws (string_literal | [^:\r\n]+)
+input_generic_prop ::= [a-zA-Z0-9_-]+ ":" ws [^\r\n]+
+
+single_line_input ::= opt_ws "???" ws (identifier ":")? ws? input_widget_type? ws? string_literal (ws single_line_input_attr)* opt_ws nl
+single_line_input_attr ::= input_rule_prop_inline
+                         | input_disabled_prop_inline
+                         | input_group_prop_inline
+                         | input_placeholder_prop_inline
+                         | input_default_prop_inline
+                         | input_options_prop_inline
+                         | input_bounds_prop_inline
+                         | input_style_prop_inline
+                         | input_required_inline
+
+input_rule_prop_inline ::= "rule:" string_literal
+input_disabled_prop_inline ::= "disabled:" (string_literal | condition_expr_unquoted)
+input_group_prop_inline ::= "group:" identifier
+input_placeholder_prop_inline ::= "placeholder:" string_literal
+input_default_prop_inline ::= "default:" (string_literal | number_literal | identifier)
+input_options_prop_inline ::= "options:" array_literal
+input_bounds_prop_inline ::= ("min:" | "max:" | "step:" | "value:" | "total:" | "unit:") (string_literal | number_literal)
+input_style_prop_inline ::= "style:" identifier
+input_required_inline ::= "required" (":" string_literal)?
+
+# ------------------------------------------------------------------------------
+# 4. Conditionals: ||| ... |||
+# ------------------------------------------------------------------------------
+
+conditional_block ::= binary_conditional | switch_conditional
+
+binary_conditional ::= opt_ws "|||" ws condition_expression (ws binary_announce_attr)? opt_ws nl
+                       conditional_body
+                       ("else:" opt_ws nl conditional_body)?
+                       ":::"? opt_ws "|||" opt_ws nl
+
+binary_announce_attr ::= "announce:" string_literal | "[" "announce:" string_literal "]"
+
+switch_conditional ::= opt_ws "|||" ws "switch" ws identifier opt_ws nl
+                       (switch_case_block)+
+                       (switch_default_block)?
+                       opt_ws "|||" opt_ws nl
+
+switch_case_block ::= opt_ws "case" ws case_val (ws case_inline_attr)? ":" opt_ws nl
+                      (case_attr_line)*
+                      conditional_body
+
+case_val ::= identifier | string_literal | number_literal | boolean_literal
+case_inline_attr ::= "[" ws? case_attr_item ("," ws? case_attr_item)* ws? "]"
+case_attr_item ::= ("after:" ws [0-9]+ [a-z]+ ws "->" ws case_val) | ("announce:" ws string_literal)
+case_attr_line ::= opt_ws case_attr_item opt_ws nl
+
+switch_default_block ::= opt_ws "default:" opt_ws nl conditional_body
+
+conditional_body ::= (blank_line | container_content_element)*
+
+# ------------------------------------------------------------------------------
+# 5. Loops: ~~~ records as item ... ~~~
+# ------------------------------------------------------------------------------
+
+loop_block ::= opt_ws "~~~" ws dotted_identifier (ws "as" ws identifier)? opt_ws nl
+               loop_body
+               opt_ws "~~~" opt_ws nl
+
+loop_body ::= (blank_line | container_content_element)*
+
+# ------------------------------------------------------------------------------
+# 6. Panels: >>> panelId ... >>>
+# ------------------------------------------------------------------------------
+
+panel_block ::= opt_ws ">>>" ws identifier opt_ws nl
+                (panel_prop_line)*
+                ("---" opt_ws nl)?
+                panel_body
+                opt_ws ">>>" opt_ws nl
+
+panel_prop_line ::= opt_ws (panel_title_prop | panel_presentation_prop) opt_ws nl
+panel_title_prop ::= "title:" ws (string_literal | [^:\r\n]+)
+panel_presentation_prop ::= ("presentation:" | "displayMode:") ws ("sheet" | "page" | "alert" | "actionSheet" | "action-sheet")
+
+panel_body ::= (blank_line | container_content_element)*
+
+# ------------------------------------------------------------------------------
+# 7. Action Blocks: !!! actionId ... !!! & Inline Action Links
+# ------------------------------------------------------------------------------
+
+action_block ::= opt_ws "!!!" ws identifier opt_ws nl
+                 (action_prop_line)+
+                 ("---" opt_ws nl action_body)?
+                 opt_ws "!!!" opt_ws nl
+
+action_prop_line ::= opt_ws (action_trigger_prop | action_style_prop | action_announce_prop) opt_ws nl
+action_trigger_prop ::= "trigger:" ws action_trigger_chain
+action_style_prop ::= "style:" ws action_style_name
+action_announce_prop ::= "announce:" ws string_literal
+
+action_body ::= (prose_line | blank_line)*
+
+action_trigger_chain ::= action_trigger (opt_ws ";" opt_ws action_trigger)*
+action_trigger ::= action_scheme ":" opt_ws action_payload
+action_scheme ::= "submit" | "open-url" | "openUrl" | "open-panel" | "openPanel" | "panel"
+                | "event" | "action" | "set" | "toggle" | "clear" | "insert" | "push" | "remove" | "delete"
+
+action_payload ::= [^;\r\n]+
+action_style_name ::= "primary" | "secondary" | "ghost" | "destructive"
+                    | "plain" | "processing" | "chevron" | "outline" | "accent"
+
+# ------------------------------------------------------------------------------
+# 8. Accordion Items: ^^^ accordionId ... ^^^
+# ------------------------------------------------------------------------------
+
+accordion_block ::= opt_ws "^^^" ws identifier (ws "open")? opt_ws nl
+                    (accordion_prop_line)*
+                    (accordion_default_section)?
+                    (accordion_expanded_section)?
+                    opt_ws "^^^" opt_ws nl
+
+accordion_prop_line ::= opt_ws "style:" ws ("chevron" | "show-more" | identifier) opt_ws nl
+accordion_default_section ::= (opt_ws "---" opt_ws nl)? accordion_body
+accordion_expanded_section ::= opt_ws "vvv" opt_ws nl accordion_body
+accordion_body ::= (blank_line | container_content_element)*
+
+# ------------------------------------------------------------------------------
+# 9. Validation & Condition Expressions
+# ------------------------------------------------------------------------------
+
+condition_expr_unquoted ::= [a-zA-Z0-9_$.!@><= %+-]+
+condition_expression ::= rule_expression
+
+rule_expression ::= rule_or_expr
+rule_or_expr ::= rule_and_expr (ws ("||" | "or") ws rule_and_expr)*
+rule_and_expr ::= rule_unary (ws ("&&" | "and") ws rule_unary)*
+rule_unary ::= "!" rule_unary | "(" rule_expression ")" | rule_predicate
+
+rule_predicate ::= boolean_literal
+                 | "empty(" scoped_identifier ")"
+                 | "!empty(" scoped_identifier ")"
+                 | "empty"
+                 | "length(" scoped_identifier ")" ws? cmp_op ws? number_literal
+                 | "length" ws? cmp_op ws? number_literal
+                 | "matches(" scoped_identifier "," ws? [^)]+ ")"
+                 | "!matches(" scoped_identifier "," ws? [^)]+ ")"
+                 | scoped_identifier ws? cmp_op ws? (string_literal | number_literal | scoped_identifier | boolean_literal)
+                 | scoped_identifier ws? ("in" | "not in") ws? array_literal
+                 | scoped_identifier ws? ("=[" | "!=[" | "in [" | "not in [") [^\]]+ "]"
+                 | scoped_identifier ws? ("~=" | "~!=") ws? [^ \t\r\n)]+
+                 | scoped_identifier ws? "#" ws? cmp_op ws? [0-9]+
+                 | scoped_identifier ws? "%" ws? [0-9]+ ws? ("==" | "=" | "!=") ws? [0-9]+
+                 | scoped_identifier
+
+cmp_op ::= "==" | "!=" | "<=" | ">=" | "<" | ">" | "=" | "=@" | "!=@"
+
+# ------------------------------------------------------------------------------
+# 10. Prose & CommonMark-Compatible Elements
+# ------------------------------------------------------------------------------
+
+heading_line ::= opt_ws ("#" | "##" | "###" | "####" | "#####" | "######") ws inline_content nl
+
+thematic_break ::= opt_ws ("===" | "***" | "---") opt_ws nl
+
+blockquote_line ::= opt_ws ">" opt_ws inline_content nl
+
+fenced_code_block ::= opt_ws "```" [a-zA-Z0-9_-]* opt_ws nl code_line* opt_ws "```" opt_ws nl
+code_line ::= [^\r\n]* nl
+
+table_line ::= opt_ws "|" ([^|\r\n]* "|")+ opt_ws nl
+
+list_item_line ::= opt_ws (unordered_marker | ordered_marker) ws inline_content nl
+unordered_marker ::= "*" | "-" | "+"
+ordered_marker ::= [0-9]+ "."
+
+html_comment ::= opt_ws "<!--" [^>\r\n]* "-->" opt_ws nl
+
+prose_line ::= opt_ws inline_content nl
+
+# ------------------------------------------------------------------------------
+# 11. Inline Content Spans
+# ------------------------------------------------------------------------------
+
+inline_content ::= (inline_span | plain_char)+
+
+inline_span ::= inline_interpolation
+              | inline_action_link
+              | inline_metric_badge
+              | inline_styled_span
+              | inline_emphasis_bold
+              | inline_emphasis_italic
+              | inline_strikethrough
+              | inline_code_span
+              | inline_image
+              | inline_standard_link
+
+inline_interpolation ::= "{{" opt_ws interpolation_inner opt_ws "}}"
+interpolation_inner ::= [^|}\r\n]+ ("|" [^|}\r\n]+)*
+
+inline_action_link ::= "[" [^\]\r\n]+ "](" ("<")? ("action:" [^>)\r\n]+ | [^>)\r\n]+) (">")? ")" ("{" [^}\r\n]* "}")?
+
+inline_metric_badge ::= "{" ("+" | "-") [0-9]+ ("." [0-9]+)? "%"? "}"
+
+inline_styled_span ::= "{" [a-zA-Z0-9_-]+ "}" [^{}\r\n]+ "{}"
+
+inline_emphasis_bold ::= "**" [^*]+ "**" | "__" [^_]+ "__"
+inline_emphasis_italic ::= "*" [^*]+ "*" | "_" [^_]+ "_"
+inline_strikethrough ::= "~~" [^~]+ "~~"
+inline_code_span ::= "`" [^`\r\n]+ "`"
+inline_image ::= "![" [^\]\r\n]* "](" [^)\r\n]+ ")" ("{" [^}\r\n]* "}")?
+inline_standard_link ::= "[" [^\]\r\n]+ "](" [^)\r\n]+ ")"
+
+plain_char ::= [^`*{}\r\n\[\]!#<>|~?^@\\]
+             | "\\" .
+             | "[" | "]" | "!" | "#" | "<" | ">" | "|" | "~" | "?" | "^" | "@" | "{" | "}" | "*" | "`"
