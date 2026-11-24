@@ -57,15 +57,15 @@ let scenes: [SceneItem] = [
         statements: [
             StatementItem(
                 bullet: "1. Tool-Bound HTML in Sandboxed Iframes (MCP Apps): WebViews add memory, host fragmentation & strict CSP friction.",
-                voiceText: "Across the industry today, AI harnesses attempt interactive UI in four flawed ways. First, tool-bound HTML resources in sandboxed iframes, like MCP apps: mounting pre-authored HTML templates inside WebViews adds memory overhead, causes host fragmentation, and battles strict CSP rules."
+                voiceText: "Across the industry today, AI harnesses solve interactive UI in four main ways, each with distinct architectural trade-offs. First, tool-bound HTML resources in sandboxed iframes, like MCP apps: mounting pre-authored HTML templates inside WebViews adds memory overhead, causes host fragmentation, and battles strict CSP boundaries."
             ),
             StatementItem(
-                bullet: "2. On-the-Fly Code Generation (Artifacts / React): Token & latency bloat, runtime fragility & security overhead.",
-                voiceText: "Second, on-the-fly code generation in sandboxed frames, like Claude Artifacts and generative React: writing full UI code on every turn inflates token costs, delays render time, and suffers runtime fragility."
+                bullet: "2. On-the-Fly Code Generation (Claude Artifacts / React): Token & latency bloat, runtime fragility & security overhead.",
+                voiceText: "Second, on-the-fly code generation in sandboxed frames, like Clawd Artifacts and generative React: generating full UI code on every turn burns high token counts, delays render latency, and introduces runtime sandbox fragility."
             ),
             StatementItem(
                 bullet: "3. Declarative JSON Component Trees (A2UI, Adaptive Cards): Rigid catalog ceiling, bulky schemas & high client maintenance.",
-                voiceText: "Third, declarative JSON component trees mapped to native widgets, like A2UI and Adaptive Cards: emitting JSON payloads hits a rigid catalog ceiling and produces bulky schemas that are heavy to stream."
+                voiceText: "Third, declarative JSON component trees mapped to native widgets, like A2UI and Adaptive Cards: emitting JSON payloads hits a rigid catalog ceiling and produces bulky schemas that are heavy to stream line-by-line."
             ),
             StatementItem(
                 bullet: "4. Fixed Host-Owned Widgets (Controlled UI): Pre-built components offer rigid, locked layouts & slow iteration cycles.",
@@ -81,19 +81,19 @@ let scenes: [SceneItem] = [
         statements: [
             StatementItem(
                 bullet: "Universal Protocol: A shared, open standard across all AI platforms and agent harnesses.",
-                voiceText: "What is missing in the real world is a universal UI protocol. Today, every platform is either trapped in heavy code execution or rigid, non-standard workarounds. We need a shared, open standard that any AI harness can immediately interpret."
+                voiceText: "What is missing in the real world is a universal UI protocol. Today, platforms are caught between heavy code execution and rigid, non-standard workarounds. We need a shared, open standard that any AI harness can immediately interpret."
             ),
             StatementItem(
                 bullet: "Minimal Token Footprint: Streams at the raw speed and low cost of plain Markdown text.",
-                voiceText: "This protocol must have virtually no token overhead. It must stream as fast and cheaply as plain text, eliminating the massive boilerplate of generated JavaScript or deeply nested JSON."
+                voiceText: "This protocol must have minimal token overhead. It must stream near the velocity and low cost of plain text, eliminating the massive boilerplate of generated JavaScript or deeply nested JSON."
             ),
             StatementItem(
                 bullet: "Pure Declarative Security: No untrusted scripts, no DOM eval, and no sandbox isolation penalty.",
-                voiceText: "It must be completely safe to execute: pure declarative markup without script injection, eliminating untrusted code execution and heavy containment penalties."
+                voiceText: "It must provide pure declarative security: no untrusted scripts, no DOM eval, and no sandbox isolation penalty, enabling seamless in-process rendering across host environments."
             ),
             StatementItem(
                 bullet: "Closed Feedback Loop: Delivers typed state back to the agent, eliminating conversational friction.",
-                voiceText: "And it must provide a closed bidirectional loop, delivering structured, typed state back to the AI without prompt ambiguity. An open, lightweight protocol is the critical missing foundation."
+                voiceText: "And it must provide a closed bidirectional loop, delivering structured, typed state back to the AI without prompt ambiguity. An open, lightweight standard is the critical missing foundation."
             )
         ]
     ),
@@ -105,15 +105,15 @@ let scenes: [SceneItem] = [
         statements: [
             StatementItem(
                 bullet: "3-Character Sigils: ::: containers, ??? inputs, ||| conditionals, !!! actions.",
-                voiceText: "Meet A-MDUI: Application Markdown UI. Instead of six hundred lines of React boilerplate, A-MDUI uses line-anchored, three-character sigils: triple colons for containers, question marks for inputs, vertical bars for conditionals, and exclamation marks for actions."
+                voiceText: "Meet A-M-D-U-I: Application Markdown UI. Instead of six hundred lines of React boilerplate, A-M-D-U-I uses line-anchored, three-character sigils: triple colons for containers, triple question marks for inputs, triple vertical bars for conditionals, and triple exclamation marks for actions."
             ),
             StatementItem(
                 bullet: "Ultra-Compact: Entire interactive form streams in just 45 tokens.",
-                voiceText: "An entire interactive consultation form streams in just forty-five tokens. Live segmented controls and dropdowns render immediately without token bloat."
+                voiceText: "An entire interactive consultation form streams in just forty-five tokens. Reactive inputs, dynamic conditional branches, and actions render immediately without token bloat."
             ),
             StatementItem(
                 bullet: "2-Layer AST: Decoupled parse-time Block AST vs native RenderNode.",
-                voiceText: "Under the hood, a decoupled two-layer AST separates structural streaming from styling, compiling instantly while tokens are still arriving."
+                voiceText: "Under the hood, a decoupled two-layer AST separates structural streaming from styling, compiling line-by-line while tokens are still arriving from the model."
             ),
             StatementItem(
                 bullet: "Multi-Platform: Native SwiftUI (iOS), Jetpack Compose (Android), Web Components.",
@@ -125,23 +125,23 @@ let scenes: [SceneItem] = [
     // ACT 5: THE CLOSED LOOP
     SceneItem(
         act: "ACT 5: GRAMMAR CONSTRAINTS & THE CLOSED LOOP",
-        title: "GCD Grammars & 100% Deterministic Execution",
+        title: "GCD Grammars & Syntactic Validity",
         statements: [
             StatementItem(
                 bullet: "Grammar-Constrained Decoding: Eliminates syntax hallucinations via formal CFGs.",
-                voiceText: "With formal Context-Free Grammars for XGrammar and llama.cpp, inference engines mathematically prevent syntax errors before tokens ever reach the screen."
+                voiceText: "With formal Context-Free Grammars for XGrammar and llama dot c-p-p, inference engines mathematically guarantee syntactic validity at the token sampling layer, preventing malformed UI before tokens ever reach the screen."
             ),
             StatementItem(
                 bullet: "XGrammar EBNF (vLLM, SGLang) & llama.cpp GBNF (llama.cpp, Ollama).",
-                voiceText: "Whether running in production on vLLM and SGLang, or locally on Ollama and llama.cpp, A-MDUI guarantees syntactic correctness at the sampling layer."
+                voiceText: "Whether running in production on v-L-L-M and S-G-Lang, or locally on Oh-llama and llama dot c-p-p, A-M-D-U-I guarantees grammar compliance directly at inference time."
             ),
             StatementItem(
                 bullet: "Closed Interaction Loop: [USER_UI_ACTION] delivers typed state back to AI.",
-                voiceText: "When you tap a button or toggle a control, the harness delivers a typed USER_UI_ACTION payload with complete state back to the agent, advancing workflows with mathematical certainty."
+                voiceText: "When you tap a button or toggle a control, the harness delivers a typed User U-I Action payload with complete state back to the agent, closing the interaction loop."
             ),
             StatementItem(
                 bullet: "One Document · Three Native Platforms · Zero Rebuilds.",
-                voiceText: "One document. Three native platforms. Zero rebuilds. Stop chatting with a 1980s terminal. Build the future with A-MDUI."
+                voiceText: "One document. Three native platforms. Zero rebuilds. Stop chatting with a 1980s terminal. Build the future with A-M-D-U-I."
             )
         ]
     )
@@ -658,12 +658,14 @@ func renderVisualUI(ctx: CGContext, sceneIdx: Int, activePtIdx: Int, rect: CGRec
             ### Consultation Request
             ??? doctor "Specialty" segmented
                 options:["General", "Dentist*"]
-            ??? time "Time Window"
-                options:["Morning", "Afternoon"]
+            ||| @doctor == "Dentist"
+            ??? procedure "Procedure"
+                options:["Cleaning*", "Exam"]
+            |||
             [Book Appointment →](action:submit){primary}
             :::
             """
-            drawWrappedText(ctx: ctx, text: mduiSnippet, rect: CGRect(x: leftHalf.origin.x + 16, y: leftHalf.origin.y + 60, width: leftHalf.width - 32, height: 260), font: NSFont.monospacedSystemFont(ofSize: 14, weight: .regular), color: NSColor(red: 0.5, green: 0.85, blue: 0.95, alpha: 1.0))
+            drawWrappedText(ctx: ctx, text: mduiSnippet, rect: CGRect(x: leftHalf.origin.x + 16, y: leftHalf.origin.y + 40, width: leftHalf.width - 32, height: 280), font: NSFont.monospacedSystemFont(ofSize: 13, weight: .regular), color: NSColor(red: 0.5, green: 0.85, blue: 0.95, alpha: 1.0))
             
             // Right half: rendered visual card
             let rightHalf = CGRect(x: innerRect.origin.x + 30 + (innerRect.width - 50) / 2, y: innerRect.origin.y + 110, width: (innerRect.width - 50) / 2, height: 360)
@@ -698,11 +700,11 @@ func renderVisualUI(ctx: CGContext, sceneIdx: Int, activePtIdx: Int, rect: CGRec
             drawRoundedRect(ctx: ctx, rect: s3, radius: 6, fillColor: CGColor(red: 0.08, green: 0.11, blue: 0.17, alpha: 1.0), strokeColor: nil)
             drawText(ctx: ctx, text: "Eye Care", point: CGPoint(x: s3.origin.x + 22, y: s3.origin.y + 8), font: NSFont.systemFont(ofSize: 13, weight: .medium), color: NSColor(white: 0.7, alpha: 1.0))
             
-            // Question 2: Dropdown / Options Picker
-            drawText(ctx: ctx, text: "PREFERRED TIME (??? time options)", point: CGPoint(x: miniCard.origin.x + 14, y: miniCard.origin.y + 168), font: NSFont.boldSystemFont(ofSize: 11), color: NSColor(red: 0.5, green: 0.7, blue: 0.9, alpha: 1.0))
+            // Question 2: Dynamic Conditional Branch (shown because Dentist is selected!)
+            drawText(ctx: ctx, text: "PROCEDURE (||| @doctor == 'Dentist')", point: CGPoint(x: miniCard.origin.x + 14, y: miniCard.origin.y + 168), font: NSFont.boldSystemFont(ofSize: 11), color: NSColor(red: 1.0, green: 0.75, blue: 0.25, alpha: 1.0))
             let dropBox = CGRect(x: miniCard.origin.x + 14, y: miniCard.origin.y + 124, width: miniCard.width - 28, height: 36)
-            drawRoundedRect(ctx: ctx, rect: dropBox, radius: 8, fillColor: CGColor(red: 0.04, green: 0.06, blue: 0.10, alpha: 1.0), strokeColor: CGColor(red: 0.20, green: 0.30, blue: 0.45, alpha: 0.9), lineWidth: 1.0)
-            drawText(ctx: ctx, text: "☀️ Morning (09:00 AM – 12:00 PM)", point: CGPoint(x: dropBox.origin.x + 12, y: dropBox.origin.y + 10), font: NSFont.systemFont(ofSize: 13, weight: .medium), color: NSColor.white)
+            drawRoundedRect(ctx: ctx, rect: dropBox, radius: 8, fillColor: CGColor(red: 0.04, green: 0.06, blue: 0.10, alpha: 1.0), strokeColor: CGColor(red: 0.85, green: 0.60, blue: 0.15, alpha: 0.8), lineWidth: 1.0)
+            drawText(ctx: ctx, text: "🦷 Dental Cleaning (Selected)", point: CGPoint(x: dropBox.origin.x + 12, y: dropBox.origin.y + 10), font: NSFont.systemFont(ofSize: 13, weight: .medium), color: NSColor.white)
             drawText(ctx: ctx, text: "▼", point: CGPoint(x: dropBox.origin.x + dropBox.width - 24, y: dropBox.origin.y + 10), font: NSFont.systemFont(ofSize: 12), color: NSColor(white: 0.6, alpha: 1.0))
             
             // Action Button
@@ -711,7 +713,7 @@ func renderVisualUI(ctx: CGContext, sceneIdx: Int, activePtIdx: Int, rect: CGRec
             drawText(ctx: ctx, text: "Book Appointment →", point: CGPoint(x: mBtn.origin.x + 85, y: mBtn.origin.y + 15), font: NSFont.boldSystemFont(ofSize: 15), color: NSColor.white)
             
             // Sub-caption
-            drawText(ctx: ctx, text: "✓ 100% Native SwiftUI / Jetpack Compose · Completely WebView-Free", point: CGPoint(x: miniCard.origin.x + 18, y: miniCard.origin.y + 24), font: NSFont.systemFont(ofSize: 11, weight: .medium), color: NSColor(red: 0.3, green: 0.85, blue: 0.55, alpha: 1.0))
+            drawText(ctx: ctx, text: "✓ Reactive conditional branch (||| @doctor == 'Dentist') rendered in native state.", point: CGPoint(x: miniCard.origin.x + 14, y: miniCard.origin.y + 24), font: NSFont.systemFont(ofSize: 10, weight: .medium), color: NSColor(red: 0.3, green: 0.85, blue: 0.55, alpha: 1.0))
             
         case 2:
             drawRoundedRect(ctx: ctx, rect: CGRect(x: innerRect.origin.x, y: innerRect.origin.y + 80, width: innerRect.width, height: 460), radius: 14, fillColor: CGColor(red: 0.05, green: 0.08, blue: 0.15, alpha: 1.0), strokeColor: CGColor(red: 0.4, green: 0.6, blue: 0.9, alpha: 0.8), lineWidth: 1.5)
