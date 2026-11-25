@@ -314,3 +314,41 @@ The core design token system that powers custom themes and visual styling across
   }
 }
 ```
+
+---
+
+## 11. Multi-Platform Appearances (Default Theme)
+
+Visual appearance comparison of standard A-MDUI components across all supported host platforms with their respective native default themes.
+
+::: row
+::: card
+### 🌐 Web / Antigravity IDE
+* **Host Runtime**: Chromium · `@a-mdui/web` Web Component
+* **Default Theme**: Modern Slate Dark (`#0f172a` canvas, `#1e293b` surface)
+* **Geometry**: `12px` card radius, `8px` button radius, `1px` subtle border strokes
+* **Controls**: Modern segmented chips, pill status badges, hover drop-shadows
+
+![Web Platform Default Theme](assets/platform-web.svg)
+:::
+
+::: card
+### 🍎 iOS (Apple HIG & SwiftUI)
+* **Host Runtime**: `A-MDUI-Swift` · Native SwiftUI Controls
+* **Default Theme**: Apple iOS Dark System (`#000000` / `#1c1c1e` inset grouped background)
+* **Geometry**: `18px` squircle corners, grouped inset row dividers, sliding segmented pill
+* **Controls**: Dynamic Island integration, Apple system blue actions (`#0a84ff`), SF Pro
+
+![iOS Platform Default Theme](assets/platform-ios.svg)
+:::
+
+::: card
+### 🤖 Android (Material Design 3)
+* **Host Runtime**: `a-mdui-android` · Jetpack Compose Material 3
+* **Default Theme**: Material You Dark (`#141218` background, `#211f26` surface container)
+* **Geometry**: `24px` rounded container corners, tonal elevation layers, full pill buttons
+* **Controls**: Camera punch-hole header, M3 tonal filter chips with checkmarks, Roboto
+
+![Android Platform Default Theme](assets/platform-android.svg)
+:::
+:::
