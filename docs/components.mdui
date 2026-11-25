@@ -4,23 +4,23 @@ Every element that A-MarkdownUI can render, complete with design tokens, live vi
 
 ::: row
 ::: card
-### 18
-**Component Families** {.muted}
+### 18 {.neutral}
+{muted}**Component Families**{}
 *All core elements*
 :::
 ::: card
-### 142
-**Documented Styles** {.muted}
+### 142 {.neutral}
+{muted}**Documented Styles**{}
 *Across 6 themes*
 :::
 ::: card
-### 84
-**Design Tokens** {.success}
+### 84 {.success}
+{success}**Design Tokens**{}
 *CSS Custom Properties*
 :::
 ::: card
-### 100%
-**Streaming Ready** {.info}
+### 100% {.info}
+{info}**Streaming Ready**{}
 *Auto-closing resilient*
 :::
 :::
