@@ -1,84 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 460" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 530" width="100%" height="100%">
   <defs>
     <filter id="shadow-ios" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#000000" flood-opacity="0.3"/>
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000000" flood-opacity="0.3"/>
     </filter>
   </defs>
 
-  <!-- iPhone Outer Shell -->
-  <rect width="380" height="460" rx="28" fill="#000000" stroke="#2c2c2e" stroke-width="2"/>
+  <!-- Platform Header Tag -->
+  <g transform="translate(16, 12)">
+    <rect width="180" height="24" rx="6" fill="#1c1c1e" stroke="#2c2c2e" stroke-width="1"/>
+    <circle cx="12" cy="12" r="4" fill="#0a84ff"/>
+    <text x="24" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#8e8e93">iOS · SwiftUI</text>
+  </g>
 
-  <!-- Screen Content Area (iOS Inset Grouped Background) -->
-  <rect x="8" y="8" width="364" height="444" rx="22" fill="#1c1c1e"/>
+  <!-- Card Container (::: card) -->
+  <g transform="translate(16, 44)">
+    <!-- Card Frame: Apple Inset Grouped surface, 18px continuous squircle, no harsh border -->
+    <rect width="348" height="470" rx="18" fill="#2c2c2e" filter="url(#shadow-ios)"/>
 
-  <!-- Dynamic Island -->
-  <rect x="140" y="14" width="100" height="24" rx="12" fill="#000000"/>
+    <!-- Heading: ### Flight SQ-21 -->
+    <text x="20" y="34" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Flight SQ-21</text>
 
-  <!-- iOS Status Bar (Time, Wifi, Battery) -->
-  <text x="36" y="30" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#ffffff">9:41</text>
-  <circle cx="330" cy="26" r="3" fill="#ffffff"/>
-  <rect x="338" y="22" width="16" height="8" rx="2" fill="none" stroke="#ffffff" stroke-width="1"/>
-  <rect x="340" y="24" width="10" height="4" fill="#ffffff"/>
-
-  <!-- iOS Navigation Bar Title -->
-  <text x="190" y="58" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600" fill="#8e8e93" text-anchor="middle">Apple HIG / SwiftUI (A-MDUI-Swift)</text>
-
-  <!-- iOS Content Area -->
-  <g transform="translate(18, 68)">
-    <!-- iOS Inset Grouped Card (::: card) -->
-    <rect width="344" height="368" rx="18" fill="#2c2c2e" filter="url(#shadow-ios)"/>
-
-    <!-- Header & Status Badge -->
-    <text x="18" y="32" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Flight SQ-21</text>
-
-    <!-- iOS Status Pill -->
-    <rect x="244" y="15" width="82" height="22" rx="11" fill="rgba(48, 209, 88, 0.2)"/>
-    <text x="285" y="30" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#30d158" text-anchor="middle">Confirmed</text>
-
-    <!-- Subtitle -->
-    <text x="18" y="56" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="500" fill="#8e8e93">Singapore Airlines · Non-stop to EWR</text>
-
-    <!-- Hairline Divider -->
-    <line x1="18" y1="74" x2="326" y2="74" stroke="#38383a" stroke-width="0.8"/>
-
-    <!-- Key-Value Details (iOS List Rows) -->
-    <g transform="translate(18, 88)">
-      <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#8e8e93">Route</text>
-      <text x="308" y="16" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="500" fill="#ffffff" text-anchor="end">SIN ➔ EWR (New York)</text>
-      <line x1="0" y1="28" x2="308" y2="28" stroke="#38383a" stroke-width="0.5"/>
-
-      <text x="0" y="48" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#8e8e93">Seat Selection</text>
-      <text x="308" y="48" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="500" fill="#ffffff" text-anchor="end">14A (Window)</text>
-      <line x1="0" y1="60" x2="308" y2="60" stroke="#38383a" stroke-width="0.5"/>
-
-      <text x="0" y="80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#8e8e93">Boarding Time</text>
-      <text x="308" y="80" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="500" fill="#ffffff" text-anchor="end">11:45 AM · Gate B4</text>
+    <!-- Status Badge: [Confirmed]{.badge .success} (SwiftUI Capsule) -->
+    <g transform="translate(20, 44)">
+      <rect width="82" height="22" rx="11" fill="rgba(48, 209, 88, 0.2)"/>
+      <text x="41" y="15" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#30d158" text-anchor="middle">Confirmed</text>
     </g>
 
-    <!-- Hairline Divider -->
-    <line x1="18" y1="182" x2="326" y2="182" stroke="#38383a" stroke-width="0.8"/>
+    <!-- Subtitle: Singapore Airlines · Non-stop to EWR -->
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="400" fill="#8e8e93">Singapore Airlines · Non-stop to EWR</text>
 
-    <!-- Section Label -->
-    <text x="18" y="206" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#8e8e93">FARE CLASS SELECTION</text>
+    <!-- Divider 1 (--- Hairline Separator) -->
+    <line x1="20" y1="104" x2="328" y2="104" stroke="#38383a" stroke-width="0.8"/>
 
-    <!-- Apple Sliding Segmented Control -->
-    <g transform="translate(18, 218)">
+    <!-- Bullet List (* Route..., * Seat..., * Boarding...) -->
+    <g transform="translate(20, 114)">
+      <!-- Item 1 -->
+      <circle cx="6" cy="14" r="2.5" fill="#0a84ff"/>
+      <text x="16" y="18" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#8e8e93">Route: <tspan fill="#ffffff" font-weight="500">SIN ➔ EWR (New York)</tspan></text>
+
+      <!-- Item 2 -->
+      <circle cx="6" cy="38" r="2.5" fill="#0a84ff"/>
+      <text x="16" y="42" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#8e8e93">Seat Selection: <tspan fill="#ffffff" font-weight="500">14A (Window)</tspan></text>
+
+      <!-- Item 3 -->
+      <circle cx="6" cy="62" r="2.5" fill="#0a84ff"/>
+      <text x="16" y="66" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#8e8e93">Boarding Time: <tspan fill="#ffffff" font-weight="500">11:45 AM · Gate B4</tspan></text>
+    </g>
+
+    <!-- Divider 2 (--- Hairline Separator) -->
+    <line x1="20" y1="198" x2="328" y2="198" stroke="#38383a" stroke-width="0.8"/>
+
+    <!-- Label: Fare Class Selection: -->
+    <text x="20" y="222" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#ffffff">Fare Class Selection:</text>
+
+    <!-- Segmented Control (Apple Sliding Inset Pill) -->
+    <g transform="translate(20, 234)">
       <rect width="308" height="32" rx="9" fill="#3a3a3c"/>
-      <!-- Active Sliding Pill -->
+      <!-- Active Sliding Segment -->
       <rect x="2" y="2" width="100" height="28" rx="7" fill="#636366" filter="url(#shadow-ios)"/>
       <text x="52" y="20" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Economy</text>
       <text x="154" y="20" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" fill="#aeaeb2" text-anchor="middle">Premium</text>
       <text x="256" y="20" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" fill="#aeaeb2" text-anchor="middle">Business</text>
     </g>
 
-    <!-- Callout Banner (iOS Style) -->
-    <g transform="translate(18, 264)">
-      <rect width="308" height="36" rx="10" fill="rgba(10, 132, 255, 0.12)"/>
-      <text x="14" y="22" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="500" fill="#64d2ff">ℹ️ Fast-track security access included</text>
+    <!-- Callout Banner: ::: callout info (Apple Tinted Grouped Alert) -->
+    <g transform="translate(20, 284)">
+      <rect width="308" height="42" rx="10" fill="rgba(10, 132, 255, 0.12)"/>
+      <text x="14" y="26" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12" font-weight="500" fill="#64d2ff">ℹ️  Fast-track security access included</text>
     </g>
 
-    <!-- Apple Action Button (44pt touch target, 14px radius, System Blue) -->
-    <g transform="translate(18, 312)">
+    <!-- Action Button: [Confirm Check-in](action:checkin){primary} (Apple 44pt Touch Target, 14px Radius) -->
+    <g transform="translate(20, 404)">
       <rect width="308" height="44" rx="14" fill="#0a84ff"/>
       <text x="154" y="27" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Confirm Check-in</text>
     </g>

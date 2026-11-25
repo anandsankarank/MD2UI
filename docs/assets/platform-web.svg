@@ -1,85 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 460" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 530" width="100%" height="100%">
   <defs>
     <filter id="shadow-web" x="-5%" y="-5%" width="110%" height="115%">
       <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000000" flood-opacity="0.35"/>
     </filter>
   </defs>
 
-  <!-- Desktop Browser / IDE Frame -->
-  <rect width="380" height="460" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+  <!-- Platform Header Tag -->
+  <g transform="translate(16, 12)">
+    <rect width="180" height="24" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <circle cx="12" cy="12" r="4" fill="#38bdf8"/>
+    <text x="24" y="16" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#94a3b8">Web · @a-mdui/web</text>
+  </g>
 
-  <!-- Window Header / Titlebar -->
-  <rect width="380" height="40" rx="12" fill="#1e293b"/>
-  <rect y="28" width="380" height="12" fill="#1e293b"/>
-  <line x1="0" y1="40" x2="380" y2="40" stroke="#334155" stroke-width="1"/>
+  <!-- Card Container (::: card) -->
+  <g transform="translate(16, 44)">
+    <!-- Card Frame: Slate Dark surface, 1px stroke, 12px radius -->
+    <rect width="348" height="470" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#shadow-web)"/>
 
-  <!-- macOS Traffic Lights -->
-  <circle cx="20" cy="20" r="5" fill="#ef4444"/>
-  <circle cx="36" cy="20" r="5" fill="#f59e0b"/>
-  <circle cx="52" cy="20" r="5" fill="#10b981"/>
-  <text x="190" y="24" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#94a3b8" text-anchor="middle">Web / Antigravity IDE (@a-mdui/web)</text>
+    <!-- Heading: ### Flight SQ-21 -->
+    <text x="20" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Flight SQ-21</text>
 
-  <!-- Web Content Area -->
-  <g transform="translate(18, 54)">
-    <!-- Container Card (::: card) -->
-    <rect width="344" height="388" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1" filter="url(#shadow-web)"/>
-
-    <!-- Header & Badge Row -->
-    <text x="18" y="32" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">Flight SQ-21</text>
-    
-    <!-- Status Badge (Pill) -->
-    <rect x="242" y="15" width="84" height="22" rx="11" fill="rgba(16, 185, 129, 0.15)" stroke="rgba(16, 185, 129, 0.4)" stroke-width="1"/>
-    <text x="284" y="30" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle">Confirmed</text>
-
-    <!-- Subtitle -->
-    <text x="18" y="56" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="500" fill="#94a3b8">Singapore Airlines · Non-stop to EWR</text>
-
-    <!-- Divider Line -->
-    <line x1="18" y1="74" x2="326" y2="74" stroke="#334155" stroke-width="1"/>
-
-    <!-- Key-Value Details (Rows) -->
-    <g transform="translate(18, 88)">
-      <text x="0" y="16" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">Route:</text>
-      <text x="308" y="16" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#f8fafc" text-anchor="end">SIN ➔ EWR (New York)</text>
-
-      <text x="0" y="42" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">Seat Selection:</text>
-      <text x="308" y="42" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#f8fafc" text-anchor="end">14A (Window)</text>
-
-      <text x="0" y="68" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" fill="#94a3b8">Boarding Time:</text>
-      <text x="308" y="68" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#f8fafc" text-anchor="end">11:45 AM · Gate B4</text>
+    <!-- Status Badge: [Confirmed]{.badge .success} -->
+    <g transform="translate(20, 44)">
+      <rect width="84" height="22" rx="11" fill="rgba(16, 185, 129, 0.15)" stroke="rgba(16, 185, 129, 0.35)" stroke-width="1"/>
+      <text x="42" y="15" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle">Confirmed</text>
     </g>
 
-    <!-- Divider Line -->
-    <line x1="18" y1="182" x2="326" y2="182" stroke="#334155" stroke-width="1"/>
+    <!-- Subtitle: Singapore Airlines · Non-stop to EWR -->
+    <text x="20" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="400" fill="#94a3b8">Singapore Airlines · Non-stop to EWR</text>
 
-    <!-- Section Label -->
-    <text x="18" y="206" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#f8fafc">Fare Class Selection:</text>
+    <!-- Divider 1 (---) -->
+    <line x1="20" y1="104" x2="328" y2="104" stroke="#334155" stroke-width="1"/>
 
-    <!-- Segmented Chips Row -->
-    <g transform="translate(18, 220)">
+    <!-- Bullet List (* Route..., * Seat..., * Boarding...) -->
+    <g transform="translate(20, 114)">
+      <!-- Item 1 -->
+      <circle cx="6" cy="14" r="2.5" fill="#38bdf8"/>
+      <text x="16" y="18" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94a3b8">Route: <tspan fill="#f8fafc" font-weight="500">SIN ➔ EWR (New York)</tspan></text>
+
+      <!-- Item 2 -->
+      <circle cx="6" cy="38" r="2.5" fill="#38bdf8"/>
+      <text x="16" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94a3b8">Seat Selection: <tspan fill="#f8fafc" font-weight="500">14A (Window)</tspan></text>
+
+      <!-- Item 3 -->
+      <circle cx="6" cy="62" r="2.5" fill="#38bdf8"/>
+      <text x="16" y="66" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94a3b8">Boarding Time: <tspan fill="#f8fafc" font-weight="500">11:45 AM · Gate B4</tspan></text>
+    </g>
+
+    <!-- Divider 2 (---) -->
+    <line x1="20" y1="198" x2="328" y2="198" stroke="#334155" stroke-width="1"/>
+
+    <!-- Label: Fare Class Selection: -->
+    <text x="20" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#f8fafc">Fare Class Selection:</text>
+
+    <!-- Segmented Chips: [Economy]{.selected} [Premium] [Business] -->
+    <g transform="translate(20, 234)">
       <!-- Selected Chip -->
-      <rect width="92" height="30" rx="15" fill="#2563eb"/>
-      <text x="46" y="19" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Economy</text>
+      <rect width="90" height="30" rx="15" fill="#2563eb"/>
+      <text x="45" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">Economy</text>
 
       <!-- Inactive Chip 1 -->
-      <rect x="100" width="102" height="30" rx="15" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-      <text x="151" y="19" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle">Premium</text>
+      <rect x="98" width="98" height="30" rx="15" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="147" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle">Premium</text>
 
       <!-- Inactive Chip 2 -->
-      <rect x="210" width="98" height="30" rx="15" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-      <text x="259" y="19" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle">Business</text>
+      <rect x="204" width="98" height="30" rx="15" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="253" y="19" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#94a3b8" text-anchor="middle">Business</text>
     </g>
 
-    <!-- Callout Tip Banner -->
-    <g transform="translate(18, 270)">
-      <rect width="308" height="38" rx="6" fill="rgba(56, 189, 248, 0.08)" stroke="#38bdf8" stroke-width="1"/>
-      <text x="12" y="23" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="11" font-weight="500" fill="#38bdf8">ℹ️ Fast-track security access included</text>
+    <!-- Callout Banner: ::: callout info -->
+    <g transform="translate(20, 284)">
+      <!-- Callout surface: left blue border stroke -->
+      <rect width="308" height="42" rx="6" fill="rgba(56, 189, 248, 0.08)"/>
+      <rect width="4" height="42" rx="2" fill="#38bdf8"/>
+      <text x="14" y="25" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="500" fill="#38bdf8">ℹ️  Fast-track security access included</text>
     </g>
 
-    <!-- Action Button (Web Standard) -->
-    <g transform="translate(18, 326)">
-      <rect width="308" height="42" rx="8" fill="#2563eb" filter="url(#shadow-web)"/>
-      <text x="154" y="26" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Confirm Check-in</text>
+    <!-- Action Button: [Confirm Check-in](action:checkin){primary} -->
+    <g transform="translate(20, 404)">
+      <rect width="308" height="42" rx="8" fill="#2563eb"/>
+      <text x="154" y="26" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Confirm Check-in</text>
     </g>
   </g>
 </svg>
