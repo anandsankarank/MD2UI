@@ -11,6 +11,7 @@
     "dev:web": "vite apps/web --config apps/web/vite.config.ts",
     "build:web": "vite build apps/web --config apps/web/vite.config.ts",
     "build:core": "npm --prefix packages/web run build",
+    "docs": "open docs/index.html",
     "build:ios": "xcodebuild -project apps/ios/DemoMarkdownUI.xcodeproj -scheme DemoMarkdownUI -destination 'generic/platform=iOS Simulator' build",
     "build:android": "export JAVA_HOME=${JAVA_HOME:-/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home} && cd apps/android && ./gradlew assembleDebug",
     "build:all": "npm run build:core && npm run build:web && npm run build:ios && npm run build:android"

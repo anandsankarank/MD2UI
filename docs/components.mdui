@@ -1,0 +1,316 @@
+# A-MDUI Component Gallery & Design System
+
+Every element that A-MarkdownUI can render, complete with design tokens, live visual styling, and copyable `.mdui` syntax templates.
+
+::: row
+::: card
+### 18
+**Component Families** {.muted}
+*All core elements*
+:::
+::: card
+### 142
+**Documented Styles** {.muted}
+*Across 6 themes*
+:::
+::: card
+### 84
+**Design Tokens** {.success}
+*CSS Custom Properties*
+:::
+::: card
+### 100%
+**Streaming Ready** {.info}
+*Auto-closing resilient*
+:::
+:::
+
+::: callout info
+**Design System Architecture**: This catalog acts as the authoritative visual specification for `@a-mdui/core`, `@a-mdui/web`, `@a-mdui/mcp`, and the Antigravity IDE plugin.
+:::
+
+---
+
+## 1. Typography & Text
+
+Headings, body typography, inline tokens, code spans, and blockquotes with full typographic hierarchy.
+
+::: row
+::: card
+### Headings Hierarchy
+# Heading 1 (2.25rem)
+## Heading 2 (1.875rem)
+### Heading 3 (1.5rem)
+#### Heading 4 (1.25rem)
+* **Tokens**: `--mdui-font-family`, `--mdui-font-size-h1`..`h6`
+* **Status**: [Current]{.badge .success}
+:::
+
+::: card
+### Body Text & Inlines
+Clean, legible body copy with **strong emphasis**, *italic style*, `inline-code`, and ~~strikethrough~~.
+
+> Blockquotes render with a semantic accent border and subtle background tint.
+
+* **Tokens**: `--mdui-line-height` (1.6), `--mdui-color-text`
+* **Status**: [Current]{.badge .success}
+:::
+:::
+
+---
+
+## 2. Buttons & Actions
+
+Interactive action triggers, button styles, sizing, and states.
+
+::: row
+::: card
+### Button Styles & Fits
+* Primary Action: [Confirm Booking]{.badge .primary}
+* Secondary Button: [Cancel Order]{.badge .muted}
+* Success Confirmation: [Payment Verified]{.badge .success}
+* Destructive Action: [Delete Record]{.badge .danger}
+
+```markdown
+!!! action: "checkout" label: "Proceed to Payment" variant: "primary" !!!
+```
+* **Tokens**: `--mdui-radius-button` (8px), `--mdui-color-primary`
+* **Status**: 13 entries [Current]{.badge .success} [Interactive]{.badge .info}
+:::
+
+::: card
+### Inline Action Triggers
+Native action links and deep triggers for external protocols:
+* 📞 Phone Action: [Call Support: +1 (800) 555-0199](tel:+18005550199)
+* 🗺️ Maps / Direction: [Get Navigation Directions](https://maps.google.com)
+* 📅 Calendar Event: [Add to Google Calendar](https://calendar.google.com)
+* **Status**: 8 entries [Current]{.badge .success}
+:::
+:::
+
+---
+
+## 3. Containers & Surfaces (`:::`)
+
+Modular containers that encapsulate related information into elevated cards and hero banners.
+
+::: row
+::: card
+### Standard Card (`::: card`)
+Encapsulated container with rounded geometry, elevation shadow, and theme-aware borders.
+
+* **Tokens**: `--mdui-color-card-bg`, `--mdui-shadow-card`
+* **Padding**: `--mdui-card-padding` (16px)
+* **Status**: [Streaming-Ready]{.badge .success}
+:::
+
+::: card
+### Hero Banner (`::: hero`)
+Bold banner with amplified display typography for milestones or product introductions.
+
+* **Tokens**: `--mdui-color-surface-subtle`, `--mdui-color-heading`
+* **Status**: [Current]{.badge .success}
+:::
+:::
+
+---
+
+## 4. Semantic Callout Banners
+
+Full-width notification banners with distinct semantic hues and icon accents.
+
+::: callout info
+**Information Callout**: Connected to the local MCP streaming daemon on port 4388.
+:::
+
+::: callout tip
+**Pro-Tip Callout**: Standard Markdown is 100% valid `.mdui`. Use natural document flow for articles and guides.
+:::
+
+::: callout warning
+**Warning Notice**: Verify input fields before triggering transactional workflows.
+:::
+
+::: callout danger
+**Destructive Alert**: Cancelling this deployment will revoke active session tokens.
+:::
+
+---
+
+## 5. Layouts & Multi-Column Grids
+
+Responsive flex and grid wrappers that automatically adjust across desktop, tablet, and IDE sidebars.
+
+::: row
+::: card
+#### Column 1: Flexible
+Cards automatically flex and share equal width inside a `::: row`.
+:::
+::: card
+#### Column 2: Responsive
+On mobile or narrow chat viewports, columns stack gracefully into a single-column flow.
+:::
+::: card
+#### Column 3: Auto-Fit
+Spacing and gutters are strictly governed by design tokens (`--mdui-card-gap: 16px`).
+:::
+:::
+
+---
+
+## 6. Form Inputs & Interactive Wizards
+
+Autonomous input fields with dynamic reactivity, validation states, and `@state` binding.
+
+::: row
+::: card
+### Text Inputs & Dates
+```markdown
+??? passenger_name: text "Full Name" required ???
+??? travel_date: date "Departure Date" ???
+```
+* **Tokens**: `--mdui-input-bg`, `--mdui-input-border`, `--mdui-radius-input`
+* **Status**: 14 entries [Current]{.badge .success} [Reactive]{.badge .info}
+:::
+
+::: card
+### Segmented Selection & Radios
+Segmented chips for single-choice and multi-choice selections:
+* [Economy]{.badge .primary} [Premium Economy]{.badge .muted} [Business Class]{.badge .muted}
+* **Status**: [Current]{.badge .success}
+:::
+:::
+
+---
+
+## 7. Accordions & Tabbed Drawers
+
+Collapsible sections and horizontal tab switchers that preserve scroll position.
+
+::: row
+::: card
+### Collapsible Accordions (`^^^`)
+```markdown
+^^^ Flight Amenities & Baggage
+* Carry-on: 1 bag included (up to 7kg)
+* Checked bag: 2x 23kg included
+* In-flight Wi-Fi: High-speed satellite
+^^^
+```
+* **Tokens**: `--mdui-accordion-header-padding` (14px 18px)
+* **Status**: [Streaming-Ready]{.badge .success}
+:::
+
+::: card
+### Tabbed Switchers (`>>>`)
+```markdown
+>>> Overview
+Summary information...
+>>> Technical Specs
+Full API documentation...
+```
+* **Tokens**: `--mdui-color-primary`, `--mdui-radius-button`
+* **Status**: [Current]{.badge .success}
+:::
+:::
+
+---
+
+## 8. Data Tables & Status Badges
+
+Dense tabular data presentation with sticky headers, numeric tabular alignments, and status pills.
+
+| Airline | Flight | Route | Departure | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Singapore Airlines** | SQ-21 | SIN ➔ EWR | 12:35 PM | [In Flight]{.badge .success} |
+| **British Airways** | BA-104 | LHR ➔ JFK | 03:15 PM | [Boarding]{.badge .warning} |
+| **Air France** | AF-006 | CDG ➔ JFK | 05:40 PM | [Delayed]{.badge .danger} |
+| **Lufthansa** | LH-430 | FRA ➔ ORD | 07:20 PM | [Scheduled]{.badge .muted} |
+
+---
+
+## 9. Design Tokens & Color Palette
+
+The core design token system that powers custom themes and visual styling across all widgets.
+
+::: row
+::: card
+#### Primary Brand
+`--mdui-color-primary`
+* **Default Hex**: `#3b82f6` [Brand Accent]{.badge .primary}
+* Primary buttons, active tabs, link highlights, and focus rings.
+:::
+
+::: card
+#### Surface Layer
+`--mdui-color-surface`
+* **Default Hex**: `#1e293b` [Card Surface]{.badge .muted}
+* Container cards, popovers, modal sheets, and dropdown menus.
+:::
+
+::: card
+#### Canvas Background
+`--mdui-color-background`
+* **Default Hex**: `#0f172a` [Dark Backdrop]{.badge .muted}
+* Viewport root background in dark mode.
+:::
+:::
+
+::: row
+::: card
+#### Success State
+`--mdui-color-success`
+* **Default Hex**: `#10b981` [Positive State]{.badge .success}
+* Positive metrics, completed steps, valid form inputs.
+:::
+
+::: card
+#### Warning State
+`--mdui-color-warning`
+* **Default Hex**: `#f59e0b` [Attention State]{.badge .warning}
+* Warning callouts, pending transactions, cautionary indicators.
+:::
+
+::: card
+#### Destructive State
+`--mdui-color-destructive`
+* **Default Hex**: `#ef4444` [Destructive State]{.badge .danger}
+* Error alerts, deletion buttons, expired statuses.
+:::
+:::
+
+---
+
+## 10. Design Token JSON Specification
+
+```json
+{
+  "$schema": "https://a-mdui.org/schemas/tokens.json",
+  "version": "1.0.0",
+  "tokens": {
+    "colors": {
+      "primary": "#3b82f6",
+      "primaryHover": "#2563eb",
+      "surface": "#1e293b",
+      "background": "#0f172a",
+      "border": "#334155",
+      "text": "#f8fafc",
+      "textMuted": "#94a3b8",
+      "success": "#10b981",
+      "warning": "#f59e0b",
+      "destructive": "#ef4444"
+    },
+    "geometry": {
+      "radiusCard": "12px",
+      "radiusButton": "8px",
+      "radiusInput": "8px",
+      "radiusBadge": "9999px"
+    },
+    "typography": {
+      "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+      "fontSizeBase": "16px",
+      "lineHeight": "1.6"
+    }
+  }
+}
+```
