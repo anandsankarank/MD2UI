@@ -524,6 +524,20 @@
       });
     }
 
+
+    function notifyHeight() {
+      const h = Math.ceil(document.documentElement.scrollHeight || document.body.scrollHeight || 700);
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: "resize", height: h }, "*");
+        window.parent.postMessage({ type: "antigravity:resize", height: h }, "*");
+      }
+    }
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(notifyHeight).observe(document.body);
+    }
+    window.addEventListener("load", notifyHeight);
+    setInterval(notifyHeight, 400);
+
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", initGallery);
     } else {
