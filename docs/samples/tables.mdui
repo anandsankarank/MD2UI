@@ -1,0 +1,8 @@
+# 📊 Data Tables & Badges
+
+| Airline | Flight | Route | Departure | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Singapore Airlines** | SQ-21 | SIN ➔ EWR | 12:35 PM | [Confirmed](action:none){primary} |
+| **British Airways** | BA-104 | LHR ➔ JFK | 03:15 PM | [Boarding](action:none){warning} |
+| **Air France** | AF-006 | CDG ➔ JFK | 05:40 PM | [Delayed](action:none){destructive} |
+| **Lufthansa** | LH-430 | FRA ➔ ORD | 07:20 PM | [Scheduled](action:none){ghost} |

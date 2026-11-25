@@ -1,0 +1,17 @@
+# 📣 Semantic Callouts
+
+::: callout info
+**Information (`info`)**: Real-time streaming connects via Server-Sent Events on port 4388.
+:::
+
+::: callout tip
+**Best-Practice (`tip`)**: Standard Markdown is 100% valid `.mdui`. Use natural document flow for articles.
+:::
+
+::: callout warning
+**Warning (`warning`)**: Always verify input fields before triggering transactional backend workflows.
+:::
+
+::: callout danger
+**Destructive (`danger`)**: Revoking credentials will terminate all active subagent sessions immediately.
+:::

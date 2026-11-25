@@ -1,0 +1,10 @@
+# 🔤 Typography & Text Hierarchy
+
+# Heading 1 (2.25rem)
+## Heading 2 (1.875rem)
+### Heading 3 (1.5rem)
+#### Heading 4 (1.25rem)
+
+Standard body copy with **strong bold weight**, *italic style*, `inline code token`, and ~~strikethrough~~.
+
+> Blockquotes render with a 3px semantic primary brand accent bar and soft surface tint.

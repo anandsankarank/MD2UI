@@ -1,0 +1,13 @@
+# 🎛️ Accordions & Tabbed Drawers
+
+::: card
+### Frequently Asked Questions
+
+^^^ What is A-MarkdownUI?
+A-MDUI is an open-standard superset of GitHub Flavored Markdown designed for autonomous agent-generated user interfaces.
+^^^
+
+^^^ How does live streaming work?
+A-MDUI parsers are streaming-resilient and auto-close open syntax fences at every token boundary.
+^^^
+:::

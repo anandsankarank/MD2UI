@@ -1,0 +1,18 @@
+# 🔘 Buttons & Action Triggers
+
+::: card
+### Interactive Button Styles
+
+[Primary Action](action:submit){primary}
+[Secondary Action](action:cancel){secondary}
+[Destructive Action](action:delete){destructive}
+[Ghost Action](action:details){ghost}
+
+---
+
+### Action Row Layouts
+
+[Back](action:back){ghost} ... [Continue](action:next){primary}
+
+[Decline](action:decline) = [Accept](action:accept){primary}
+:::

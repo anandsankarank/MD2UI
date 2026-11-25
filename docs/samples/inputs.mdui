@@ -1,0 +1,14 @@
+# 📝 Form Inputs & Select Controls
+
+::: card
+### Text & Date Input Fields
+
+??? passenger_name: text "Full Passenger Name" required ???
+??? travel_date: date "Departure Date" ???
+
+---
+
+### Selection & Segmented Chips
+
+[Economy](action:set:fare=economy){primary} [Premium](action:set:fare=premium){secondary} [Business](action:set:fare=business){secondary}
+:::

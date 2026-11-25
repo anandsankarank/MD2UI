@@ -1,0 +1,13 @@
+# 📦 Group Styles & Containers
+
+::: card
+### Standard Card Container (`::: card`)
+Encapsulated container with rounded geometry, elevation shadow, and theme-aware perimeter stroke.
+* **Padding**: 16px
+* **Radius**: 12px
+:::
+
+::: hero
+# A-MDUI Hero Banner (`::: hero`)
+### High-performance generative UI components powered by Web Standards
+:::

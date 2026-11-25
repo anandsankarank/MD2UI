@@ -1,378 +1,599 @@
-# A-MDUI Component Gallery & Design System
+# A-MDUI Complete Component Catalog & Style Override Guide
 
-Every element that A-MarkdownUI can render, complete with design tokens, live visual styling, and copyable `.mdui` syntax templates.
+---
+
+## 🔘 Buttons & Actions
+
+Interactive action triggers, button styles, multi-button row layouts, and inline action deep links.
+
+### Available Styles & Variants
+* **Primary Action**: `[Submit](action:submit){primary}` — Brand emphasis for primary workflows and checkout submission.
+* **Secondary Action**: `[Cancel](action:cancel){secondary}` — Subtle neutral background for dismiss or secondary actions.
+* **Destructive Action**: `[Delete](action:delete){destructive}` — High-visibility warning red for deletion and irreversibility.
+* **Ghost Action**: `[Details](action:details){ghost}` — Transparent surface with hover stroke for tertiary actions.
+* **Action Row: Spacer**: `[Back]{ghost} ... [Next]{primary}` — Spreads actions to opposite ends of the card using `...`.
+* **Action Row: Equal**: `[No] = [Yes]{primary}` — Splits the row into equal-width 50/50 columns using `=`.
+
+### Canonical `.mdui` Source Syntax
+```markdown
+# Buttons & Action Triggers
+
+::: card
+### Interactive Button Styles
+
+[Primary Action](action:submit){primary}
+[Secondary Action](action:cancel){secondary}
+[Destructive Action](action:delete){destructive}
+[Ghost Action](action:details){ghost}
+
+---
+
+### Action Row Layouts
+
+[Back](action:back){ghost} ... [Continue](action:next){primary}
+
+[Decline](action:decline) = [Accept](action:accept){primary}
+:::
+```
+
+### Design Tokens
+* `--mdui-color-primary` (`#3b82f6 (dark) / #2563eb (light)`): Primary brand action background
+* `--mdui-color-primary-hover` (`#2563eb (dark) / #1d4ed8 (light)`): Hover and focus state background
+* `--mdui-radius-button` (`8px`): Corner curvature for action buttons
+* `--mdui-action-padding` (`10px 20px`): Padding inside button triggers
+* `--mdui-action-font-size` (`0.95rem`): Button label typography size
+* `--mdui-action-font-weight` (`600`): Button label font weight
+
+### How to Override Styles
 
 ::: row
 ::: card
-### 18 {.neutral}
-{muted}**Component Families**{}
-*All core elements*
-:::
-::: card
-### 142 {.neutral}
-{muted}**Documented Styles**{}
-*Across 6 themes*
-:::
-::: card
-### 84 {.success}
-{success}**Design Tokens**{}
-*CSS Custom Properties*
-:::
-::: card
-### 100% {.info}
-{info}**Streaming Ready**{}
-*Auto-closing resilient*
-:::
+#### 🌐 Web (`@a-mdui/web`)
+```css
+:root {
+  --mdui-color-primary: #6366f1;
+  --mdui-radius-button: 12px;
+}
+.mdui-action-btn.mdui-action-primary {
+  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+}
+```
 :::
 
-::: callout info
-**Design System Architecture**: This catalog acts as the authoritative visual specification for `@a-mdui/core`, `@a-mdui/web`, `@a-mdui/mcp`, and the Antigravity IDE plugin.
+::: card
+#### 🍎 iOS (`A-MDUI-Swift`)
+```swift
+MarkdownView(content: mdui)
+    .markdownButtonStyle(
+        MarkdownButtonStyleConfiguration(
+            primaryBackground: Color(hex: "#0a84ff"),
+            cornerRadius: 14,
+            padding: EdgeInsets(top: 12, leading: 20, bottom: 12, trailing: 20)
+        )
+    )
+```
+:::
+
+::: card
+#### 🤖 Android (`a-mdui-android`)
+```kotlin
+val customTheme = MarkdownTheme(
+    primaryColor = Color(0xFF6750A4),
+    buttonCornerRadius = 12.dp
+)
+CompositionLocalProvider(LocalMarkdownTheme provides customTheme) {
+    MarkdownView(content = mdui)
+}
+```
+:::
 :::
 
 ---
 
-## 1. Typography & Text
+## 📦 Group Styles & Containers
 
-Headings, body typography, inline tokens, code spans, and blockquotes with full typographic hierarchy.
+Modular containers that encapsulate related information into elevated cards, hero banners, and dialog panels.
+
+### Available Styles & Variants
+* **Standard Card**: `::: card` ... `:::` — Theme-aware elevated panel with padding, border, and depth shadow.
+* **Hero Banner**: `::: hero` ... `:::` — Prominent full-width hero container for announcements and milestones.
+* **Nested Grid Cards**: `::: row` containing `::: card` — Auto-flexing multi-column card grid with responsive stacking.
+
+### Canonical `.mdui` Source Syntax
+```markdown
+# 📦 Group Styles & Containers
+
+::: card
+### Standard Card Container (`::: card`)
+Encapsulated container with rounded geometry, elevation shadow, and theme-aware perimeter stroke.
+* **Padding**: 16px
+* **Radius**: 12px
+:::
+
+::: hero
+# A-MDUI Hero Banner (`::: hero`)
+### High-performance generative UI components powered by Web Standards
+:::
+```
+
+### Design Tokens
+* `--mdui-color-card-bg` (`#1e293b (dark) / #ffffff (light)`): Card container surface fill
+* `--mdui-color-card-border` (`#334155 (dark) / #e2e8f0 (light)`): Card boundary stroke border
+* `--mdui-radius-card` (`12px`): Container card corner curvature
+* `--mdui-card-padding` (`16px`): Inner content padding
+* `--mdui-card-gap` (`16px`): Spacing between adjacent cards inside rows
+* `--mdui-shadow-card` (`0 1px 3px 0 rgba(0,0,0,0.2)`): Depth elevation shadow
+
+### How to Override Styles
 
 ::: row
 ::: card
-### Headings Hierarchy
+#### 🌐 Web (`@a-mdui/web`)
+```css
+:root {
+  --mdui-color-card-bg: #18181b;
+  --mdui-color-card-border: #27272a;
+  --mdui-radius-card: 16px;
+}
+```
+:::
+
+::: card
+#### 🍎 iOS (`A-MDUI-Swift`)
+```swift
+MarkdownView(content: mdui)
+    .markdownGroupTheme(
+        style: .card,
+        configuration: MarkdownGroupThemeConfiguration(
+            backgroundColor: Color(hex: "#1c1c1e"),
+            cornerRadius: 18,
+            borderWidth: 0
+        )
+    )
+```
+:::
+
+::: card
+#### 🤖 Android (`a-mdui-android`)
+```kotlin
+val customTheme = MarkdownTheme(
+    cardBackgroundColor = Color(0xFF1E1E1E),
+    cardCornerRadius = 24.dp
+)
+CompositionLocalProvider(LocalMarkdownTheme provides customTheme) {
+    MarkdownView(content = mdui)
+}
+```
+:::
+:::
+
+---
+
+## 📣 Semantic Callouts
+
+Full-width contextual notification banners with distinct semantic hues, left accent borders, and status icons.
+
+### Available Styles & Variants
+* **Info Callout**: `::: callout info` ... `:::` — Blue informational alert for technical notices and live status.
+* **Tip Callout**: `::: callout tip` ... `:::` — Emerald tip banner for best practices and recommendations.
+* **Warning Callout**: `::: callout warning` ... `:::` — Amber cautionary banner for validation reminders.
+* **Danger Callout**: `::: callout danger` ... `:::` — Crimson alert for irreversible or destructive actions.
+
+### Canonical `.mdui` Source Syntax
+```markdown
+# 📣 Semantic Callouts
+
+::: callout info
+**Information (`info`)**: Real-time streaming connects via Server-Sent Events on port 4388.
+:::
+
+::: callout tip
+**Best-Practice (`tip`)**: Standard Markdown is 100% valid `.mdui`. Use natural document flow for articles.
+:::
+
+::: callout warning
+**Warning (`warning`)**: Always verify input fields before triggering transactional backend workflows.
+:::
+
+::: callout danger
+**Destructive (`danger`)**: Revoking credentials will terminate all active subagent sessions immediately.
+:::
+```
+
+### Design Tokens
+* `--mdui-color-info-bg` (`rgba(56, 189, 248, 0.1)`): Info alert background tint
+* `--mdui-color-info-border` (`#38bdf8`): Info alert left accent border
+* `--mdui-color-warning-bg` (`rgba(245, 158, 11, 0.1)`): Warning alert background tint
+* `--mdui-color-warning-border` (`#f59e0b`): Warning alert left accent border
+* `--mdui-color-success-bg` (`rgba(16, 185, 129, 0.1)`): Success/tip alert background tint
+* `--mdui-color-danger-bg` (`rgba(239, 68, 68, 0.1)`): Danger alert background tint
+
+### How to Override Styles
+
+::: row
+::: card
+#### 🌐 Web (`@a-mdui/web`)
+```css
+:root {
+  --mdui-color-info-border: #60a5fa;
+  --mdui-color-info-bg: rgba(96, 165, 250, 0.15);
+}
+```
+:::
+
+::: card
+#### 🍎 iOS (`A-MDUI-Swift`)
+```swift
+MarkdownView(content: mdui)
+    .markdownCalloutTheme(
+        type: .info,
+        accentColor: Color.blue,
+        backgroundColor: Color.blue.opacity(0.12)
+    )
+```
+:::
+
+::: card
+#### 🤖 Android (`a-mdui-android`)
+```kotlin
+val customTheme = MarkdownTheme(
+    infoColor = Color(0xFF38BDF8)
+)
+CompositionLocalProvider(LocalMarkdownTheme provides customTheme) {
+    MarkdownView(content = mdui)
+}
+```
+:::
+:::
+
+---
+
+## 📝 Form Inputs & Selection
+
+Autonomous reactive input controls, type inference, date pickers, segmented chips, and validation rules.
+
+### Available Styles & Variants
+* **Text Input**: `??? name: text "Label" required ???` — Single-line validated text input field.
+* **Date Picker**: `??? date: date "Departure Date" ???` — Interactive calendar date selection picker.
+* **Number Field**: `??? count: number "Quantity" min=1 max=8 ???` — Constrained numeric counter input.
+* **Segmented Chips**: `[Option A](action:set:opt=A){primary} [Option B]...` — Touch-friendly segmented choice pills.
+
+### Canonical `.mdui` Source Syntax
+```markdown
+# 📝 Form Inputs & Select Controls
+
+::: card
+### Text & Date Input Fields
+
+??? passenger_name: text "Full Passenger Name" required ???
+??? travel_date: date "Departure Date" ???
+
+---
+
+### Selection & Segmented Chips
+
+[Economy](action:set:fare=economy){primary} [Premium](action:set:fare=premium){secondary} [Business](action:set:fare=business){secondary}
+:::
+```
+
+### Design Tokens
+* `--mdui-input-bg` (`#0f172a (dark) / #f1f5f9 (light)`): Form input surface background
+* `--mdui-input-border` (`#334155 (dark) / #e2e8f0 (light)`): Form input stroke border
+* `--mdui-input-focus-border` (`var(--mdui-color-primary)`): Active focus border color
+* `--mdui-radius-input` (`8px`): Corner curvature of text fields and selects
+
+### How to Override Styles
+
+::: row
+::: card
+#### 🌐 Web (`@a-mdui/web`)
+```css
+:root {
+  --mdui-input-bg: #18181b;
+  --mdui-input-border: #3f3f46;
+  --mdui-radius-input: 10px;
+}
+```
+:::
+
+::: card
+#### 🍎 iOS (`A-MDUI-Swift`)
+```swift
+MarkdownView(content: mdui)
+    .markdownInputTheme(
+        backgroundColor: Color(hex: "#2c2c2e"),
+        cornerRadius: 10
+    )
+```
+:::
+
+::: card
+#### 🤖 Android (`a-mdui-android`)
+```kotlin
+val customTheme = MarkdownTheme(
+    inputFieldShape = RoundedCornerShape(12.dp)
+)
+CompositionLocalProvider(LocalMarkdownTheme provides customTheme) {
+    MarkdownView(content = mdui)
+}
+```
+:::
+:::
+
+---
+
+## 📊 Data Tables & Badges
+
+Dense tabular data presentation with numeric column alignments, sticky headers, and status pill badges.
+
+### Available Styles & Variants
+* **Formatted Data Table**: `| Col 1 | Col 2 |` — Markdown table with sticky header and zebra hover row highlights.
+* **Success Status Badge**: `[Confirmed]{.badge .success}` — Positive green status pill for confirmed states.
+* **Warning Status Badge**: `[Boarding]{.badge .warning}` — Amber status pill for in-progress or pending states.
+* **Danger Status Badge**: `[Delayed]{.badge .danger}` — Red status pill for delayed or cancelled items.
+
+### Canonical `.mdui` Source Syntax
+```markdown
+# 📊 Data Tables & Badges
+
+| Airline | Flight | Route | Departure | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| **Singapore Airlines** | SQ-21 | SIN ➔ EWR | 12:35 PM | [Confirmed](action:none){primary} |
+| **British Airways** | BA-104 | LHR ➔ JFK | 03:15 PM | [Boarding](action:none){warning} |
+| **Air France** | AF-006 | CDG ➔ JFK | 05:40 PM | [Delayed](action:none){destructive} |
+| **Lufthansa** | LH-430 | FRA ➔ ORD | 07:20 PM | [Scheduled](action:none){ghost} |
+```
+
+### Design Tokens
+* `--mdui-table-cell-padding` (`12px 16px`): Padding inside table cells
+* `--mdui-table-header-bg` (`#1e293b (dark) / #f8fafc (light)`): Table column header background
+* `--mdui-table-row-hover` (`#334155 (dark) / #f1f5f9 (light)`): Row hover background tint
+* `--mdui-radius-badge` (`9999px`): Fully rounded status badge curvature
+
+### How to Override Styles
+
+::: row
+::: card
+#### 🌐 Web (`@a-mdui/web`)
+```css
+:root {
+  --mdui-table-cell-padding: 14px 18px;
+  --mdui-radius-badge: 6px;
+}
+```
+:::
+
+::: card
+#### 🍎 iOS (`A-MDUI-Swift`)
+```swift
+MarkdownView(content: mdui)
+    .markdownTableTheme(
+        rowSpacing: 8,
+        headerFont: .headline.bold()
+    )
+```
+:::
+
+::: card
+#### 🤖 Android (`a-mdui-android`)
+```kotlin
+val customTheme = MarkdownTheme(
+    tableHeaderBackground = Color(0xFF2C2C2E)
+)
+CompositionLocalProvider(LocalMarkdownTheme provides customTheme) {
+    MarkdownView(content = mdui)
+}
+```
+:::
+:::
+
+---
+
+## 📈 KPI Metric Tiles
+
+Large numeric KPI callouts with automatic delta calculation, trending arrows, and sentiment-aware badges.
+
+### Available Styles & Variants
+* **Positive Delta Metric**: `### $128,450 {+14.2%}` — Large numeral with green up-arrow and positive badge pill.
+* **Inverted Sentiment Metric**: `### 1.18% {-0.4% good}` — Down-arrow colored green (lower churn is good).
+* **Neutral Metric**: `### 99.98% {neutral}` — Side-arrow colored neutral slate.
+
+### Canonical `.mdui` Source Syntax
+```markdown
+# 📈 KPI Metric Tiles
+
+::: row
+::: card
+### $128,450 {+14.2%}
+**Gross Revenue**
+*vs previous 30 days*
+:::
+
+::: card
+### 1.18% {-0.4% good}
+**Churn Rate**
+*Down 0.4% this quarter*
+:::
+
+::: card
+### 99.98% {neutral}
+**System Uptime**
+*Trailing 90 days*
+:::
+:::
+```
+
+### Design Tokens
+* `--mdui-metric-numeral-size` (`1.75rem`): KPI numeral font size
+* `--mdui-metric-numeral-weight` (`700`): KPI numeral font weight
+* `--mdui-metric-pill-padding` (`3px 8px`): Padding inside metric delta badge
+* `--mdui-metric-pill-font-size` (`0.75rem`): Typography size inside delta pill
+
+### How to Override Styles
+
+::: row
+::: card
+#### 🌐 Web (`@a-mdui/web`)
+```css
+:root {
+  --mdui-metric-numeral-size: 2.25rem;
+}
+```
+:::
+
+::: card
+#### 🍎 iOS (`A-MDUI-Swift`)
+```swift
+MarkdownView(content: mdui)
+    .markdownMetricTheme(
+        numeralFont: .system(size: 32, weight: .bold, design: .rounded)
+    )
+```
+:::
+
+::: card
+#### 🤖 Android (`a-mdui-android`)
+```kotlin
+val customTheme = MarkdownTheme(
+    metricNumeralSize = 32.sp
+)
+CompositionLocalProvider(LocalMarkdownTheme provides customTheme) {
+    MarkdownView(content = mdui)
+}
+```
+:::
+:::
+
+---
+
+## 🎛️ Accordions & Tabs
+
+Collapsible accordion drawers and horizontal tab switchers that preserve scroll position and organize dense documentation.
+
+### Available Styles & Variants
+* **Collapsible Drawer**: `^^^ Title` ... `^^^` — Expandable drawer with smooth animation and persistent state.
+* **Horizontal Tabs**: `>>> Tab 1` ... `>>> Tab 2` ... — Horizontal segmented switcher for parallel categories.
+
+### Canonical `.mdui` Source Syntax
+```markdown
+# 🎛️ Accordions & Tabbed Drawers
+
+::: card
+### Frequently Asked Questions
+
+^^^ What is A-MarkdownUI?
+A-MDUI is an open-standard superset of GitHub Flavored Markdown designed for autonomous agent-generated user interfaces.
+^^^
+
+^^^ How does live streaming work?
+A-MDUI parsers are streaming-resilient and auto-close open syntax fences at every token boundary.
+^^^
+:::
+```
+
+### Design Tokens
+* `--mdui-accordion-header-padding` (`14px 18px`): Clickable header trigger padding
+* `--mdui-accordion-border` (`#334155 (dark) / #e2e8f0 (light)`): Accordion separator line
+
+### How to Override Styles
+
+::: row
+::: card
+#### 🌐 Web (`@a-mdui/web`)
+```css
+:root {
+  --mdui-accordion-header-padding: 16px 20px;
+}
+```
+:::
+
+::: card
+#### 🍎 iOS (`A-MDUI-Swift`)
+```swift
+MarkdownView(content: mdui)
+    .markdownAccordionTheme(
+        headerFont: .headline.bold()
+    )
+```
+:::
+
+::: card
+#### 🤖 Android (`a-mdui-android`)
+```kotlin
+val customTheme = MarkdownTheme(
+    accordionDividerColor = Color(0xFF334155)
+)
+CompositionLocalProvider(LocalMarkdownTheme provides customTheme) {
+    MarkdownView(content = mdui)
+}
+```
+:::
+:::
+
+---
+
+## 🔤 Typography & Text Hierarchy
+
+Headings, body typography, inline tokens, code spans, and blockquotes with full typographic hierarchy.
+
+### Available Styles & Variants
+* **Headings Hierarchy**: `# H1` .. `###### H6` — Proportional heading sizes from 2.25rem down to 1.0rem.
+* **Body Emphasis**: `**bold**`, `*italic*`, `~~strike~~` — Inline emphasis with optimal line length.
+* **Inline Code**: `code` — Monospace code chip with background fill.
+* **Blockquote**: `> Quote` — Quotation block with primary brand left accent stroke.
+
+### Canonical `.mdui` Source Syntax
+```markdown
+# 🔤 Typography & Text Hierarchy
+
 # Heading 1 (2.25rem)
 ## Heading 2 (1.875rem)
 ### Heading 3 (1.5rem)
 #### Heading 4 (1.25rem)
-* **Tokens**: `--mdui-font-family`, `--mdui-font-size-h1`..`h6`
-* **Status**: [Current]{.badge .success}
-:::
 
-::: card
-### Body Text & Inlines
-Clean, legible body copy with **strong emphasis**, *italic style*, `inline-code`, and ~~strikethrough~~.
+Standard body copy with **strong bold weight**, *italic style*, `inline code token`, and ~~strikethrough~~.
 
-> Blockquotes render with a semantic accent border and subtle background tint.
-
-* **Tokens**: `--mdui-line-height` (1.6), `--mdui-color-text`
-* **Status**: [Current]{.badge .success}
-:::
-:::
-
----
-
-## 2. Buttons & Actions
-
-Interactive action triggers, button styles, sizing, and states.
-
-::: row
-::: card
-### Button Styles & Fits
-* Primary Action: [Confirm Booking]{.badge .primary}
-* Secondary Button: [Cancel Order]{.badge .muted}
-* Success Confirmation: [Payment Verified]{.badge .success}
-* Destructive Action: [Delete Record]{.badge .danger}
-
-```markdown
-!!! action: "checkout" label: "Proceed to Payment" variant: "primary" !!!
+> Blockquotes render with a 3px semantic primary brand accent bar and soft surface tint.
 ```
-* **Tokens**: `--mdui-radius-button` (8px), `--mdui-color-primary`
-* **Status**: 13 entries [Current]{.badge .success} [Interactive]{.badge .info}
-:::
 
-::: card
-### Inline Action Triggers
-Native action links and deep triggers for external protocols:
-* 📞 Phone Action: [Call Support: +1 (800) 555-0199](tel:+18005550199)
-* 🗺️ Maps / Direction: [Get Navigation Directions](https://maps.google.com)
-* 📅 Calendar Event: [Add to Google Calendar](https://calendar.google.com)
-* **Status**: 8 entries [Current]{.badge .success}
-:::
-:::
+### Design Tokens
+* `--mdui-font-family` (`-apple-system, BlinkMacSystemFont, Segoe UI, Roboto...`): Primary body typeface stack
+* `--mdui-font-mono` (`ui-monospace, SFMono-Regular, Menlo, Monaco...`): Monospace code font stack
+* `--mdui-font-size-base` (`16px`): Root base typography size
+* `--mdui-line-height` (`1.6`): Proportional reading line height
+* `--mdui-color-text` (`#f8fafc (dark) / #0f172a (light)`): Primary body foreground color
 
----
-
-## 3. Containers & Surfaces (`:::`)
-
-Modular containers that encapsulate related information into elevated cards and hero banners.
+### How to Override Styles
 
 ::: row
 ::: card
-### Standard Card (`::: card`)
-Encapsulated container with rounded geometry, elevation shadow, and theme-aware borders.
-
-* **Tokens**: `--mdui-color-card-bg`, `--mdui-shadow-card`
-* **Padding**: `--mdui-card-padding` (16px)
-* **Status**: [Streaming-Ready]{.badge .success}
-:::
-
-::: card
-### Hero Banner (`::: hero`)
-Bold banner with amplified display typography for milestones or product introductions.
-
-* **Tokens**: `--mdui-color-surface-subtle`, `--mdui-color-heading`
-* **Status**: [Current]{.badge .success}
-:::
-:::
-
----
-
-## 4. Semantic Callout Banners
-
-Full-width notification banners with distinct semantic hues and icon accents.
-
-::: callout info
-**Information Callout**: Connected to the local MCP streaming daemon on port 4388.
-:::
-
-::: callout tip
-**Pro-Tip Callout**: Standard Markdown is 100% valid `.mdui`. Use natural document flow for articles and guides.
-:::
-
-::: callout warning
-**Warning Notice**: Verify input fields before triggering transactional workflows.
-:::
-
-::: callout danger
-**Destructive Alert**: Cancelling this deployment will revoke active session tokens.
-:::
-
----
-
-## 5. Layouts & Multi-Column Grids
-
-Responsive flex and grid wrappers that automatically adjust across desktop, tablet, and IDE sidebars.
-
-::: row
-::: card
-#### Column 1: Flexible
-Cards automatically flex and share equal width inside a `::: row`.
-:::
-::: card
-#### Column 2: Responsive
-On mobile or narrow chat viewports, columns stack gracefully into a single-column flow.
-:::
-::: card
-#### Column 3: Auto-Fit
-Spacing and gutters are strictly governed by design tokens (`--mdui-card-gap: 16px`).
-:::
-:::
-
----
-
-## 6. Form Inputs & Interactive Wizards
-
-Autonomous input fields with dynamic reactivity, validation states, and `@state` binding.
-
-::: row
-::: card
-### Text Inputs & Dates
-```markdown
-??? passenger_name: text "Full Name" required ???
-??? travel_date: date "Departure Date" ???
-```
-* **Tokens**: `--mdui-input-bg`, `--mdui-input-border`, `--mdui-radius-input`
-* **Status**: 14 entries [Current]{.badge .success} [Reactive]{.badge .info}
-:::
-
-::: card
-### Segmented Selection & Radios
-Segmented chips for single-choice and multi-choice selections:
-* [Economy]{.badge .primary} [Premium Economy]{.badge .muted} [Business Class]{.badge .muted}
-* **Status**: [Current]{.badge .success}
-:::
-:::
-
----
-
-## 7. Accordions & Tabbed Drawers
-
-Collapsible sections and horizontal tab switchers that preserve scroll position.
-
-::: row
-::: card
-### Collapsible Accordions (`^^^`)
-```markdown
-^^^ Flight Amenities & Baggage
-* Carry-on: 1 bag included (up to 7kg)
-* Checked bag: 2x 23kg included
-* In-flight Wi-Fi: High-speed satellite
-^^^
-```
-* **Tokens**: `--mdui-accordion-header-padding` (14px 18px)
-* **Status**: [Streaming-Ready]{.badge .success}
-:::
-
-::: card
-### Tabbed Switchers (`>>>`)
-```markdown
->>> Overview
-Summary information...
->>> Technical Specs
-Full API documentation...
-```
-* **Tokens**: `--mdui-color-primary`, `--mdui-radius-button`
-* **Status**: [Current]{.badge .success}
-:::
-:::
-
----
-
-## 8. Data Tables & Status Badges
-
-Dense tabular data presentation with sticky headers, numeric tabular alignments, and status pills.
-
-| Airline | Flight | Route | Departure | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **Singapore Airlines** | SQ-21 | SIN ➔ EWR | 12:35 PM | [In Flight]{.badge .success} |
-| **British Airways** | BA-104 | LHR ➔ JFK | 03:15 PM | [Boarding]{.badge .warning} |
-| **Air France** | AF-006 | CDG ➔ JFK | 05:40 PM | [Delayed]{.badge .danger} |
-| **Lufthansa** | LH-430 | FRA ➔ ORD | 07:20 PM | [Scheduled]{.badge .muted} |
-
----
-
-## 9. Design Tokens & Color Palette
-
-The core design token system that powers custom themes and visual styling across all widgets.
-
-::: row
-::: card
-#### Primary Brand
-`--mdui-color-primary`
-* **Default Hex**: `#3b82f6` [Brand Accent]{.badge .primary}
-* Primary buttons, active tabs, link highlights, and focus rings.
-:::
-
-::: card
-#### Surface Layer
-`--mdui-color-surface`
-* **Default Hex**: `#1e293b` [Card Surface]{.badge .muted}
-* Container cards, popovers, modal sheets, and dropdown menus.
-:::
-
-::: card
-#### Canvas Background
-`--mdui-color-background`
-* **Default Hex**: `#0f172a` [Dark Backdrop]{.badge .muted}
-* Viewport root background in dark mode.
-:::
-:::
-
-::: row
-::: card
-#### Success State
-`--mdui-color-success`
-* **Default Hex**: `#10b981` [Positive State]{.badge .success}
-* Positive metrics, completed steps, valid form inputs.
-:::
-
-::: card
-#### Warning State
-`--mdui-color-warning`
-* **Default Hex**: `#f59e0b` [Attention State]{.badge .warning}
-* Warning callouts, pending transactions, cautionary indicators.
-:::
-
-::: card
-#### Destructive State
-`--mdui-color-destructive`
-* **Default Hex**: `#ef4444` [Destructive State]{.badge .danger}
-* Error alerts, deletion buttons, expired statuses.
-:::
-:::
-
----
-
-## 10. Design Token JSON Specification
-
-```json
-{
-  "$schema": "https://a-mdui.org/schemas/tokens.json",
-  "version": "1.0.0",
-  "tokens": {
-    "colors": {
-      "primary": "#3b82f6",
-      "primaryHover": "#2563eb",
-      "surface": "#1e293b",
-      "background": "#0f172a",
-      "border": "#334155",
-      "text": "#f8fafc",
-      "textMuted": "#94a3b8",
-      "success": "#10b981",
-      "warning": "#f59e0b",
-      "destructive": "#ef4444"
-    },
-    "geometry": {
-      "radiusCard": "12px",
-      "radiusButton": "8px",
-      "radiusInput": "8px",
-      "radiusBadge": "9999px"
-    },
-    "typography": {
-      "fontFamily": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-      "fontSizeBase": "16px",
-      "lineHeight": "1.6"
-    }
-  }
+#### 🌐 Web (`@a-mdui/web`)
+```css
+:root {
+  --mdui-font-family: 'Inter', -apple-system, sans-serif;
+  --mdui-line-height: 1.7;
 }
 ```
+:::
 
----
-
-## 11. Multi-Platform Appearances (Default Theme)
-
-Visual appearance comparison of standard A-MDUI components across all supported host platforms with their respective native default themes. The exact same `.mdui` source definition renders with 100% native fidelity on Web, iOS, and Android.
-
-### Canonical `.mdui` Source Specification
-```markdown
 ::: card
-### Flight SQ-21
-[Confirmed]{.badge .success}
-Singapore Airlines · Non-stop to EWR
-
----
-* Route: SIN ➔ EWR (New York)
-* Seat Selection: 14A (Window)
-* Boarding Time: 11:45 AM · Gate B4
----
-
-Fare Class Selection:
-[Economy]{.selected} [Premium] [Business]
-
-::: callout info
-Fast-track security access included
-:::
-
-[Confirm Check-in](action:checkin){primary}
-:::
+#### 🍎 iOS (`A-MDUI-Swift`)
+```swift
+MarkdownView(content: mdui)
+    .markdownFont(.system(.body, design: .rounded))
 ```
-
-::: row
-::: card
-### 🌐 Web / Antigravity IDE
-* **Runtime**: Chromium · `@a-mdui/web` Custom Element
-* **Default Theme**: Modern Slate Dark (`#0f172a` / `#1e293b`)
-* **Geometry**: `12px` card radius, `8px` button radius, `1px` border stroke
-* **Controls**: Pill status badges, segmented chips, subtle drop shadows
-
-![Web Platform Default Theme](assets/platform-web.svg)
 :::
 
 ::: card
-### 🍎 iOS (Apple HIG & SwiftUI)
-* **Runtime**: `A-MDUI-Swift` · Native SwiftUI Controls
-* **Default Theme**: Apple Dark System (`#1c1c1e` / `#2c2c2e`)
-* **Geometry**: `18px` squircle corners, grouped inset rows, hairline dividers
-* **Controls**: Sliding pill segmented control, Apple System Blue button (`#0a84ff`)
-
-![iOS Platform Default Theme](assets/platform-ios.svg)
-:::
-
-::: card
-### 🤖 Android (Material Design 3)
-* **Runtime**: `a-mdui-android` · Jetpack Compose Material 3
-* **Default Theme**: Material You Dark (`#141218` / `#211f26`)
-* **Geometry**: `24px` rounded container corners, tonal elevation layers
-* **Controls**: M3 tonal filter chips with checkmarks, full pill button (`#d0bcff`)
-
-![Android Platform Default Theme](assets/platform-android.svg)
+#### 🤖 Android (`a-mdui-android`)
+```kotlin
+val customTheme = MarkdownTheme(
+    fontFamily = FontFamily.SansSerif
+)
+CompositionLocalProvider(LocalMarkdownTheme provides customTheme) {
+    MarkdownView(content = mdui)
+}
+```
 :::
 :::
+

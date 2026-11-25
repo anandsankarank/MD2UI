@@ -1,0 +1,21 @@
+# 📈 KPI Metric Tiles
+
+::: row
+::: card
+### $128,450 {+14.2%}
+**Gross Revenue**
+*vs previous 30 days*
+:::
+
+::: card
+### 1.18% {-0.4% good}
+**Churn Rate**
+*Down 0.4% this quarter*
+:::
+
+::: card
+### 99.98% {neutral}
+**System Uptime**
+*Trailing 90 days*
+:::
+:::
