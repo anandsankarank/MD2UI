@@ -1,67 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 460" width="100%" height="100%">
   <defs>
-    <filter id="shadow-m3" x="-5%" y="-5%" width="110%" height="115%">
-      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000000" flood-opacity="0.3"/>
+    <filter id="shadow-android" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
     </filter>
   </defs>
 
-  <!-- Android Phone Shell -->
-  <rect width="360" height="460" rx="28" fill="#141218" stroke="#49454f" stroke-width="1.5"/>
-  
-  <!-- Front Camera Punch-hole -->
-  <circle cx="180" cy="18" r="6" fill="#000000"/>
-  
-  <!-- Status Bar Time & 5G -->
-  <text x="28" y="24" font-family="Roboto, sans-serif" font-size="12" font-weight="500" fill="#e6e1e5">10:00</text>
-  <text x="332" y="24" font-family="Roboto, sans-serif" font-size="11" font-weight="500" fill="#e6e1e5" text-anchor="end">5G  92%</text>
+  <!-- Android Device Shell -->
+  <rect width="380" height="460" rx="26" fill="#000000" stroke="#2b2930" stroke-width="2"/>
 
-  <!-- M3 Top App Bar -->
-  <rect y="38" width="360" height="52" fill="#141218"/>
-  <text x="24" y="70" font-family="Roboto, sans-serif" font-size="18" font-weight="500" fill="#e6e1e5">Flight Confirmation</text>
-  <circle cx="330" cy="64" r="14" fill="#2b2930"/>
-  <circle cx="330" cy="60" r="1.5" fill="#e6e1e5"/>
-  <circle cx="330" cy="64" r="1.5" fill="#e6e1e5"/>
-  <circle cx="330" cy="68" r="1.5" fill="#e6e1e5"/>
+  <!-- Screen Content Area (Material 3 Dark Background) -->
+  <rect x="8" y="8" width="364" height="444" rx="20" fill="#141218"/>
 
-  <!-- Material 3 Filter Chips Row -->
-  <g transform="translate(24, 102)">
-    <rect width="84" height="32" rx="8" fill="#d0bcff"/>
-    <text x="42" y="21" font-family="Roboto, sans-serif" font-size="12" font-weight="600" fill="#381e72" text-anchor="middle">Standard ✓</text>
+  <!-- Camera Punch-Hole -->
+  <circle cx="190" cy="20" r="5" fill="#000000"/>
 
-    <rect x="92" width="76" height="32" rx="8" fill="#211f26" stroke="#49454f" stroke-width="1"/>
-    <text x="130" y="21" font-family="Roboto, sans-serif" font-size="12" font-weight="500" fill="#cac4d0" text-anchor="middle">Express</text>
+  <!-- Android Status Bar (Time, LTE, Battery) -->
+  <text x="36" y="24" font-family="Roboto, sans-serif" font-size="11" font-weight="500" fill="#e6e0e9">10:00</text>
+  <text x="344" y="24" font-family="Roboto, sans-serif" font-size="10" font-weight="500" fill="#cac4d0" text-anchor="end">5G  98%</text>
 
-    <rect x="176" width="76" height="32" rx="8" fill="#211f26" stroke="#49454f" stroke-width="1"/>
-    <text x="214" y="21" font-family="Roboto, sans-serif" font-size="12" font-weight="500" fill="#cac4d0" text-anchor="middle">Priority</text>
+  <!-- M3 Top App Bar Title -->
+  <text x="190" y="54" font-family="Roboto, sans-serif" font-size="13" font-weight="500" fill="#cac4d0" text-anchor="middle">Material 3 / Compose (a-mdui-android)</text>
+
+  <!-- Android M3 Content Area -->
+  <g transform="translate(18, 66)">
+    <!-- M3 Elevated Surface Container (::: card) -->
+    <rect width="344" height="370" rx="24" fill="#211f26" filter="url(#shadow-android)"/>
+
+    <!-- Header & Badge Row -->
+    <text x="20" y="34" font-family="Roboto, sans-serif" font-size="18" font-weight="700" fill="#e6e0e9">Flight SQ-21</text>
+
+    <!-- M3 Status Chip (Confirmed) -->
+    <rect x="238" y="16" width="86" height="24" rx="8" fill="#1e382b" stroke="#33634b" stroke-width="1"/>
+    <text x="281" y="32" font-family="Roboto, sans-serif" font-size="11" font-weight="600" fill="#a8e6cf" text-anchor="middle">Confirmed</text>
+
+    <!-- Subtitle -->
+    <text x="20" y="58" font-family="Roboto, sans-serif" font-size="13" font-weight="400" fill="#cac4d0">Singapore Airlines · Non-stop to EWR</text>
+
+    <!-- M3 Divider (Outline Variant) -->
+    <line x1="20" y1="76" x2="324" y2="76" stroke="#49454f" stroke-width="1"/>
+
+    <!-- Key-Value Details (M3 List Layout) -->
+    <g transform="translate(20, 90)">
+      <text x="0" y="16" font-family="Roboto, sans-serif" font-size="12" fill="#938f99">Route:</text>
+      <text x="304" y="16" font-family="Roboto, sans-serif" font-size="12" font-weight="500" fill="#e6e0e9" text-anchor="end">SIN ➔ EWR (New York)</text>
+
+      <text x="0" y="42" font-family="Roboto, sans-serif" font-size="12" fill="#938f99">Seat Selection:</text>
+      <text x="304" y="42" font-family="Roboto, sans-serif" font-size="12" font-weight="500" fill="#e6e0e9" text-anchor="end">14A (Window)</text>
+
+      <text x="0" y="68" font-family="Roboto, sans-serif" font-size="12" fill="#938f99">Boarding Time:</text>
+      <text x="304" y="68" font-family="Roboto, sans-serif" font-size="12" font-weight="500" fill="#e6e0e9" text-anchor="end">11:45 AM · Gate B4</text>
+    </g>
+
+    <!-- M3 Divider -->
+    <line x1="20" y1="184" x2="324" y2="184" stroke="#49454f" stroke-width="1"/>
+
+    <!-- M3 Section Label -->
+    <text x="20" y="206" font-family="Roboto, sans-serif" font-size="12" font-weight="500" fill="#e6e0e9">Fare Class Selection:</text>
+
+    <!-- M3 Tonal Filter Chips -->
+    <g transform="translate(20, 218)">
+      <!-- M3 Selected Chip (Tonal Fill with Checkmark) -->
+      <rect width="96" height="32" rx="8" fill="#4a4458"/>
+      <text x="14" y="21" font-family="Roboto, sans-serif" font-size="13" font-weight="700" fill="#d0bcff">✓</text>
+      <text x="56" y="21" font-family="Roboto, sans-serif" font-size="12" font-weight="600" fill="#e8def8" text-anchor="middle">Economy</text>
+
+      <!-- M3 Outlined Chip 1 -->
+      <rect x="104" width="96" height="32" rx="8" fill="transparent" stroke="#79747e" stroke-width="1"/>
+      <text x="152" y="21" font-family="Roboto, sans-serif" font-size="12" font-weight="500" fill="#cac4d0" text-anchor="middle">Premium</text>
+
+      <!-- M3 Outlined Chip 2 -->
+      <rect x="208" width="96" height="32" rx="8" fill="transparent" stroke="#79747e" stroke-width="1"/>
+      <text x="256" y="21" font-family="Roboto, sans-serif" font-size="12" font-weight="500" fill="#cac4d0" text-anchor="middle">Business</text>
+    </g>
+
+    <!-- M3 Info Container Banner -->
+    <g transform="translate(20, 264)">
+      <rect width="304" height="36" rx="8" fill="#1b2a32"/>
+      <text x="12" y="22" font-family="Roboto, sans-serif" font-size="11" font-weight="500" fill="#7fd5ff">ℹ️ Fast-track security access included</text>
+    </g>
+
+    <!-- M3 Filled Pill Button (Full Pill rx=22, Primary Tonal) -->
+    <g transform="translate(20, 314)">
+      <rect width="304" height="44" rx="22" fill="#d0bcff"/>
+      <text x="152" y="27" font-family="Roboto, sans-serif" font-size="14" font-weight="700" fill="#381e72" text-anchor="middle">Confirm Check-in</text>
+    </g>
   </g>
-
-  <!-- M3 Elevated Card (24px radius, Elevation 2) -->
-  <rect x="24" y="150" width="312" height="210" rx="20" fill="#211f26" stroke="#49454f" stroke-width="1" filter="url(#shadow-m3)"/>
-
-  <!-- Card Title & Status Badge -->
-  <text x="44" y="186" font-family="Roboto, sans-serif" font-size="16" font-weight="600" fill="#e6e1e5">Flight SQ-21</text>
-  <rect x="238" y="170" width="80" height="24" rx="12" fill="#1b3724"/>
-  <text x="278" y="186" font-family="Roboto, sans-serif" font-size="11" font-weight="600" fill="#a8f5b8" text-anchor="middle">In Flight</text>
-
-  <!-- Route Subhead -->
-  <text x="44" y="206" font-family="Roboto, sans-serif" font-size="13" fill="#938f99">Singapore ➔ Newark Liberty</text>
-  
-  <line x1="44" y1="222" x2="316" y2="222" stroke="#49454f" stroke-width="0.8"/>
-
-  <!-- Details Matrix -->
-  <text x="44" y="248" font-family="Roboto, sans-serif" font-size="12" fill="#938f99">Seat</text>
-  <text x="44" y="268" font-family="Roboto, sans-serif" font-size="14" font-weight="600" fill="#e6e1e5">14A</text>
-
-  <text x="130" y="248" font-family="Roboto, sans-serif" font-size="12" fill="#938f99">Gate</text>
-  <text x="130" y="268" font-family="Roboto, sans-serif" font-size="14" font-weight="600" fill="#e6e1e5">B22</text>
-
-  <text x="220" y="248" font-family="Roboto, sans-serif" font-size="12" fill="#938f99">Fare</text>
-  <text x="220" y="268" font-family="Roboto, sans-serif" font-size="14" font-weight="700" fill="#d0bcff">$1,450</text>
-
-  <line x1="44" y1="288" x2="316" y2="288" stroke="#49454f" stroke-width="0.8"/>
-  <text x="44" y="316" font-family="Roboto, sans-serif" font-size="12" fill="#cac4d0">Electronic ticket #ET-9042 verified with biometric gate scanner.</text>
-
-  <!-- M3 Filled Primary Button (Pill 20px) -->
-  <rect x="24" y="378" width="312" height="44" rx="22" fill="#d0bcff"/>
-  <text x="180" y="405" font-family="Roboto, sans-serif" font-size="14" font-weight="600" fill="#381e72" text-anchor="middle">Boarding Pass</text>
 </svg>

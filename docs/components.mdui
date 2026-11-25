@@ -319,35 +319,59 @@ The core design token system that powers custom themes and visual styling across
 
 ## 11. Multi-Platform Appearances (Default Theme)
 
-Visual appearance comparison of standard A-MDUI components across all supported host platforms with their respective native default themes.
+Visual appearance comparison of standard A-MDUI components across all supported host platforms with their respective native default themes. The exact same `.mdui` source definition renders with 100% native fidelity on Web, iOS, and Android.
+
+### Canonical `.mdui` Source Specification
+```markdown
+::: card
+### Flight SQ-21
+[Confirmed]{.badge .success}
+Singapore Airlines · Non-stop to EWR
+
+---
+* Route: SIN ➔ EWR (New York)
+* Seat Selection: 14A (Window)
+* Boarding Time: 11:45 AM · Gate B4
+---
+
+Fare Class Selection:
+[Economy]{.selected} [Premium] [Business]
+
+::: callout info
+Fast-track security access included
+:::
+
+[Confirm Check-in](action:checkin){primary}
+:::
+```
 
 ::: row
 ::: card
 ### 🌐 Web / Antigravity IDE
-* **Host Runtime**: Chromium · `@a-mdui/web` Web Component
-* **Default Theme**: Modern Slate Dark (`#0f172a` canvas, `#1e293b` surface)
-* **Geometry**: `12px` card radius, `8px` button radius, `1px` subtle border strokes
-* **Controls**: Modern segmented chips, pill status badges, hover drop-shadows
+* **Runtime**: Chromium · `@a-mdui/web` Custom Element
+* **Default Theme**: Modern Slate Dark (`#0f172a` / `#1e293b`)
+* **Geometry**: `12px` card radius, `8px` button radius, `1px` border stroke
+* **Controls**: Pill status badges, segmented chips, subtle drop shadows
 
 ![Web Platform Default Theme](assets/platform-web.svg)
 :::
 
 ::: card
 ### 🍎 iOS (Apple HIG & SwiftUI)
-* **Host Runtime**: `A-MDUI-Swift` · Native SwiftUI Controls
-* **Default Theme**: Apple iOS Dark System (`#000000` / `#1c1c1e` inset grouped background)
-* **Geometry**: `18px` squircle corners, grouped inset row dividers, sliding segmented pill
-* **Controls**: Dynamic Island integration, Apple system blue actions (`#0a84ff`), SF Pro
+* **Runtime**: `A-MDUI-Swift` · Native SwiftUI Controls
+* **Default Theme**: Apple Dark System (`#1c1c1e` / `#2c2c2e`)
+* **Geometry**: `18px` squircle corners, grouped inset rows, hairline dividers
+* **Controls**: Sliding pill segmented control, Apple System Blue button (`#0a84ff`)
 
 ![iOS Platform Default Theme](assets/platform-ios.svg)
 :::
 
 ::: card
 ### 🤖 Android (Material Design 3)
-* **Host Runtime**: `a-mdui-android` · Jetpack Compose Material 3
-* **Default Theme**: Material You Dark (`#141218` background, `#211f26` surface container)
-* **Geometry**: `24px` rounded container corners, tonal elevation layers, full pill buttons
-* **Controls**: Camera punch-hole header, M3 tonal filter chips with checkmarks, Roboto
+* **Runtime**: `a-mdui-android` · Jetpack Compose Material 3
+* **Default Theme**: Material You Dark (`#141218` / `#211f26`)
+* **Geometry**: `24px` rounded container corners, tonal elevation layers
+* **Controls**: M3 tonal filter chips with checkmarks, full pill button (`#d0bcff`)
 
 ![Android Platform Default Theme](assets/platform-android.svg)
 :::
