@@ -208,6 +208,7 @@
       color: #94a3b8;
       text-decoration: none;
       cursor: pointer;
+      user-select: none;
       transition: all 0.15s ease;
     }
     .nav-item:hover {
@@ -215,8 +216,8 @@
       color: #f8fafc;
     }
     .nav-item.active {
-      background: rgba(56, 189, 248, 0.15);
-      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.15) !important;
+      color: #38bdf8 !important;
       font-weight: 600;
     }
     .nav-count {
@@ -249,13 +250,34 @@
       color: #64748b;
       margin-bottom: 16px;
     }
-    .breadcrumb-bar a {
+    .breadcrumb-bar button {
+      background: none;
+      border: none;
       color: #38bdf8;
-      text-decoration: none;
       cursor: pointer;
-    }
-    .breadcrumb-bar a:hover {
+      padding: 0;
+      font-size: 12px;
       text-decoration: underline;
+    }
+
+    .card-action-btn {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #38bdf8;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .card-action-btn:hover {
+      background: #38bdf8;
+      color: #0f172a;
     }
 
     /* Right TOC */
@@ -11586,18 +11608,18 @@
 
   <!-- Top Navigation Header -->
   <header class="top-header">
-    <div class="brand-section" onclick="loadPage(\home\)">
+    <div class="brand-section" data-page="home">
       <span class="brand-badge">A-MDUI</span>
       <span class="brand-title">Design System & Component Gallery</span>
     </div>
     <div class="header-controls">
-      <button id="btn-view-rendered" class="btn-toggle active" onclick="switchView(\rendered\)">
+      <button id="btn-view-rendered" class="btn-toggle active" data-view="rendered">
         <span>🎨 Rendered Component</span>
       </button>
-      <button id="btn-view-raw" class="btn-toggle" onclick="switchView(\raw\)">
+      <button id="btn-view-raw" class="btn-toggle" data-view="raw">
         <span>📄 .mdui Source</span>
       </button>
-      <select id="theme-select" class="btn-toggle" style="background:#1e293b;color:#f8fafc;" onchange="changeTheme(this.value)">
+      <select id="theme-select" class="btn-toggle" style="background:#1e293b;color:#f8fafc;">
         <option value="dark" selected>Theme: Dark</option>
         <option value="light">Theme: Light</option>
         <option value="fintech">Theme: Fintech</option>
@@ -11612,27 +11634,27 @@
   <div class="app-body">
     <!-- Left Navigation Sidebar -->
     <aside class="sidebar">
-      <input type="text" id="component-search" class="search-input" placeholder="Search components... /" oninput="filterComponents(this.value)" />
+      <input type="text" id="component-search" class="search-input" placeholder="Search components... /" />
 
       <div>
         <div class="nav-group-title">Start</div>
         <ul class="nav-list">
-          <li><a id="nav-home" class="nav-item active" onclick="loadPage(\home\)"><span>🏠 Home Overview</span></a></li>
+          <li><a class="nav-item active" data-page="home"><span>🏠 Home Overview</span></a></li>
         </ul>
       </div>
 
       <div>
         <div class="nav-group-title">Components</div>
         <ul class="nav-list" id="sidebar-components">
-          <li><a id="nav-typography" class="nav-item" onclick="loadPage(\typography\)"><span>🔤 Typography & Text</span><span class="nav-count">12</span></a></li>
-          <li><a id="nav-buttons" class="nav-item" onclick="loadPage(\buttons\)"><span>🔘 Buttons & Actions</span><span class="nav-count">13</span></a></li>
-          <li><a id="nav-containers" class="nav-item" onclick="loadPage(\containers\)"><span>📦 Group Styles (Cards)</span><span class="nav-count">6</span></a></li>
-          <li><a id="nav-callouts" class="nav-item" onclick="loadPage(\callouts\)"><span>📣 Semantic Callouts</span><span class="nav-count">4</span></a></li>
-          <li><a id="nav-layouts" class="nav-item" onclick="loadPage(\layouts\)"><span>📐 Layouts & Grids</span><span class="nav-count">6</span></a></li>
-          <li><a id="nav-inputs" class="nav-item" onclick="loadPage(\inputs\)"><span>📝 Form Inputs & Select</span><span class="nav-count">14</span></a></li>
-          <li><a id="nav-accordions" class="nav-item" onclick="loadPage(\accordions\)"><span>🎛️ Accordions & Tabs</span><span class="nav-count">6</span></a></li>
-          <li><a id="nav-tables" class="nav-item" onclick="loadPage(\tables\)"><span>📊 Data Tables & Badges</span><span class="nav-count">10</span></a></li>
-          <li><a id="nav-tokens" class="nav-item" onclick="loadPage(\tokens\)"><span>🎨 Design Tokens</span><span class="nav-count">12</span></a></li>
+          <li><a class="nav-item" data-page="typography"><span>🔤 Typography & Text</span><span class="nav-count">12</span></a></li>
+          <li><a class="nav-item" data-page="buttons"><span>🔘 Buttons & Actions</span><span class="nav-count">13</span></a></li>
+          <li><a class="nav-item" data-page="containers"><span>📦 Group Styles (Cards)</span><span class="nav-count">6</span></a></li>
+          <li><a class="nav-item" data-page="callouts"><span>📣 Semantic Callouts</span><span class="nav-count">4</span></a></li>
+          <li><a class="nav-item" data-page="layouts"><span>📐 Layouts & Grids</span><span class="nav-count">6</span></a></li>
+          <li><a class="nav-item" data-page="inputs"><span>📝 Form Inputs & Select</span><span class="nav-count">14</span></a></li>
+          <li><a class="nav-item" data-page="accordions"><span>🎛️ Accordions & Tabs</span><span class="nav-count">6</span></a></li>
+          <li><a class="nav-item" data-page="tables"><span>📊 Data Tables & Badges</span><span class="nav-count">10</span></a></li>
+          <li><a class="nav-item" data-page="tokens"><span>🎨 Design Tokens</span><span class="nav-count">12</span></a></li>
         </ul>
       </div>
     </aside>
@@ -11640,7 +11662,7 @@
     <!-- Center Content View -->
     <main class="content-area" id="main-scroll-pane">
       <div id="breadcrumb" class="breadcrumb-bar" style="display:none;">
-        <a onclick="loadPage(\home\)">Gallery Home</a> <span>›</span> <span id="breadcrumb-current" style="color:#f8fafc;">Component</span>
+        <button type="button" data-page="home">Gallery Home</button> <span>›</span> <span id="breadcrumb-current" style="color:#f8fafc;">Component</span>
       </div>
       <div id="gallery-container" class="gallery-container">
         <a-mdui id="gallery-view" theme="dark"></a-mdui>
@@ -11657,49 +11679,71 @@
   </div>
 
   <script>
-    const PAGES = {"home": "# A-MDUI Component Gallery & Design System\n\nEvery element that A-MarkdownUI can render, complete with design tokens, live visual styling, and copyable `.mdui` templates. Select any component below or from the sidebar to inspect its full interactive specification.\n\n::: row\n::: card\n### 18\n**Component Families** {.muted}\n*All core elements*\n:::\n::: card\n### 142\n**Documented Styles** {.muted}\n*Across 6 themes*\n:::\n::: card\n### 84\n**Design Tokens** {.success}\n*CSS Custom Properties*\n:::\n::: card\n### 100%\n**Streaming Ready** {.info}\n*Auto-closing resilient*\n:::\n:::\n\n::: callout info\n**Design System Architecture**: This catalog is the authoritative visual specification for `@a-mdui/core`, `@a-mdui/web`, `@a-mdui/mcp`, and the Antigravity IDE plugin.\n:::\n\n---\n\n## Components\n\n::: row\n::: card\n### \ud83d\udd24 Typography & Text\nHeadings, body copy, inline code, and blockquote hierarchy.\n* **12 styles documented** [Current]{.badge .success}\n* [View Component Details \u2794](javascript:loadPage(\"typography\"))\n:::\n::: card\n### \ud83d\udd18 Buttons & Actions\nPrimary, secondary, destructive, ghost, and icon action triggers.\n* **13 styles documented** [Current]{.badge .success} [Interactive]{.badge .info}\n* [View Component Details \u2794](javascript:loadPage(\"buttons\"))\n:::\n::: card\n### \ud83d\udce6 Group Styles & Cards\nElevated panels, subtle borders, card hover states, and hero banners.\n* **6 styles documented** [Streaming-Ready]{.badge .success}\n* [View Component Details \u2794](javascript:loadPage(\"containers\"))\n:::\n:::\n\n::: row\n::: card\n### \ud83d\udce3 Semantic Callouts\nInfo, Tip, Warning, and Danger contextual alert banners.\n* **4 styles documented** [Current]{.badge .success}\n* [View Component Details \u2794](javascript:loadPage(\"callouts\"))\n:::\n::: card\n### \ud83d\udcd0 Layouts & Grids\nResponsive multi-column rows, auto-wrapping cards, and flex spacers.\n* **6 styles documented** [Current]{.badge .success}\n* [View Component Details \u2794](javascript:loadPage(\"layouts\"))\n:::\n::: card\n### \ud83d\udcdd Form Inputs & Select\nText inputs, dropdown pickers, segmented chips, and checkboxes.\n* **14 styles documented** [Current]{.badge .success} [Reactive]{.badge .info}\n* [View Component Details \u2794](javascript:loadPage(\"inputs\"))\n:::\n:::\n\n::: row\n::: card\n### \ud83c\udf9b\ufe0f Accordions & Panels\nCollapsible accordion drawers (`^^^`) and tab switchers (`>>>`).\n* **6 styles documented** [Streaming-Ready]{.badge .success}\n* [View Component Details \u2794](javascript:loadPage(\"accordions\"))\n:::\n::: card\n### \ud83d\udcca Data Tables & Badges\nFormatted tables with sticky headers, status badges, and pills.\n* **10 styles documented** [Current]{.badge .success}\n* [View Component Details \u2794](javascript:loadPage(\"tables\"))\n:::\n::: card\n### \ud83c\udfa8 Design Tokens & Palette\nColor variables, typography tokens, radius, and shadows.\n* **12 tokens documented** [Theme Ready]{.badge .primary}\n* [View Design Tokens \u2794](javascript:loadPage(\"tokens\"))\n:::\n:::\n", "typography": "# \ud83d\udd24 Typography & Text\n\nHeadings, body typography, inline tokens, code spans, and blockquotes with full typographic hierarchy.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-font-family`, `--mdui-font-size-base` (16px), and `--mdui-line-height` (1.6).\n:::\n\n---\n\n## Headings Hierarchy\n\n# Heading 1 (2.25rem)\n## Heading 2 (1.875rem)\n### Heading 3 (1.5rem)\n#### Heading 4 (1.25rem)\n##### Heading 5 (1.125rem)\n###### Heading 6 (1.0rem)\n\n---\n\n## Body Copy & Inlines\n\nStandard paragraph text flows with optimal reading line-length (max 720px). Supports **bold weight**, *italic style*, `inline code`, and ~~strikethrough~~.\n\n> Blockquotes render with a 3px primary brand accent bar and soft surface tint.\n\n---\n\n## Token Specifications\n\n| Token | Default Value | Description |\n| :--- | :--- | :--- |\n| `--mdui-font-family` | `-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto...` | System sans-serif stack |\n| `--mdui-font-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco...` | Code blocks and inputs |\n| `--mdui-line-height` | `1.6` | Proportional reading line height |\n| `--mdui-color-text` | `#f8fafc` (dark) / `#0f172a` (light) | Primary body foreground |\n| `--mdui-color-text-muted` | `#94a3b8` (dark) / `#64748b` (light) | Subtitles, secondary captions |\n", "buttons": "# \ud83d\udd18 Buttons & Actions\n\nInteractive button controls, action triggers, sizing variants, and semantic intent colors.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-radius-button` (8px), `--mdui-color-primary`, and `--mdui-action-padding`.\n:::\n\n---\n\n## Button Variants & Semantic Fits\n\n::: row\n::: card\n#### Primary Brand Action\nUsed for main submission, checkout, or confirmation workflows.\n* [Confirm Booking]{.badge .primary} [Proceed to Checkout]{.badge .primary}\n:::\n\n::: card\n#### Secondary Action\nUsed for alternative pathways, filters, or cancel actions.\n* [Cancel]{.badge .muted} [Save Draft]{.badge .muted}\n:::\n:::\n\n::: row\n::: card\n#### Success Confirmation\nUsed for verified states, downloads, and completed actions.\n* [Verified \u2713]{.badge .success} [Download PDF]{.badge .success}\n:::\n\n::: card\n#### Destructive Action\nUsed for deletion, revoking sessions, or stopping servers.\n* [Delete Project]{.badge .danger} [Revoke Access]{.badge .danger}\n:::\n:::\n\n---\n\n## Action Triggers (`!!!`)\n\n```markdown\n!!! action: \"pay\" label: \"Pay $149.00\" variant: \"primary\" !!!\n!!! action: \"cancel\" label: \"Discard\" variant: \"secondary\" !!!\n```\n\n---\n\n## Token Specifications\n\n| Token | Default Value | Description |\n| :--- | :--- | :--- |\n| `--mdui-radius-button` | `8px` | Corner curvature for interactive buttons |\n| `--mdui-color-primary` | `#3b82f6` | Brand button background |\n| `--mdui-color-primary-hover` | `#2563eb` | Hover state background |\n| `--mdui-action-padding` | `10px 20px` | Touch and click target padding |\n", "containers": "# \ud83d\udce6 Group Styles & Containers (`:::`)\n\nModular containers that encapsulate related information into elevated cards, dialog panels, and hero banners.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-color-card-bg`, `--mdui-radius-card` (12px), and `--mdui-shadow-card`.\n:::\n\n---\n\n## 1. Standard Card Container (`::: card`)\n\n::: card\n### \ud83d\udce6 Order Confirmation: #MD-8842\n* **Customer**: Anand Sankaran\n* **Items**: 2x A-MDUI Developer Licenses\n* **Total**: $149.00\n* **Status**: Paid {.success}\n:::\n\n### Markdown Syntax:\n```markdown\n::: card\n### \ud83d\udce6 Order Confirmation: #MD-8842\n* **Customer**: Anand Sankaran\n* **Items**: 2x A-MDUI Developer Licenses\n* **Total**: $149.00\n* **Status**: Paid {.success}\n:::\n```\n\n---\n\n## 2. Hero Banner Container (`::: hero`)\n\n::: hero\n# A-MarkdownUI 2.0\n### High-performance generative UI components powered by Web Standards\n:::\n\n### Markdown Syntax:\n```markdown\n::: hero\n# A-MarkdownUI 2.0\n### High-performance generative UI components powered by Web Standards\n:::\n```\n\n---\n\n## Token Specifications\n\n| Token | Default Value | Description |\n| :--- | :--- | :--- |\n| `--mdui-radius-card` | `12px` | Card corner radius |\n| `--mdui-card-padding` | `16px` | Interior padding of card containers |\n| `--mdui-color-card-bg` | `#1e293b` (dark) / `#ffffff` (light) | Container surface fill |\n| `--mdui-color-card-border` | `#334155` (dark) / `#e2e8f0` (light) | Perimeter stroke border |\n| `--mdui-shadow-card` | `0 1px 3px 0 rgba(0,0,0,0.2)` | Elevation depth shadow |\n", "callouts": "# \ud83d\udce3 Semantic Callouts\n\nFull-width notification banners with distinct semantic hues, border accents, and icon mappings.\n\n::: callout info\n**Information Callout (`::: callout info`)**: Real-time streaming connects via Server-Sent Events on port 4388.\n:::\n\n::: callout tip\n**Best-Practice Callout (`::: callout tip`)**: Standard Markdown is 100% valid `.mdui`. Use natural document flow for articles.\n:::\n\n::: callout warning\n**Cautionary Callout (`::: callout warning`)**: Always verify input fields before triggering transactional backend workflows.\n:::\n\n::: callout danger\n**Destructive Callout (`::: callout danger`)**: Revoking these access credentials will terminate all active subagent sessions immediately.\n:::\n\n---\n\n## Markdown Syntax:\n\n```markdown\n::: callout info\n**Notice**: Server maintenance scheduled tonight at 02:00 UTC.\n:::\n\n::: callout tip\n**Tip**: You can pass token chunks as small as single words during streaming.\n:::\n\n::: callout warning\n**Warning**: Unsaved changes will be discarded on page refresh.\n:::\n\n::: callout danger\n**Danger**: Deleting this workspace is irreversible.\n:::\n```\n\n---\n\n## Token Specifications\n\n| Token | Default Value | Semantic Purpose |\n| :--- | :--- | :--- |\n| `--mdui-color-info-bg` | `rgba(56, 189, 248, 0.1)` | Blue informational tint |\n| `--mdui-color-info-border` | `#38bdf8` | Left accent border for info |\n| `--mdui-color-warning-bg` | `rgba(245, 158, 11, 0.1)` | Amber warning tint |\n| `--mdui-color-warning-border` | `#f59e0b` | Left accent border for warning |\n| `--mdui-color-success-bg` | `rgba(16, 185, 129, 0.1)` | Emerald success tint |\n| `--mdui-color-danger-bg` | `rgba(239, 68, 68, 0.1)` | Crimson error tint |\n", "layouts": "# \ud83d\udcd0 Layouts & Grids\n\nResponsive flex and grid wrappers that automatically arrange child cards across desktop, tablet, and IDE sidebars.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-card-gap` (16px) and `--mdui-container-padding` (16px).\n:::\n\n---\n\n## Multi-Column Row (`::: row`)\n\n::: row\n::: card\n#### Equal Distribution\nInside a `::: row`, cards automatically flex and share equal width.\n:::\n::: card\n#### Responsive Stacking\nWhen horizontal viewport width narrows below 640px, columns stack into a clean vertical flow.\n:::\n::: card\n#### Consistent Gutters\nColumn spacing is governed strictly by the design token `--mdui-card-gap`.\n:::\n:::\n\n### Markdown Syntax:\n```markdown\n::: row\n::: card\n#### Metric 1\n**99.98%** {.success}\n:::\n::: card\n#### Metric 2\n**14ms** {.info}\n:::\n:::\n```\n\n---\n\n## Metric Stats Row (KPI Tiles)\n\n::: row\n::: card\n### 42\n**Active Workers** {.success}\n*Swarm Nodes*\n:::\n::: card\n### 0.04s\n**Average Latency** {.info}\n*P99 Response*\n:::\n::: card\n### 0\n**Failed Jobs** {.muted}\n*100% Pass Rate*\n:::\n:::\n", "inputs": "# \ud83d\udcdd Form Inputs & Selection\n\nAutonomous input fields with dynamic reactivity, validation rules, and `@state` variable bindings.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-input-bg`, `--mdui-input-border`, and `--mdui-radius-input` (8px).\n:::\n\n---\n\n## Input Types\n\n::: row\n::: card\n### Text & Date Inputs\n```markdown\n??? passenger_name: text \"Full Name\" required ???\n??? travel_date: date \"Departure Date\" ???\n??? seat_count: number \"Passengers\" min=1 max=8 ???\n```\n* **Tokens**: `--mdui-input-bg`, `--mdui-radius-input`\n* **Status**: [Current]{.badge .success} [Reactive]{.badge .info}\n:::\n\n::: card\n### Selection & Segmented Chips\nSegmented selection chips for single-choice and multi-choice filters:\n* [Economy]{.badge .primary} [Premium Economy]{.badge .muted} [Business Class]{.badge .muted}\n* **Status**: [Current]{.badge .success}\n:::\n:::\n\n---\n\n## Form Intake Wizard Pattern\n\nIn A-MDUI, transactional flows use progressive steps:\n1. `@step(\"intake\")` captures user selections.\n2. Segmented chips provide tactile choices.\n3. Form validation triggers before transitioning to `@step(\"confirmed\")`.\n", "accordions": "# \ud83c\udf9b\ufe0f Accordions & Tabbed Drawers\n\nCollapsible accordion sections and horizontal tab switchers that preserve scroll state and organize dense documentation.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-accordion-header-padding` (14px 18px) and `--mdui-radius-card`.\n:::\n\n---\n\n## Collapsible Accordions (`^^^`)\n\n::: card\n### Travel Policies & Information\n\n^^^ Baggage Allowance\n* Carry-on: 1 bag up to 7kg included.\n* Checked baggage: 2 pieces up to 23kg each included.\n* Excess baggage: $75 per additional piece.\n^^^\n\n^^^ In-Flight Dining & Entertainment\n* Complimentary multi-course dining with beverage service.\n* 1,000+ hours of movies, TV shows, and live sports on demand.\n* High-speed satellite Wi-Fi available across all flights.\n^^^\n:::\n\n### Markdown Syntax:\n```markdown\n^^^ Section Title\nMarkdown content inside collapsible drawer...\n^^^\n```\n\n---\n\n## Horizontal Tabs (`>>>`)\n\n```markdown\n>>> Overview\nSummary details...\n>>> Specifications\nTechnical tokens and API specs...\n```\n", "tables": "# \ud83d\udcca Data Tables & Badges\n\nDense tabular data presentation with sticky headers, numeric column alignments, and status pill badges.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-table-cell-padding` (12px 16px) and `--mdui-radius-badge` (9999px).\n:::\n\n---\n\n## Interactive Data Table\n\n| Airline | Flight | Route | Departure | Status |\n| :--- | :--- | :--- | :--- | :--- |\n| **Singapore Airlines** | SQ-21 | SIN \u2794 EWR | 12:35 PM | [In Flight]{.badge .success} |\n| **British Airways** | BA-104 | LHR \u2794 JFK | 03:15 PM | [Boarding]{.badge .warning} |\n| **Air France** | AF-006 | CDG \u2794 JFK | 05:40 PM | [Delayed]{.badge .danger} |\n| **Lufthansa** | LH-430 | FRA \u2794 ORD | 07:20 PM | [Scheduled]{.badge .muted} |\n| **Emirates** | EK-201 | DXB \u2794 JFK | 08:30 AM | [On Time]{.badge .success} |\n\n---\n\n## Semantic Status Badges\n\n* Success: `[Active]{.badge .success}` \u2794 [Active]{.badge .success}\n* Warning: `[Pending]{.badge .warning}` \u2794 [Pending]{.badge .warning}\n* Danger: `[Expired]{.badge .danger}` \u2794 [Expired]{.badge .danger}\n* Primary: `[Selected]{.badge .primary}` \u2794 [Selected]{.badge .primary}\n* Muted: `[Archived]{.badge .muted}` \u2794 [Archived]{.badge .muted}\n", "tokens": "# \ud83c\udfa8 Design Tokens & Theme Specification\n\nThe complete design token matrix that powers custom themes and visual styling across all A-MDUI widgets.\n\n::: callout info\n**Live Theme Switching**: Use the theme dropdown in the top navbar to see how all design tokens dynamically adapt across themes.\n:::\n\n---\n\n## Color Palette Tokens\n\n::: row\n::: card\n#### Primary Brand Action\n`--mdui-color-primary`\n* **Default Hex**: `#3b82f6` [Brand Accent]{.badge .primary}\n* Buttons, active tabs, link highlights, and focus rings.\n:::\n\n::: card\n#### Surface Layer\n`--mdui-color-surface`\n* **Default Hex**: `#1e293b` [Card Surface]{.badge .muted}\n* Container cards, popovers, modal sheets, and dropdowns.\n:::\n\n::: card\n#### Canvas Backdrop\n`--mdui-color-background`\n* **Default Hex**: `#0f172a` [Dark Backdrop]{.badge .muted}\n* Viewport root background in dark mode.\n:::\n:::\n\n::: row\n::: card\n#### Success State\n`--mdui-color-success`\n* **Default Hex**: `#10b981` [Positive State]{.badge .success}\n* Positive metrics, completed steps, valid form inputs.\n:::\n\n::: card\n#### Warning State\n`--mdui-color-warning`\n* **Default Hex**: `#f59e0b` [Attention State]{.badge .warning}\n* Warning callouts, pending transactions, cautionary indicators.\n:::\n\n::: card\n#### Destructive State\n`--mdui-color-destructive`\n* **Default Hex**: `#ef4444` [Destructive State]{.badge .danger}\n* Error alerts, deletion buttons, expired statuses.\n:::\n:::\n\n---\n\n## Geometry & Elevation Tokens\n\n| Token | Default Value | Purpose |\n| :--- | :--- | :--- |\n| `--mdui-radius-card` | `12px` | Corner curvature of container cards |\n| `--mdui-radius-button` | `8px` | Corner curvature for interactive buttons |\n| `--mdui-radius-input` | `8px` | Form text fields and select inputs |\n| `--mdui-radius-badge` | `9999px` | Fully rounded pill badges |\n| `--mdui-shadow-card` | `0 1px 3px 0 rgba(0,0,0,0.2)` | Card surface elevation shadow |\n| `--mdui-shadow-lg` | `0 10px 25px -5px rgba(0,0,0,0.4)` | Modal and popover elevation |\n"};
+    const PAGES = {"home": "# A-MDUI Component Gallery & Design System\n\nEvery element that A-MarkdownUI can render, complete with design tokens, live visual styling, and copyable `.mdui` templates. Select any component card below or from the sidebar to inspect its full interactive specification.\n\n::: row\n::: card\n### 18\n**Component Families** {.muted}\n*All core elements*\n:::\n::: card\n### 142\n**Documented Styles** {.muted}\n*Across 6 themes*\n:::\n::: card\n### 84\n**Design Tokens** {.success}\n*CSS Custom Properties*\n:::\n::: card\n### 100%\n**Streaming Ready** {.info}\n*Auto-closing resilient*\n:::\n:::\n\n::: callout info\n**Design System Architecture**: This catalog is the authoritative visual specification for `@a-mdui/core`, `@a-mdui/web`, `@a-mdui/mcp`, and the Antigravity IDE plugin.\n:::\n\n---\n\n## Components\n\n::: row\n::: card\n### \ud83d\udd24 Typography & Text\nHeadings, body copy, inline code, and blockquote hierarchy.\n* **12 styles documented** [Current]{.badge .success}\n* <button type=\"button\" data-page=\"typography\" class=\"card-action-btn\">Open Component Details \u2794</button>\n:::\n::: card\n### \ud83d\udd18 Buttons & Actions\nPrimary, secondary, destructive, ghost, and icon action triggers.\n* **13 styles documented** [Current]{.badge .success} [Interactive]{.badge .info}\n* <button type=\"button\" data-page=\"buttons\" class=\"card-action-btn\">Open Component Details \u2794</button>\n:::\n::: card\n### \ud83d\udce6 Group Styles & Cards\nElevated panels, subtle borders, card hover states, and hero banners.\n* **6 styles documented** [Streaming-Ready]{.badge .success}\n* <button type=\"button\" data-page=\"containers\" class=\"card-action-btn\">Open Component Details \u2794</button>\n:::\n:::\n\n::: row\n::: card\n### \ud83d\udce3 Semantic Callouts\nInfo, Tip, Warning, and Danger contextual alert banners.\n* **4 styles documented** [Current]{.badge .success}\n* <button type=\"button\" data-page=\"callouts\" class=\"card-action-btn\">Open Component Details \u2794</button>\n:::\n::: card\n### \ud83d\udcd0 Layouts & Grids\nResponsive multi-column rows, auto-wrapping cards, and flex spacers.\n* **6 styles documented** [Current]{.badge .success}\n* <button type=\"button\" data-page=\"layouts\" class=\"card-action-btn\">Open Component Details \u2794</button>\n:::\n::: card\n### \ud83d\udcdd Form Inputs & Select\nText inputs, dropdown pickers, segmented chips, and checkboxes.\n* **14 styles documented** [Current]{.badge .success} [Reactive]{.badge .info}\n* <button type=\"button\" data-page=\"inputs\" class=\"card-action-btn\">Open Component Details \u2794</button>\n:::\n:::\n\n::: row\n::: card\n### \ud83c\udf9b\ufe0f Accordions & Panels\nCollapsible accordion drawers (`^^^`) and tab switchers (`>>>`).\n* **6 styles documented** [Streaming-Ready]{.badge .success}\n* <button type=\"button\" data-page=\"accordions\" class=\"card-action-btn\">Open Component Details \u2794</button>\n:::\n::: card\n### \ud83d\udcca Data Tables & Badges\nFormatted tables with sticky headers, status badges, and pills.\n* **10 styles documented** [Current]{.badge .success}\n* <button type=\"button\" data-page=\"tables\" class=\"card-action-btn\">Open Component Details \u2794</button>\n:::\n::: card\n### \ud83c\udfa8 Design Tokens & Palette\nColor variables, typography tokens, radius, and shadows.\n* **12 tokens documented** [Theme Ready]{.badge .primary}\n* <button type=\"button\" data-page=\"tokens\" class=\"card-action-btn\">Open Design Tokens \u2794</button>\n:::\n:::\n", "typography": "# \ud83d\udd24 Typography & Text\n\nHeadings, body typography, inline tokens, code spans, and blockquotes with full typographic hierarchy.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-font-family`, `--mdui-font-size-base` (16px), and `--mdui-line-height` (1.6).\n:::\n\n---\n\n## Headings Hierarchy\n\n# Heading 1 (2.25rem)\n## Heading 2 (1.875rem)\n### Heading 3 (1.5rem)\n#### Heading 4 (1.25rem)\n##### Heading 5 (1.125rem)\n###### Heading 6 (1.0rem)\n\n---\n\n## Body Copy & Inlines\n\nStandard paragraph text flows with optimal reading line-length (max 720px). Supports **bold weight**, *italic style*, `inline code`, and ~~strikethrough~~.\n\n> Blockquotes render with a 3px primary brand accent bar and soft surface tint.\n\n---\n\n## Token Specifications\n\n| Token | Default Value | Description |\n| :--- | :--- | :--- |\n| `--mdui-font-family` | `-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto...` | System sans-serif stack |\n| `--mdui-font-mono` | `ui-monospace, SFMono-Regular, Menlo, Monaco...` | Code blocks and inputs |\n| `--mdui-line-height` | `1.6` | Proportional reading line height |\n| `--mdui-color-text` | `#f8fafc` (dark) / `#0f172a` (light) | Primary body foreground |\n| `--mdui-color-text-muted` | `#94a3b8` (dark) / `#64748b` (light) | Subtitles, secondary captions |\n", "buttons": "# \ud83d\udd18 Buttons & Actions\n\nInteractive button controls, action triggers, sizing variants, and semantic intent colors.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-radius-button` (8px), `--mdui-color-primary`, and `--mdui-action-padding`.\n:::\n\n---\n\n## Button Variants & Semantic Fits\n\n::: row\n::: card\n#### Primary Brand Action\nUsed for main submission, checkout, or confirmation workflows.\n* [Confirm Booking]{.badge .primary} [Proceed to Checkout]{.badge .primary}\n:::\n\n::: card\n#### Secondary Action\nUsed for alternative pathways, filters, or cancel actions.\n* [Cancel]{.badge .muted} [Save Draft]{.badge .muted}\n:::\n:::\n\n::: row\n::: card\n#### Success Confirmation\nUsed for verified states, downloads, and completed actions.\n* [Verified \u2713]{.badge .success} [Download PDF]{.badge .success}\n:::\n\n::: card\n#### Destructive Action\nUsed for deletion, revoking sessions, or stopping servers.\n* [Delete Project]{.badge .danger} [Revoke Access]{.badge .danger}\n:::\n:::\n\n---\n\n## Action Triggers (`!!!`)\n\n```markdown\n!!! action: \"pay\" label: \"Pay $149.00\" variant: \"primary\" !!!\n!!! action: \"cancel\" label: \"Discard\" variant: \"secondary\" !!!\n```\n\n---\n\n## Token Specifications\n\n| Token | Default Value | Description |\n| :--- | :--- | :--- |\n| `--mdui-radius-button` | `8px` | Corner curvature for interactive buttons |\n| `--mdui-color-primary` | `#3b82f6` | Brand button background |\n| `--mdui-color-primary-hover` | `#2563eb` | Hover state background |\n| `--mdui-action-padding` | `10px 20px` | Touch and click target padding |\n", "containers": "# \ud83d\udce6 Group Styles & Containers (`:::`)\n\nModular containers that encapsulate related information into elevated cards, dialog panels, and hero banners.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-color-card-bg`, `--mdui-radius-card` (12px), and `--mdui-shadow-card`.\n:::\n\n---\n\n## 1. Standard Card Container (`::: card`)\n\n::: card\n### \ud83d\udce6 Order Confirmation: #MD-8842\n* **Customer**: Anand Sankaran\n* **Items**: 2x A-MDUI Developer Licenses\n* **Total**: $149.00\n* **Status**: Paid {.success}\n:::\n\n### Markdown Syntax:\n```markdown\n::: card\n### \ud83d\udce6 Order Confirmation: #MD-8842\n* **Customer**: Anand Sankaran\n* **Items**: 2x A-MDUI Developer Licenses\n* **Total**: $149.00\n* **Status**: Paid {.success}\n:::\n```\n\n---\n\n## 2. Hero Banner Container (`::: hero`)\n\n::: hero\n# A-MarkdownUI 2.0\n### High-performance generative UI components powered by Web Standards\n:::\n\n### Markdown Syntax:\n```markdown\n::: hero\n# A-MarkdownUI 2.0\n### High-performance generative UI components powered by Web Standards\n:::\n```\n\n---\n\n## Token Specifications\n\n| Token | Default Value | Description |\n| :--- | :--- | :--- |\n| `--mdui-radius-card` | `12px` | Card corner radius |\n| `--mdui-card-padding` | `16px` | Interior padding of card containers |\n| `--mdui-color-card-bg` | `#1e293b` (dark) / `#ffffff` (light) | Container surface fill |\n| `--mdui-color-card-border` | `#334155` (dark) / `#e2e8f0` (light) | Perimeter stroke border |\n| `--mdui-shadow-card` | `0 1px 3px 0 rgba(0,0,0,0.2)` | Elevation depth shadow |\n", "callouts": "# \ud83d\udce3 Semantic Callouts\n\nFull-width notification banners with distinct semantic hues, border accents, and icon mappings.\n\n::: callout info\n**Information Callout (`::: callout info`)**: Real-time streaming connects via Server-Sent Events on port 4388.\n:::\n\n::: callout tip\n**Best-Practice Callout (`::: callout tip`)**: Standard Markdown is 100% valid `.mdui`. Use natural document flow for articles.\n:::\n\n::: callout warning\n**Cautionary Callout (`::: callout warning`)**: Always verify input fields before triggering transactional backend workflows.\n:::\n\n::: callout danger\n**Destructive Callout (`::: callout danger`)**: Revoking these access credentials will terminate all active subagent sessions immediately.\n:::\n\n---\n\n## Markdown Syntax:\n\n```markdown\n::: callout info\n**Notice**: Server maintenance scheduled tonight at 02:00 UTC.\n:::\n\n::: callout tip\n**Tip**: You can pass token chunks as small as single words during streaming.\n:::\n\n::: callout warning\n**Warning**: Unsaved changes will be discarded on page refresh.\n:::\n\n::: callout danger\n**Danger**: Deleting this workspace is irreversible.\n:::\n```\n\n---\n\n## Token Specifications\n\n| Token | Default Value | Semantic Purpose |\n| :--- | :--- | :--- |\n| `--mdui-color-info-bg` | `rgba(56, 189, 248, 0.1)` | Blue informational tint |\n| `--mdui-color-info-border` | `#38bdf8` | Left accent border for info |\n| `--mdui-color-warning-bg` | `rgba(245, 158, 11, 0.1)` | Amber warning tint |\n| `--mdui-color-warning-border` | `#f59e0b` | Left accent border for warning |\n| `--mdui-color-success-bg` | `rgba(16, 185, 129, 0.1)` | Emerald success tint |\n| `--mdui-color-danger-bg` | `rgba(239, 68, 68, 0.1)` | Crimson error tint |\n", "layouts": "# \ud83d\udcd0 Layouts & Grids\n\nResponsive flex and grid wrappers that automatically arrange child cards across desktop, tablet, and IDE sidebars.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-card-gap` (16px) and `--mdui-container-padding` (16px).\n:::\n\n---\n\n## Multi-Column Row (`::: row`)\n\n::: row\n::: card\n#### Equal Distribution\nInside a `::: row`, cards automatically flex and share equal width.\n:::\n::: card\n#### Responsive Stacking\nWhen horizontal viewport width narrows below 640px, columns stack into a clean vertical flow.\n:::\n::: card\n#### Consistent Gutters\nColumn spacing is governed strictly by the design token `--mdui-card-gap`.\n:::\n:::\n\n### Markdown Syntax:\n```markdown\n::: row\n::: card\n#### Metric 1\n**99.98%** {.success}\n:::\n::: card\n#### Metric 2\n**14ms** {.info}\n:::\n:::\n```\n\n---\n\n## Metric Stats Row (KPI Tiles)\n\n::: row\n::: card\n### 42\n**Active Workers** {.success}\n*Swarm Nodes*\n:::\n::: card\n### 0.04s\n**Average Latency** {.info}\n*P99 Response*\n:::\n::: card\n### 0\n**Failed Jobs** {.muted}\n*100% Pass Rate*\n:::\n:::\n", "inputs": "# \ud83d\udcdd Form Inputs & Selection\n\nAutonomous input fields with dynamic reactivity, validation rules, and `@state` variable bindings.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-input-bg`, `--mdui-input-border`, and `--mdui-radius-input` (8px).\n:::\n\n---\n\n## Input Types\n\n::: row\n::: card\n### Text & Date Inputs\n```markdown\n??? passenger_name: text \"Full Name\" required ???\n??? travel_date: date \"Departure Date\" ???\n??? seat_count: number \"Passengers\" min=1 max=8 ???\n```\n* **Tokens**: `--mdui-input-bg`, `--mdui-radius-input`\n* **Status**: [Current]{.badge .success} [Reactive]{.badge .info}\n:::\n\n::: card\n### Selection & Segmented Chips\nSegmented selection chips for single-choice and multi-choice filters:\n* [Economy]{.badge .primary} [Premium Economy]{.badge .muted} [Business Class]{.badge .muted}\n* **Status**: [Current]{.badge .success}\n:::\n:::\n\n---\n\n## Form Intake Wizard Pattern\n\nIn A-MDUI, transactional flows use progressive steps:\n1. `@step(\"intake\")` captures user selections.\n2. Segmented chips provide tactile choices.\n3. Form validation triggers before transitioning to `@step(\"confirmed\")`.\n", "accordions": "# \ud83c\udf9b\ufe0f Accordions & Tabbed Drawers\n\nCollapsible accordion sections and horizontal tab switchers that preserve scroll state and organize dense documentation.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-accordion-header-padding` (14px 18px) and `--mdui-radius-card`.\n:::\n\n---\n\n## Collapsible Accordions (`^^^`)\n\n::: card\n### Travel Policies & Information\n\n^^^ Baggage Allowance\n* Carry-on: 1 bag up to 7kg included.\n* Checked baggage: 2 pieces up to 23kg each included.\n* Excess baggage: $75 per additional piece.\n^^^\n\n^^^ In-Flight Dining & Entertainment\n* Complimentary multi-course dining with beverage service.\n* 1,000+ hours of movies, TV shows, and live sports on demand.\n* High-speed satellite Wi-Fi available across all flights.\n^^^\n:::\n\n### Markdown Syntax:\n```markdown\n^^^ Section Title\nMarkdown content inside collapsible drawer...\n^^^\n```\n\n---\n\n## Horizontal Tabs (`>>>`)\n\n```markdown\n>>> Overview\nSummary details...\n>>> Specifications\nTechnical tokens and API specs...\n```\n", "tables": "# \ud83d\udcca Data Tables & Badges\n\nDense tabular data presentation with sticky headers, numeric column alignments, and status pill badges.\n\n::: callout info\n**Design Tokens**: Governed by `--mdui-table-cell-padding` (12px 16px) and `--mdui-radius-badge` (9999px).\n:::\n\n---\n\n## Interactive Data Table\n\n| Airline | Flight | Route | Departure | Status |\n| :--- | :--- | :--- | :--- | :--- |\n| **Singapore Airlines** | SQ-21 | SIN \u2794 EWR | 12:35 PM | [In Flight]{.badge .success} |\n| **British Airways** | BA-104 | LHR \u2794 JFK | 03:15 PM | [Boarding]{.badge .warning} |\n| **Air France** | AF-006 | CDG \u2794 JFK | 05:40 PM | [Delayed]{.badge .danger} |\n| **Lufthansa** | LH-430 | FRA \u2794 ORD | 07:20 PM | [Scheduled]{.badge .muted} |\n| **Emirates** | EK-201 | DXB \u2794 JFK | 08:30 AM | [On Time]{.badge .success} |\n\n---\n\n## Semantic Status Badges\n\n* Success: `[Active]{.badge .success}` \u2794 [Active]{.badge .success}\n* Warning: `[Pending]{.badge .warning}` \u2794 [Pending]{.badge .warning}\n* Danger: `[Expired]{.badge .danger}` \u2794 [Expired]{.badge .danger}\n* Primary: `[Selected]{.badge .primary}` \u2794 [Selected]{.badge .primary}\n* Muted: `[Archived]{.badge .muted}` \u2794 [Archived]{.badge .muted}\n", "tokens": "# \ud83c\udfa8 Design Tokens & Theme Specification\n\nThe complete design token matrix that powers custom themes and visual styling across all A-MDUI widgets.\n\n::: callout info\n**Live Theme Switching**: Use the theme dropdown in the top navbar to see how all design tokens dynamically adapt across themes.\n:::\n\n---\n\n## Color Palette Tokens\n\n::: row\n::: card\n#### Primary Brand Action\n`--mdui-color-primary`\n* **Default Hex**: `#3b82f6` [Brand Accent]{.badge .primary}\n* Buttons, active tabs, link highlights, and focus rings.\n:::\n\n::: card\n#### Surface Layer\n`--mdui-color-surface`\n* **Default Hex**: `#1e293b` [Card Surface]{.badge .muted}\n* Container cards, popovers, modal sheets, and dropdowns.\n:::\n\n::: card\n#### Canvas Backdrop\n`--mdui-color-background`\n* **Default Hex**: `#0f172a` [Dark Backdrop]{.badge .muted}\n* Viewport root background in dark mode.\n:::\n:::\n\n::: row\n::: card\n#### Success State\n`--mdui-color-success`\n* **Default Hex**: `#10b981` [Positive State]{.badge .success}\n* Positive metrics, completed steps, valid form inputs.\n:::\n\n::: card\n#### Warning State\n`--mdui-color-warning`\n* **Default Hex**: `#f59e0b` [Attention State]{.badge .warning}\n* Warning callouts, pending transactions, cautionary indicators.\n:::\n\n::: card\n#### Destructive State\n`--mdui-color-destructive`\n* **Default Hex**: `#ef4444` [Destructive State]{.badge .danger}\n* Error alerts, deletion buttons, expired statuses.\n:::\n:::\n\n---\n\n## Geometry & Elevation Tokens\n\n| Token | Default Value | Purpose |\n| :--- | :--- | :--- |\n| `--mdui-radius-card` | `12px` | Corner curvature of container cards |\n| `--mdui-radius-button` | `8px` | Corner curvature for interactive buttons |\n| `--mdui-radius-input` | `8px` | Form text fields and select inputs |\n| `--mdui-radius-badge` | `9999px` | Fully rounded pill badges |\n| `--mdui-shadow-card` | `0 1px 3px 0 rgba(0,0,0,0.2)` | Card surface elevation shadow |\n| `--mdui-shadow-lg` | `0 10px 25px -5px rgba(0,0,0,0.4)` | Modal and popover elevation |\n"};
     let currentPage = "home";
+    let currentTheme = "dark";
+
+    const PAGE_TITLES = {
+      home: "Home Overview",
+      typography: "Typography & Text",
+      buttons: "Buttons & Actions",
+      containers: "Group Styles (Cards)",
+      callouts: "Semantic Callouts",
+      layouts: "Layouts & Grids",
+      inputs: "Form Inputs & Select",
+      accordions: "Accordions & Tabs",
+      tables: "Data Tables & Badges",
+      tokens: "Design Tokens & Palette"
+    };
 
     async function loadPage(pageKey) {
       if (!PAGES[pageKey]) pageKey = "home";
       currentPage = pageKey;
 
-      // Update active state in sidebar
-      document.querySelectorAll(".nav-item").forEach(el => el.classList.remove("active"));
-      const navEl = document.getElementById("nav-" + pageKey);
-      if (navEl) navEl.classList.add("active");
+      // 1. Update active nav highlight in sidebar
+      document.querySelectorAll(".nav-item").forEach(el => {
+        if (el.getAttribute("data-page") === pageKey) {
+          el.classList.add("active");
+        } else {
+          el.classList.remove("active");
+        }
+      });
 
-      // Update breadcrumb
+      // 2. Update breadcrumb
       const breadcrumb = document.getElementById("breadcrumb");
       const breadcrumbCurrent = document.getElementById("breadcrumb-current");
       if (pageKey === "home") {
         breadcrumb.style.display = "none";
       } else {
         breadcrumb.style.display = "flex";
-        breadcrumbCurrent.textContent = pageKey.charAt(0).toUpperCase() + pageKey.slice(1);
+        breadcrumbCurrent.textContent = PAGE_TITLES[pageKey] || pageKey;
       }
 
-      // Update main content
+      // 3. Update raw code block
       const content = PAGES[pageKey];
-      const view = document.getElementById("gallery-view");
       const rawBox = document.getElementById("raw-view");
-
       if (rawBox) rawBox.textContent = content;
 
+      // 4. Mount fresh a-mdui custom element for reliable reactive rendering
       if (typeof customElements !== "undefined" && customElements.whenDefined) {
         try { await customElements.whenDefined("a-mdui"); } catch (_) {}
       }
 
-      if (view) {
-        try { delete view.content; } catch (_) {}
+      const gallery = document.getElementById("gallery-container");
+      if (gallery) {
+        gallery.innerHTML = "";
+        const view = document.createElement("a-mdui");
+        view.id = "gallery-view";
+        view.setAttribute("theme", currentTheme);
+        gallery.appendChild(view);
         view.content = content;
       }
 
-      // Scroll to top
+      // 5. Scroll main pane to top
       const scrollPane = document.getElementById("main-scroll-pane");
       if (scrollPane) scrollPane.scrollTop = 0;
 
-      // Update Right TOC dynamically based on headings in current page
+      // 6. Update Right TOC dynamically
       updateToc(content);
       notifyHeight();
     }
@@ -11721,7 +11765,9 @@
         a.textContent = title;
         a.onclick = () => {
           const target = document.getElementById(slug);
-          if (target) target.scrollIntoView({ behavior: "smooth" });
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
         };
         li.appendChild(a);
         tocContainer.appendChild(li);
@@ -11748,18 +11794,50 @@
       notifyHeight();
     }
 
-    function changeTheme(theme) {
-      const view = document.getElementById("gallery-view");
-      if (view) view.setAttribute("theme", theme);
-      document.documentElement.className = theme;
+    // Global Click Delegation: intercepts ANY [data-page] or [data-view] clicks
+    document.addEventListener("click", function(e) {
+      const pageTrigger = e.target.closest("[data-page]");
+      if (pageTrigger) {
+        const page = pageTrigger.getAttribute("data-page");
+        if (page) {
+          e.preventDefault();
+          loadPage(page);
+          return;
+        }
+      }
+
+      const viewTrigger = e.target.closest("[data-view]");
+      if (viewTrigger) {
+        const view = viewTrigger.getAttribute("data-view");
+        if (view) {
+          e.preventDefault();
+          switchView(view);
+          return;
+        }
+      }
+    });
+
+    // Search filter input listener
+    const searchInput = document.getElementById("component-search");
+    if (searchInput) {
+      searchInput.addEventListener("input", function() {
+        const q = this.value.toLowerCase().trim();
+        const items = document.querySelectorAll("#sidebar-components li");
+        items.forEach(li => {
+          const text = li.textContent.toLowerCase();
+          li.style.display = (!q || text.includes(q)) ? "block" : "none";
+        });
+      });
     }
 
-    function filterComponents(query) {
-      const q = query.toLowerCase().trim();
-      const items = document.querySelectorAll("#sidebar-components li");
-      items.forEach(li => {
-        const text = li.textContent.toLowerCase();
-        li.style.display = (!q || text.includes(q)) ? "block" : "none";
+    // Theme selector change listener
+    const themeSelect = document.getElementById("theme-select");
+    if (themeSelect) {
+      themeSelect.addEventListener("change", function() {
+        currentTheme = this.value;
+        const view = document.getElementById("gallery-view");
+        if (view) view.setAttribute("theme", currentTheme);
+        document.documentElement.className = currentTheme;
       });
     }
 
