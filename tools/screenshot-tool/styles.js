@@ -9,6 +9,11 @@ export const STYLES = {
     web: {
       theme: "dark",
       css: `
+        body {
+          background: #0f172a !important;
+          color: #f8fafc !important;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
         :root {
           --mdui-color-primary: #3b82f6;
           --mdui-color-background: #0f172a;
@@ -96,6 +101,11 @@ export const STYLES = {
     web: {
       theme: "light",
       css: `
+        body {
+          background: #f8fafc !important;
+          color: #0f172a !important;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
         :root {
           --mdui-color-primary: #2563eb;
           --mdui-color-background: #f8fafc;
@@ -183,6 +193,11 @@ export const STYLES = {
     web: {
       theme: "dark",
       css: `
+        body {
+          background: #0f172a !important;
+          color: #f8fafc !important;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
         :root {
           --mdui-color-primary: #8b5cf6;
           --mdui-color-primary-hover: #7c3aed;

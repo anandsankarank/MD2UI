@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A-MDUI Multi-Platform Screenshot Matrix</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 32px;
+    }
+    h1 { margin-bottom: 8px; font-size: 2rem; }
+    p.lead { color: #94a3b8; margin-top: 0; margin-bottom: 32px; }
+    .matrix-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 32px;
+    }
+    .matrix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #3b82f6;
+      color: #fff;
+    }
+    .badge.style { background: #8b5cf6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-col {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .grid-col h4 { margin: 8px 0 12px 0; font-size: 1rem; color: #cbd5e1; }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      border: 1px solid #1e293b;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <h1>A-MDUI Multi-Platform Screenshot Matrix</h1>
+  <p class="lead">Automated visual snapshot across Web, iOS, and Android runtimes across multiple style variants.</p>
+
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">buttons</h3>
+        <span class="badge style">Style: dark</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="buttons-web-dark.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="buttons-ios-dark.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="buttons-android-dark.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">buttons</h3>
+        <span class="badge style">Style: light</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="buttons-web-light.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="buttons-ios-light.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="buttons-android-light.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">buttons</h3>
+        <span class="badge style">Style: brand-accent</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="buttons-web-brand-accent.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="buttons-ios-brand-accent.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="buttons-android-brand-accent.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">containers</h3>
+        <span class="badge style">Style: dark</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="containers-web-dark.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="containers-ios-dark.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="containers-android-dark.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">containers</h3>
+        <span class="badge style">Style: light</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="containers-web-light.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="containers-ios-light.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="containers-android-light.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">containers</h3>
+        <span class="badge style">Style: brand-accent</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="containers-web-brand-accent.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="containers-ios-brand-accent.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="containers-android-brand-accent.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">callouts</h3>
+        <span class="badge style">Style: dark</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="callouts-web-dark.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="callouts-ios-dark.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="callouts-android-dark.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">callouts</h3>
+        <span class="badge style">Style: light</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="callouts-web-light.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="callouts-ios-light.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="callouts-android-light.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">callouts</h3>
+        <span class="badge style">Style: brand-accent</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="callouts-web-brand-accent.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="callouts-ios-brand-accent.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="callouts-android-brand-accent.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">inputs</h3>
+        <span class="badge style">Style: dark</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="inputs-web-dark.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="inputs-ios-dark.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="inputs-android-dark.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">inputs</h3>
+        <span class="badge style">Style: light</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="inputs-web-light.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="inputs-ios-light.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="inputs-android-light.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">inputs</h3>
+        <span class="badge style">Style: brand-accent</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="inputs-web-brand-accent.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="inputs-ios-brand-accent.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="inputs-android-brand-accent.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">tables</h3>
+        <span class="badge style">Style: dark</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="tables-web-dark.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="tables-ios-dark.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="tables-android-dark.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">tables</h3>
+        <span class="badge style">Style: light</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="tables-web-light.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="tables-ios-light.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="tables-android-light.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">tables</h3>
+        <span class="badge style">Style: brand-accent</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="tables-web-brand-accent.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <p>Failed</p>
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="tables-android-brand-accent.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">metrics</h3>
+        <span class="badge style">Style: dark</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="metrics-web-dark.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="metrics-ios-dark.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="metrics-android-dark.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">metrics</h3>
+        <span class="badge style">Style: light</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="metrics-web-light.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="metrics-ios-light.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="metrics-android-light.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">metrics</h3>
+        <span class="badge style">Style: brand-accent</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="metrics-web-brand-accent.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="metrics-ios-brand-accent.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="metrics-android-brand-accent.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">accordions</h3>
+        <span class="badge style">Style: dark</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="accordions-web-dark.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="accordions-ios-dark.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="accordions-android-dark.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">accordions</h3>
+        <span class="badge style">Style: light</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="accordions-web-light.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="accordions-ios-light.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="accordions-android-light.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">accordions</h3>
+        <span class="badge style">Style: brand-accent</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="accordions-web-brand-accent.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="accordions-ios-brand-accent.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="accordions-android-brand-accent.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">typography</h3>
+        <span class="badge style">Style: dark</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="typography-web-dark.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="typography-ios-dark.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="typography-android-dark.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">typography</h3>
+        <span class="badge style">Style: light</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="typography-web-light.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="typography-ios-light.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="typography-android-light.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+    <div class="matrix-card">
+      <div class="matrix-header">
+        <h3 style="margin:0; text-transform: capitalize;">typography</h3>
+        <span class="badge style">Style: brand-accent</span>
+      </div>
+      <div class="grid">
+        <div class="grid-col">
+          <h4>🌐 Web (@a-mdui/web)</h4>
+          <img src="typography-web-brand-accent.png" alt="Web">
+        </div>
+        <div class="grid-col">
+          <h4>🍎 iOS (AMarkdownUI / SwiftUI)</h4>
+          <img src="typography-ios-brand-accent.png" alt="iOS">
+        </div>
+        <div class="grid-col">
+          <h4>🤖 Android (a-mdui-android / Compose)</h4>
+          <img src="typography-android-brand-accent.png" alt="Android">
+        </div>
+      </div>
+    </div>
+  
+</body>
+</html>

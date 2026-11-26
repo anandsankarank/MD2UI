@@ -8,6 +8,7 @@ import { STYLES } from "./styles.js";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "../..");
 const BUNDLE_PATH = path.join(ROOT, "packages/web/dist/a-mdui.bundle.js");
+const CSS_PATH = path.join(ROOT, "packages/web/dist/a-mdui.bundle.css");
 
 function getChromePath() {
   const candidates = [
@@ -24,15 +25,18 @@ function getChromePath() {
 
 function renderHtmlPage({ mdui, platform, styleKey }) {
   const bundleJs = fs.readFileSync(BUNDLE_PATH, "utf8");
+  const bundleCss = fs.existsSync(CSS_PATH) ? fs.readFileSync(CSS_PATH, "utf8") : "";
   const styleConfig = STYLES[styleKey] || STYLES["dark"];
   const platformConfig = styleConfig[platform] || styleConfig["web"];
+  const themeClass = platformConfig.theme || "dark";
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="${themeClass}">
 <head>
   <meta charset="utf-8">
   <title>${platform.toUpperCase()} Preview</title>
   <style>
+    ${bundleCss}
     * { box-sizing: border-box; }
     body {
       margin: 0;
@@ -44,8 +48,12 @@ function renderHtmlPage({ mdui, platform, styleKey }) {
   </style>
   <script>${bundleJs}<\/script>
 </head>
-<body>
-  <a-mdui theme="${platformConfig.theme || 'dark'}">${mdui.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</a-mdui>
+<body class="${themeClass}">
+  <a-mdui id="view" theme="${themeClass}"></a-mdui>
+  <script>
+    const el = document.getElementById("view");
+    el.content = ${JSON.stringify(mdui)};
+  <\/script>
 </body>
 </html>`;
 }
@@ -73,7 +81,7 @@ export async function capturePlatformScreenshot({
   }
 
   const profileDir = path.join(os.tmpdir(), `chrome-profile-${Date.now()}`);
-  const cmd = `"${chromePath}" --headless --disable-gpu --window-size=${width},${height} --user-data-dir="${profileDir}" --screenshot="${outputPath}" "file://${tmpHtml}"`;
+  const cmd = `"${chromePath}" --headless --disable-gpu --window-size=${width},${height} --virtual-time-budget=2000 --run-all-compositor-stages-before-draw --user-data-dir="${profileDir}" --screenshot="${outputPath}" "file://${tmpHtml}"`;
 
   try {
     execSync(cmd, { stdio: "ignore" });
