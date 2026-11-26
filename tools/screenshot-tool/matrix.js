@@ -79,6 +79,26 @@ async function runMatrix() {
   // Generate interactive HTML matrix report
   generateReport(matrixResults);
 
+  // Sync default platform previews into docs/assets/ and update docs/index.html
+  const assetsDir = path.join(ROOT, "docs/assets");
+  for (const comp of COMPONENTS) {
+    const webSrc = path.join(OUTPUT_DIR, `${comp}-web-dark.png`);
+    const iosSrc = path.join(OUTPUT_DIR, `${comp}-ios-dark.png`);
+    const androidSrc = path.join(OUTPUT_DIR, `${comp}-android-dark.png`);
+    if (fs.existsSync(webSrc)) fs.copyFileSync(webSrc, path.join(assetsDir, `${comp}-preview.png`));
+    if (fs.existsSync(iosSrc)) fs.copyFileSync(iosSrc, path.join(assetsDir, `${comp}-ios-preview.png`));
+    if (fs.existsSync(androidSrc)) fs.copyFileSync(androidSrc, path.join(assetsDir, `${comp}-android-preview.png`));
+  }
+
+  // Auto-update docs/index.html catalog showcase
+  try {
+    const { execSync } = await import("child_process");
+    execSync("node scripts/update_catalog_with_all_platforms.js", { cwd: ROOT, stdio: "ignore" });
+    console.log("✅ Auto-synced updated screenshots into docs/index.html");
+  } catch (err) {
+    console.warn("⚠️ Could not auto-sync docs/index.html:", err.message);
+  }
+
   console.log("\n==========================================================");
   console.log("🎉 Multi-Platform Screenshot Matrix Automation Complete!");
   console.log(`📁 Output Directory: ${OUTPUT_DIR}`);

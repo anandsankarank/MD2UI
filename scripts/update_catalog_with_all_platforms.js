@@ -1,8 +1,10 @@
-const fs = require("fs");
-const path = require("path");
-const vm = require("vm");
+import fs from "fs";
+import path from "path";
+import vm from "vm";
+import { fileURLToPath } from "url";
 
-const ROOT = "/Users/anand/Documents/GitHub/MD2UI";
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, "..");
 const ASSETS_DIR = path.join(ROOT, "docs/assets");
 
 const components = [
