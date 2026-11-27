@@ -38,7 +38,9 @@ const COMPONENTS = [
 | **Secondary Action** | \`[Cancel](action:cancel){secondary}\` | Dismissive or neutral action with subtle background. |
 | **Destructive Action** | \`[Delete Account](action:delete){destructive}\` | Irreversible or dangerous operations with red alert color. |
 | **Ghost Action** | \`[View Details](action:details){ghost}\` | Transparent outline button for tertiary paths. |
-| **Action Row: Spacer** | \`[Back]{ghost} ... [Next]{primary}\` | Three dots (\`...\`) push actions to opposite container edges. |
+| **Action Row: Space Between** | \`[Back]{ghost} ... [Next]{primary}\` | Three dots (\`...\`) push actions to opposite container edges. |
+| **Action Row: Right Align** | \`... [Submit]{primary}\` | Leading dots (\`...\`) push the button to the right container edge. |
+| **Action Row: Center Align** | \`... [Confirm]{secondary} ...\` | Dots (\`...\`) before and after center the button in the row. |
 | **Action Row: Equal Split** | \`[Decline] = [Accept]{primary}\` | Equal sign (\`=\`) divides actions into 50/50 equal-width columns. |
 | **Action Link** | \`[Open Docs](https://example.com){btn}\` | Formats an external anchor link as an action button. |`,
     overrides: {

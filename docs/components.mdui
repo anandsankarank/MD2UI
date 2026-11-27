@@ -11,8 +11,10 @@ Interactive action triggers, button styles, multi-button row layouts, and inline
 * **Secondary Action**: `[Cancel](action:cancel){secondary}` — Subtle neutral background for dismiss or secondary actions.
 * **Destructive Action**: `[Delete](action:delete){destructive}` — High-visibility warning red for deletion and irreversibility.
 * **Ghost Action**: `[Details](action:details){ghost}` — Transparent surface with hover stroke for tertiary actions.
-* **Action Row: Spacer**: `[Back]{ghost} ... [Next]{primary}` — Spreads actions to opposite ends of the card using `...`.
-* **Action Row: Equal**: `[No] = [Yes]{primary}` — Splits the row into equal-width 50/50 columns using `=`.
+* **Action Row: Space Between**: `[Back]{ghost} ... [Next]{primary}` — Spreads actions to opposite ends of the card using `...`.
+* **Action Row: Right Align**: `... [Submit]{primary}` — Leading dots (`...`) push the button to the right container edge.
+* **Action Row: Center Align**: `... [Confirm]{secondary} ...` — Dots (`...`) before and after center the button in the row.
+* **Action Row: Equal Split**: `[No] = [Yes]{primary}` — Splits the row into equal-width 50/50 columns using `=`.
 
 ### Canonical `.mdui` Source Syntax
 ```markdown
@@ -31,6 +33,10 @@ Interactive action triggers, button styles, multi-button row layouts, and inline
 ### Action Row Layouts
 
 [Back](action:back){ghost} ... [Continue](action:next){primary}
+
+... [Right Aligned](action:save){primary}
+
+... [Center Aligned](action:preview){secondary} ...
 
 [Decline](action:decline) = [Accept](action:accept){primary}
 :::

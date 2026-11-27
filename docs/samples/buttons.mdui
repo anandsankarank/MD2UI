@@ -14,5 +14,9 @@
 
 [Back](action:back){ghost} ... [Continue](action:next){primary}
 
+... [Right Aligned](action:save){primary}
+
+... [Center Aligned](action:preview){secondary} ...
+
 [Decline](action:decline) = [Accept](action:accept){primary}
 :::
