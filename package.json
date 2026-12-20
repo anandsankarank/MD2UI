@@ -1,6 +1,7 @@
 {
   "name": "md2ui-monorepo",
-  "version": "1.0.0",
+  "version": "0.1.0-beta.1",
+  "license": "MIT",
   "type": "module",
   "private": true,
   "workspaces": [

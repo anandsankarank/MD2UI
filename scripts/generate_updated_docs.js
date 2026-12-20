@@ -610,11 +610,6 @@ MarkdownView(content = mduiContent, theme = customTheme)
 ];
 
 function buildComponentPage(comp) {
-  const sample = getSampleContent(comp.id);
-  const webB64 = getB64(`${comp.id}-preview.png`);
-  const iosB64 = getB64(`${comp.id}-ios-preview.png`);
-  const androidB64 = getB64(`${comp.id}-android-preview.png`);
-
   return `# ${comp.name}
 
 ${comp.desc}
@@ -627,52 +622,16 @@ ${comp.stylesTable}
 
 ---
 
-## 2. Sample \`.mdui\` Content
+## 2. Interactive Live Playground
 
-\`\`\`markdown
-${sample}
-\`\`\`
+Edit the \`.mdui\` markdown below in real-time. Changes automatically render in the live Web preview pane below. *(Note: in-memory edits are preserved while on this page, and reset to default upon navigating away).*
+
+::: card playground-anchor
+:::
 
 ---
 
-## 3. Platform Visual Appearance (Default Theme)
-
-Select a platform below to inspect its native default theme appearance:
-
-??? preview_${comp.id}: segmented "Choose Platform" options:["Web", "iOS", "Android"] default:"Web"
-
-||| switch preview_${comp.id}
-case Web:
-::: card
-#### 🌐 Web (\`@a-mdui/web\`)
-* **Platform Engine**: Web Component / Shadow DOM
-* **Default Geometry**: 8px buttons, 12px cards, 1px border
-
-![Web Preview](${webB64})
-:::
-
-case iOS:
-::: card
-#### 🍎 iOS (\`AMarkdownUI\` / SwiftUI)
-* **Platform Engine**: Apple SwiftUI / TextKit
-* **Default Geometry**: 12px buttons, 16px squircle container, hairline border
-
-![iOS Preview](${iosB64})
-:::
-
-case Android:
-::: card
-#### 🤖 Android (\`a-mdui-android\` / Compose)
-* **Platform Engine**: Jetpack Compose Canvas & Surface
-* **Default Geometry**: 9999px stadium pill buttons, 24px container
-
-![Android Preview](${androidB64})
-:::
-|||
-
----
-
-## 4. Platform Style Overrides
+## 3. Platform Style Overrides
 
 Select a platform below to view code examples for customizing and overriding styles:
 
@@ -816,6 +775,12 @@ for (const comp of COMPONENTS) {
 pagesObj["platforms"] = platformsMd;
 console.log("✅ Built multi-platform showcase page!");
 
+// Build canonical samples object for live interactive playground
+const samplesObj = {};
+for (const comp of COMPONENTS) {
+  samplesObj[comp.id] = getSampleContent(comp.id);
+}
+
 // Update docs/index.html
 const indexHtmlPath = path.join(ROOT, "docs/index.html");
 let indexHtml = fs.readFileSync(indexHtmlPath, "utf8");
@@ -826,15 +791,19 @@ indexHtml = indexHtml.replace(/<li><a class="nav-item" data-page="tokens">[\s\S]
 // Remove tokens from PAGE_TITLES if present
 indexHtml = indexHtml.replace(/tokens:\s*"[^"]*",?\n?/, "");
 
-const startIdx = indexHtml.indexOf("const PAGES = {");
+let startIdx = indexHtml.indexOf("const SAMPLES = ");
+if (startIdx === -1) {
+  startIdx = indexHtml.indexOf("const PAGES = {");
+}
 const endMarker = '};\n    let currentPage = "home";';
 const endIdx = indexHtml.indexOf(endMarker, startIdx);
 
 if (startIdx !== -1 && endIdx !== -1) {
   const updatedPagesJson = JSON.stringify(pagesObj);
-  indexHtml = indexHtml.substring(0, startIdx) + `const PAGES = ${updatedPagesJson};\n    let currentPage = "home";` + indexHtml.substring(endIdx + endMarker.length);
+  const updatedSamplesJson = JSON.stringify(samplesObj);
+  indexHtml = indexHtml.substring(0, startIdx) + `const SAMPLES = ${updatedSamplesJson};\n    const PAGES = ${updatedPagesJson};\n    let currentPage = "home";` + indexHtml.substring(endIdx + endMarker.length);
   fs.writeFileSync(indexHtmlPath, indexHtml, "utf8");
-  console.log("🎉 Successfully updated docs/index.html with all 4 requirements!");
+  console.log("🎉 Successfully updated docs/index.html with interactive playground and pages!");
 } else {
   console.error("❌ Could not find const PAGES boundary in docs/index.html");
   process.exit(1);

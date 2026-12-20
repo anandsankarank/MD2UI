@@ -1,7 +1,9 @@
 const fs = require("fs");
+const path = require("path");
 const { execSync } = require("child_process");
 
-const bundlePath = "/Users/anand/Documents/GitHub/MD2UI/packages/web/dist/a-mdui.bundle.js";
+const ROOT = path.resolve(__dirname, "..");
+const bundlePath = path.join(ROOT, "packages/web/dist/a-mdui.bundle.js");
 const bundleJs = fs.readFileSync(bundlePath, "utf8");
 
 const components = [
@@ -9,7 +11,7 @@ const components = [
 ];
 
 for (const name of components) {
-  const samplePath = `/Users/anand/Documents/GitHub/MD2UI/docs/samples/${name}.mdui`;
+  const samplePath = path.join(ROOT, "docs/samples", `${name}.mdui`);
   const content = fs.readFileSync(samplePath, "utf8");
 
   const html = `<!DOCTYPE html>
@@ -96,7 +98,7 @@ for (const name of components) {
 
   const tmpHtml = `/tmp/android-${name}.html`;
   fs.writeFileSync(tmpHtml, html, "utf8");
-  const outPng = `/Users/anand/Documents/GitHub/MD2UI/docs/assets/${name}-android-preview.png`;
+  const outPng = path.join(ROOT, "docs/assets", `${name}-android-preview.png`);
 
   try {
     execSync(`"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu --window-size=520,620 --user-data-dir=/tmp/chrome-android-profile --screenshot="${outPng}" "file://${tmpHtml}"`, { stdio: "ignore" });

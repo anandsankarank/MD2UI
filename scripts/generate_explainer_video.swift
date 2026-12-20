@@ -165,8 +165,8 @@ for (sIdx, scene) in scenes.enumerated() {
         let m4aURL = tempDir.appendingPathComponent("stmt_\(sIdx)_\(stmtIdx).m4a")
         
         let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/Users/anand/Library/Python/3.9/bin/edge-tts")
-        process.arguments = ["--voice", "en-US-ChristopherNeural", "--text", stmt.voiceText, "--write-media", mp3URL.path]
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
+        process.arguments = ["edge-tts", "--voice", "en-US-ChristopherNeural", "--text", stmt.voiceText, "--write-media", mp3URL.path]
         try process.run()
         process.waitUntilExit()
         
