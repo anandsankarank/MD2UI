@@ -751,11 +751,31 @@ A custom extension that applies a font style, a color, or both to a run of text.
 
 The leading `.` on font style names is stripped before palette lookup.
 
+> **Semantic References Only (No Raw Literals):** Direct literal color or font values — such as `#hex` codes (`#38bdf8`), `rgb()`, `hsl()`, or raw font sizes/families (`18px`) — are **disallowed** in `.mdui` inline style spans. Documents MUST use only built-in or host-registered named palette tokens so styling adapts cleanly to light/dark themes and each host application's design system.
+
 ```
 {red}red text{}
-{.title}large title text{}
+{.title2}section heading{}
 {.headline,blue}blue headline{}
 ```
+
+**Supported built-in font styles** (case-insensitive, prefixed with `.`):
+
+| Name | Typical Role |
+| ---- | ------------ |
+| `.largeTitle` | Hero / top-level display text |
+| `.title` | Primary title |
+| `.title2` | Secondary title |
+| `.title3` | Tertiary title |
+| `.headline` | Emphasized section header |
+| `.subheadline` | Secondary header / subtitle |
+| `.body` | Default body text |
+| `.callout` | Highlighted body copy |
+| `.footnote` | Supporting note |
+| `.caption` | Small caption |
+| `.caption2` | Extra-small caption |
+
+Host applications may also register custom named font styles and custom named colors (e.g. `{.price, brand}$49{}`) through their platform theme/palette APIs (`MarkdownFontPalette` / `MarkdownColorPalette` on Swift, CSS `--mdui-color-*` / `.mdui-font-*` on Web, and `MarkdownTheme.customInlineFonts` / `customInlineColors` on Android).
 
 **Supported color names** (case-insensitive):
 
